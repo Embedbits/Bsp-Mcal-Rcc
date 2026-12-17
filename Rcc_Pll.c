@@ -90,14 +90,14 @@ typedef struct
 
     rcc_RegId_t       CfgRegId;          /**< PLL configuration register ID (N, P, Q, R)               */
 
-    rcc_RegId_t       M_DivRegId;        /**< PLL M divider register ID (own or shared with main PLL)  */
-    uint32_t          M_DivMask;         /**< PLL M divider mask                                       */
+    rcc_RegId_t       MDivRegId;         /**< PLL M divider register ID (own or shared with main PLL)  */
+    uint32_t          MDivMask;          /**< PLL M divider mask                                       */
 
-    uint32_t          N_MultMask;        /**< PLL N multiplier mask                                    */
+    uint32_t          NMultMask;         /**< PLL N multiplier mask                                    */
 
-    uint32_t          Out_P_Mask;        /**< PLL output P divider mask (0 - output not available)     */
-    uint32_t          Out_Q_Mask;        /**< PLL output Q divider mask (0 - output not available)     */
-    uint32_t          Out_R_Mask;        /**< PLL output R divider mask (0 - output not available)     */
+    uint32_t          OutPMask;          /**< PLL output P divider mask (0 - output not available)     */
+    uint32_t          OutQMask;          /**< PLL output Q divider mask (0 - output not available)     */
+    uint32_t          OutRMask;          /**< PLL output R divider mask (0 - output not available)     */
 
 }   rcc_PllConfig_t;
 
@@ -127,17 +127,17 @@ static const rcc_PllConfig_t            rcc_Pll_Config[] =
 
     .CfgRegId          = RCC_REG_PLLCFGR,
 
-    .M_DivRegId        = RCC_REG_PLLCFGR,
-    .M_DivMask         = RCC_PLLCFGR_PLLM,
+    .MDivRegId         = RCC_REG_PLLCFGR,
+    .MDivMask          = RCC_PLLCFGR_PLLM,
 
-    .N_MultMask        = RCC_PLLCFGR_PLLN,
+    .NMultMask         = RCC_PLLCFGR_PLLN,
 
-    .Out_P_Mask        = RCC_PLLCFGR_PLLP,
-    .Out_Q_Mask        = RCC_PLLCFGR_PLLQ,
+    .OutPMask          = RCC_PLLCFGR_PLLP,
+    .OutQMask          = RCC_PLLCFGR_PLLQ,
 #if defined(RCC_PLLCFGR_PLLR)
-    .Out_R_Mask        = RCC_PLLCFGR_PLLR,
+    .OutRMask          = RCC_PLLCFGR_PLLR,
 #else
-    .Out_R_Mask        = 0u,
+    .OutRMask          = 0u,
 #endif /* RCC_PLLCFGR_PLLR */
   },
 #if defined(RCC_CR_PLLI2SON)
@@ -150,26 +150,26 @@ static const rcc_PllConfig_t            rcc_Pll_Config[] =
     .CfgRegId          = RCC_REG_PLLI2SCFGR,
 
 #if defined(RCC_PLLI2SCFGR_PLLI2SM)
-    .M_DivRegId        = RCC_REG_PLLI2SCFGR,
-    .M_DivMask         = RCC_PLLI2SCFGR_PLLI2SM,
+    .MDivRegId         = RCC_REG_PLLI2SCFGR,
+    .MDivMask          = RCC_PLLI2SCFGR_PLLI2SM,
 #else
-    .M_DivRegId        = RCC_REG_PLLCFGR,
-    .M_DivMask         = RCC_PLLCFGR_PLLM,
+    .MDivRegId         = RCC_REG_PLLCFGR,
+    .MDivMask          = RCC_PLLCFGR_PLLM,
 #endif /* RCC_PLLI2SCFGR_PLLI2SM */
 
-    .N_MultMask        = RCC_PLLI2SCFGR_PLLI2SN,
+    .NMultMask         = RCC_PLLI2SCFGR_PLLI2SN,
 
 #if defined(RCC_PLLI2SCFGR_PLLI2SP)
-    .Out_P_Mask        = RCC_PLLI2SCFGR_PLLI2SP,
+    .OutPMask          = RCC_PLLI2SCFGR_PLLI2SP,
 #else
-    .Out_P_Mask        = 0u,
+    .OutPMask          = 0u,
 #endif /* RCC_PLLI2SCFGR_PLLI2SP */
 #if defined(RCC_PLLI2SCFGR_PLLI2SQ)
-    .Out_Q_Mask        = RCC_PLLI2SCFGR_PLLI2SQ,
+    .OutQMask          = RCC_PLLI2SCFGR_PLLI2SQ,
 #else
-    .Out_Q_Mask        = 0u,
+    .OutQMask          = 0u,
 #endif /* RCC_PLLI2SCFGR_PLLI2SQ */
-    .Out_R_Mask        = RCC_PLLI2SCFGR_PLLI2SR,
+    .OutRMask          = RCC_PLLI2SCFGR_PLLI2SR,
   },
 #endif /* RCC_CR_PLLI2SON */
 #if defined(RCC_CR_PLLSAION)
@@ -182,25 +182,25 @@ static const rcc_PllConfig_t            rcc_Pll_Config[] =
     .CfgRegId          = RCC_REG_PLLSAICFGR,
 
 #if defined(RCC_PLLSAICFGR_PLLSAIM)
-    .M_DivRegId        = RCC_REG_PLLSAICFGR,
-    .M_DivMask         = RCC_PLLSAICFGR_PLLSAIM,
+    .MDivRegId         = RCC_REG_PLLSAICFGR,
+    .MDivMask          = RCC_PLLSAICFGR_PLLSAIM,
 #else
-    .M_DivRegId        = RCC_REG_PLLCFGR,
-    .M_DivMask         = RCC_PLLCFGR_PLLM,
+    .MDivRegId         = RCC_REG_PLLCFGR,
+    .MDivMask          = RCC_PLLCFGR_PLLM,
 #endif /* RCC_PLLSAICFGR_PLLSAIM */
 
-    .N_MultMask        = RCC_PLLSAICFGR_PLLSAIN,
+    .NMultMask         = RCC_PLLSAICFGR_PLLSAIN,
 
 #if defined(RCC_PLLSAICFGR_PLLSAIP)
-    .Out_P_Mask        = RCC_PLLSAICFGR_PLLSAIP,
+    .OutPMask          = RCC_PLLSAICFGR_PLLSAIP,
 #else
-    .Out_P_Mask        = 0u,
+    .OutPMask          = 0u,
 #endif /* RCC_PLLSAICFGR_PLLSAIP */
-    .Out_Q_Mask        = RCC_PLLSAICFGR_PLLSAIQ,
+    .OutQMask          = RCC_PLLSAICFGR_PLLSAIQ,
 #if defined(RCC_PLLSAICFGR_PLLSAIR)
-    .Out_R_Mask        = RCC_PLLSAICFGR_PLLSAIR,
+    .OutRMask          = RCC_PLLSAICFGR_PLLSAIR,
 #else
-    .Out_R_Mask        = 0u,
+    .OutRMask          = 0u,
 #endif /* RCC_PLLSAICFGR_PLLSAIR */
   },
 #endif /* RCC_CR_PLLSAION */
@@ -322,15 +322,15 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
         /* PLL must be inactive during configuration (or is not used) */
         retState = Rcc_Pll_Set_Inactive( pllId );
 
-        if( ( RCC_PLL_SRC_NONE == configStruct->Pll_Source ) ||
-            ( RCC_REQUEST_OK   != retState                 )    )
+        if( ( RCC_PLL_SRC_NONE == configStruct->PllSource ) ||
+            ( RCC_REQUEST_OK   != retState                )    )
         {
             /* PLL is not used or can not be de-activated */
         }
-        else if( ( RCC_PLL_M_DIV_MIN  > configStruct->M_Divider    ) ||
-                 ( RCC_PLL_M_DIV_MAX  < configStruct->M_Divider    ) ||
-                 ( RCC_PLL_N_MULT_MIN > configStruct->N_Multiplier ) ||
-                 ( RCC_PLL_N_MULT_MAX < configStruct->N_Multiplier )    )
+        else if( ( RCC_PLL_M_DIV_MIN  > configStruct->MDivider    ) ||
+                 ( RCC_PLL_M_DIV_MAX  < configStruct->MDivider    ) ||
+                 ( RCC_PLL_N_MULT_MIN > configStruct->NMultiplier ) ||
+                 ( RCC_PLL_N_MULT_MAX < configStruct->NMultiplier )    )
         {
             /* Incorrect PLL internal configuration */
             retState = RCC_REQUEST_ERROR;
@@ -338,13 +338,13 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
         else
         {
             rcc_FreqHz_t   freqInHz  = 0u;
-            const uint32_t mRegValue = configStruct->M_Divider << RCC_PLL_M_POS;
+            const uint32_t mRegValue = configStruct->MDivider << RCC_PLL_M_POS;
 
-            retState = Rcc_Pll_Set_Source( pllId, configStruct->Pll_Source );
+            retState = Rcc_Pll_Set_Source( pllId, configStruct->PllSource );
 
             if( RCC_REQUEST_OK == retState )
             {
-                retState = Rcc_Pll_Get_SourceClk( configStruct->Pll_Source, &freqInHz );
+                retState = Rcc_Pll_Get_SourceClk( configStruct->PllSource, &freqInHz );
             }
             else
             {
@@ -355,8 +355,8 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
 
             if( RCC_REQUEST_OK == retState )
             {
-                const rcc_FreqHz_t refFreqHz = freqInHz / configStruct->M_Divider;
-                const uint64_t     vcoFreqHz = (uint64_t)refFreqHz * configStruct->N_Multiplier;
+                const rcc_FreqHz_t refFreqHz = freqInHz / configStruct->MDivider;
+                const uint64_t     vcoFreqHz = (uint64_t)refFreqHz * configStruct->NMultiplier;
 
                 if( ( RCC_PLLVCO_INPUT_MIN  > refFreqHz ) ||
                     ( RCC_PLLVCO_INPUT_MAX  < refFreqHz ) ||
@@ -380,8 +380,8 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
 
             if( RCC_REQUEST_OK == retState )
             {
-                const uint32_t            actualMRegValue = Rcc_Get_RegVal( pllConfig->M_DivRegId, pllConfig->M_DivMask );
-                const rcc_FunctionState_t mDivShared      = Rcc_Pll_Get_SharedInUse( pllId, pllConfig->M_DivRegId, pllConfig->M_DivMask );
+                const uint32_t            actualMRegValue = Rcc_Get_RegVal( pllConfig->MDivRegId, pllConfig->MDivMask );
+                const rcc_FunctionState_t mDivShared      = Rcc_Pll_Get_SharedInUse( pllId, pllConfig->MDivRegId, pllConfig->MDivMask );
 
                 if( mRegValue == actualMRegValue )
                 {
@@ -389,7 +389,7 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
                 }
                 else if( RCC_FUNCTION_INACTIVE == mDivShared )
                 {
-                    Rcc_Set_RegVal( pllConfig->M_DivRegId, pllConfig->M_DivMask, mRegValue );
+                    Rcc_Set_RegVal( pllConfig->MDivRegId, pllConfig->MDivMask, mRegValue );
                 }
                 else
                 {
@@ -407,8 +407,8 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
             if( RCC_REQUEST_OK == retState )
             {
                 Rcc_Set_RegVal( pllConfig->CfgRegId,
-                                pllConfig->N_MultMask,
-                                configStruct->N_Multiplier << RCC_PLL_N_POS );
+                                pllConfig->NMultMask,
+                                configStruct->NMultiplier << RCC_PLL_N_POS );
             }
             else
             {
@@ -417,30 +417,30 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
 
             /*-------------------- Configure PLL outputs ---------------------*/
 
-            if( ( RCC_PLL_OUT_DIV_UNUSED != configStruct->P_Divider ) &&
-                ( RCC_REQUEST_OK         == retState                )    )
+            if( ( RCC_PLL_OUT_DIV_UNUSED != configStruct->PDivider ) &&
+                ( RCC_REQUEST_OK         == retState               )    )
             {
-                retState = Rcc_Pll_Set_OutP( pllId, configStruct->P_Divider );
+                retState = Rcc_Pll_Set_OutP( pllId, configStruct->PDivider );
             }
             else
             {
                 /* PLL output P is not configured. */
             }
 
-            if( ( RCC_PLL_OUT_DIV_UNUSED != configStruct->Q_Divider ) &&
-                ( RCC_REQUEST_OK         == retState                )    )
+            if( ( RCC_PLL_OUT_DIV_UNUSED != configStruct->QDivider ) &&
+                ( RCC_REQUEST_OK         == retState               )    )
             {
-                retState = Rcc_Pll_Set_OutQ( pllId, configStruct->Q_Divider );
+                retState = Rcc_Pll_Set_OutQ( pllId, configStruct->QDivider );
             }
             else
             {
                 /* PLL output Q is not configured. */
             }
 
-            if( ( RCC_PLL_OUT_DIV_UNUSED != configStruct->R_Divider ) &&
-                ( RCC_REQUEST_OK         == retState                )    )
+            if( ( RCC_PLL_OUT_DIV_UNUSED != configStruct->RDivider ) &&
+                ( RCC_REQUEST_OK         == retState               )    )
             {
-                retState = Rcc_Pll_Set_OutR( pllId, configStruct->R_Divider );
+                retState = Rcc_Pll_Set_OutR( pllId, configStruct->RDivider );
             }
             else
             {
@@ -500,8 +500,8 @@ rcc_RequestState_t Rcc_Pll_Get_InternalClk( rcc_PllId_t pllId, rcc_FreqHz_t * co
 
         if( RCC_REQUEST_OK == retState )
         {
-            const uint32_t pllMDiv  = Rcc_Get_RegVal( rcc_Pll_Config[ pllId ].M_DivRegId, rcc_Pll_Config[ pllId ].M_DivMask  ) >> RCC_PLL_M_POS;
-            const uint32_t pllNMult = Rcc_Get_RegVal( rcc_Pll_Config[ pllId ].CfgRegId  , rcc_Pll_Config[ pllId ].N_MultMask ) >> RCC_PLL_N_POS;
+            const uint32_t pllMDiv  = Rcc_Get_RegVal( rcc_Pll_Config[ pllId ].MDivRegId, rcc_Pll_Config[ pllId ].MDivMask  ) >> RCC_PLL_M_POS;
+            const uint32_t pllNMult = Rcc_Get_RegVal( rcc_Pll_Config[ pllId ].CfgRegId  , rcc_Pll_Config[ pllId ].NMultMask ) >> RCC_PLL_N_POS;
 
             if( 0u != pllMDiv )
             {
@@ -616,7 +616,7 @@ rcc_RequestState_t Rcc_Pll_Set_Inactive( rcc_PllId_t pllId )
  * \brief Reading status of Phase Locked Loop (PLL) block
  *
  * \param pllId  [in]: PLL identification, value from \ref rcc_PllId_t.
- * \param state [out]: Pointer to store actual PLL state. Must not be NULL.
+ * \param state [out]: Pointer to store actual PLL state. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -747,7 +747,7 @@ rcc_RequestState_t Rcc_Pll_Set_Source( rcc_PllId_t pllId, rcc_PllClkSrc_t clkSou
  * \brief Returns clock source selected by Phase Locked Loop (PLL) multiplexer
  *
  * \param pllId      [in]: PLL identification, value from \ref rcc_PllId_t.
- * \param clkSource [out]: Pointer to store actual clock source of PLL, value from \ref rcc_PllClkSrc_t. Must not be NULL.
+ * \param clkSource [out]: Pointer to store actual clock source of PLL, value from \ref rcc_PllClkSrc_t. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -796,17 +796,17 @@ rcc_RequestState_t Rcc_Pll_Set_OutP( rcc_PllId_t pllId, rcc_PllPDivider_t divide
 {
     rcc_RequestState_t retState = RCC_REQUEST_ERROR;
 
-    if( ( RCC_PLL_CNT       >  pllId                             ) &&
-        ( 0u                != rcc_Pll_Config[ pllId ].Out_P_Mask ) &&
-        ( RCC_PLL_P_DIV_MIN <= divider                           ) &&
-        ( RCC_PLL_P_DIV_MAX >= divider                           ) &&
-        ( 0u                == ( divider % RCC_PLL_P_DIV_STEP )  )    )
+    if( ( RCC_PLL_CNT       >  pllId                            ) &&
+        ( 0u                != rcc_Pll_Config[ pllId ].OutPMask  ) &&
+        ( RCC_PLL_P_DIV_MIN <= divider                          ) &&
+        ( RCC_PLL_P_DIV_MAX >= divider                          ) &&
+        ( 0u                == ( divider % RCC_PLL_P_DIV_STEP ) )    )
     {
         /* P field: 0 - divider 2, 1 - divider 4, 2 - divider 6, 3 - divider 8 */
         const uint32_t regValue = ( divider / RCC_PLL_P_DIV_STEP ) - 1u;
 
         Rcc_Set_RegVal( rcc_Pll_Config[ pllId ].CfgRegId,
-                        rcc_Pll_Config[ pllId ].Out_P_Mask,
+                        rcc_Pll_Config[ pllId ].OutPMask,
                         regValue << RCC_PLL_P_POS );
 
         retState = RCC_REQUEST_OK;
@@ -841,7 +841,7 @@ rcc_RequestState_t Rcc_Pll_Get_Clk_OutP( rcc_PllId_t pllId, rcc_FreqHz_t * const
     if( ( RCC_PLL_CNT   > pllId  ) &&
         ( RCC_NULL_PTR != pllClk )    )
     {
-        const uint32_t      outMask  = rcc_Pll_Config[ pllId ].Out_P_Mask;
+        const uint32_t      outMask  = rcc_Pll_Config[ pllId ].OutPMask;
         rcc_FunctionState_t pllState = RCC_FUNCTION_INACTIVE;
 
         retState = Rcc_Pll_Get_State( pllId, &pllState );
@@ -901,13 +901,13 @@ rcc_RequestState_t Rcc_Pll_Set_OutQ( rcc_PllId_t pllId, rcc_PllQDivider_t divide
 {
     rcc_RequestState_t retState = RCC_REQUEST_ERROR;
 
-    if( ( RCC_PLL_CNT       >  pllId                             ) &&
-        ( 0u                != rcc_Pll_Config[ pllId ].Out_Q_Mask ) &&
-        ( RCC_PLL_Q_DIV_MIN <= divider                           ) &&
-        ( RCC_PLL_Q_DIV_MAX >= divider                           )    )
+    if( ( RCC_PLL_CNT       >  pllId                           ) &&
+        ( 0u                != rcc_Pll_Config[ pllId ].OutQMask ) &&
+        ( RCC_PLL_Q_DIV_MIN <= divider                         ) &&
+        ( RCC_PLL_Q_DIV_MAX >= divider                         )    )
     {
         Rcc_Set_RegVal( rcc_Pll_Config[ pllId ].CfgRegId,
-                        rcc_Pll_Config[ pllId ].Out_Q_Mask,
+                        rcc_Pll_Config[ pllId ].OutQMask,
                         divider << RCC_PLL_Q_POS );
 
         retState = RCC_REQUEST_OK;
@@ -940,7 +940,7 @@ rcc_RequestState_t Rcc_Pll_Get_Clk_OutQ( rcc_PllId_t pllId, rcc_FreqHz_t * const
 
     if( RCC_PLL_CNT > pllId )
     {
-        retState = Rcc_Pll_Get_OutClk( pllId, rcc_Pll_Config[ pllId ].Out_Q_Mask, RCC_PLL_Q_POS, pllClk );
+        retState = Rcc_Pll_Get_OutClk( pllId, rcc_Pll_Config[ pllId ].OutQMask, RCC_PLL_Q_POS, pllClk );
     }
     else
     {
@@ -966,13 +966,13 @@ rcc_RequestState_t Rcc_Pll_Set_OutR( rcc_PllId_t pllId, rcc_PllRDivider_t divide
 {
     rcc_RequestState_t retState = RCC_REQUEST_ERROR;
 
-    if( ( RCC_PLL_CNT       >  pllId                             ) &&
-        ( 0u                != rcc_Pll_Config[ pllId ].Out_R_Mask ) &&
-        ( RCC_PLL_R_DIV_MIN <= divider                           ) &&
-        ( RCC_PLL_R_DIV_MAX >= divider                           )    )
+    if( ( RCC_PLL_CNT       >  pllId                           ) &&
+        ( 0u                != rcc_Pll_Config[ pllId ].OutRMask ) &&
+        ( RCC_PLL_R_DIV_MIN <= divider                         ) &&
+        ( RCC_PLL_R_DIV_MAX >= divider                         )    )
     {
         Rcc_Set_RegVal( rcc_Pll_Config[ pllId ].CfgRegId,
-                        rcc_Pll_Config[ pllId ].Out_R_Mask,
+                        rcc_Pll_Config[ pllId ].OutRMask,
                         divider << RCC_PLL_R_POS );
 
         retState = RCC_REQUEST_OK;
@@ -1005,7 +1005,7 @@ rcc_RequestState_t Rcc_Pll_Get_Clk_OutR( rcc_PllId_t pllId, rcc_FreqHz_t * const
 
     if( RCC_PLL_CNT > pllId )
     {
-        retState = Rcc_Pll_Get_OutClk( pllId, rcc_Pll_Config[ pllId ].Out_R_Mask, RCC_PLL_R_POS, pllClk );
+        retState = Rcc_Pll_Get_OutClk( pllId, rcc_Pll_Config[ pllId ].OutRMask, RCC_PLL_R_POS, pllClk );
     }
     else
     {
@@ -1167,8 +1167,8 @@ static rcc_FunctionState_t Rcc_Pll_Get_SharedInUse( rcc_PllId_t pllId, rcc_RegId
             /* PLL source multiplexer is common for all PLLs */
             usesField = RCC_FUNCTION_ACTIVE;
         }
-        else if( ( rcc_Pll_Config[ otherPllId ].M_DivRegId == regId   ) &&
-                 ( rcc_Pll_Config[ otherPllId ].M_DivMask  == regMask )    )
+        else if( ( rcc_Pll_Config[ otherPllId ].MDivRegId == regId   ) &&
+                 ( rcc_Pll_Config[ otherPllId ].MDivMask  == regMask )    )
         {
             /* M divider of main PLL used by this PLL */
             usesField = RCC_FUNCTION_ACTIVE;

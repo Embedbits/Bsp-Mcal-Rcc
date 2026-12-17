@@ -56,7 +56,7 @@ static rcc_FreqHz_t                 rcc_HseFreqHz = 0u;
  */
 void Rcc_ClkSrc_Init( void )
 {
-
+    return;
 }
 
 
@@ -70,7 +70,7 @@ void Rcc_ClkSrc_Init( void )
  */
 void Rcc_ClkSrc_Deinit( void )
 {
-
+    return;
 }
 
 
@@ -83,7 +83,7 @@ void Rcc_ClkSrc_Deinit( void )
  */
 void Rcc_ClkSrc_Task( void )
 {
-
+    return;
 }
 
 
@@ -567,7 +567,7 @@ rcc_RequestState_t Rcc_ClkSrc_Get_LseState( rcc_FunctionState_t * const retState
 /**
  * \brief Returns value of Low Speed External (LSE) frequency
  *
- * \param lseClk [out]: Pointer to store frequency of LSE clock in Hz. Must not be NULL.
+ * \param lseClk [out]: Pointer to store frequency of LSE clock in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *        otherwise return error.

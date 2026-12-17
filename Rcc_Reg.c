@@ -46,7 +46,7 @@ static void Rcc_Reg_Set_BkUpAccess( rcc_RegId_t regId );
  * This structure is used to store addresses of RCC registers.
  * It is used to reduce code size while referring to RCC registers.
  */
-const rcc_RegList_t                     rcc_RegList[] =
+static const rcc_RegList_t              rcc_RegList[] =
 {
     { .RegId = RCC_REG_CR         , .RegAddr = &(RCC->CR        ) }, /**< RCC clock control register                           */
     { .RegId = RCC_REG_PLLCFGR    , .RegAddr = &(RCC->PLLCFGR   ) }, /**< RCC PLL configuration register                       */
@@ -88,7 +88,7 @@ _Static_assert( (sizeof(rcc_RegList) / sizeof(rcc_RegList_t)) == RCC_REG_CNT, "R
  */
 void Rcc_Reg_Init( void )
 {
-
+    return;
 }
 
 
@@ -102,7 +102,7 @@ void Rcc_Reg_Init( void )
  */
 void Rcc_Reg_Deinit( void )
 {
-
+    return;
 }
 
 
@@ -115,7 +115,7 @@ void Rcc_Reg_Deinit( void )
  */
 void Rcc_Reg_Task( void )
 {
-
+    return;
 }
 
 

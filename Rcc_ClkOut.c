@@ -105,7 +105,7 @@ rcc_RequestState_t Rcc_ClkOut_Init( void )
  */
 void Rcc_ClkOut_Deinit( void )
 {
-
+    return;
 }
 
 
@@ -114,7 +114,7 @@ void Rcc_ClkOut_Deinit( void )
  */
 void Rcc_ClkOut_Task( void )
 {
-
+    return;
 }
 
 /*----------------------- Clock outputs configuration ------------------------*/
