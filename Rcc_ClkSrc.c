@@ -632,7 +632,7 @@ rcc_RequestState_t Rcc_ClkSrc_Get_LseState( rcc_FunctionState_t * const retState
 /**
  * \brief Returns value of Low Speed External (LSE) frequency
  *
- * \param lseClk [out]: Pointer to store frequency of LSE clock in Hz. Must not be NULL.
+ * \param lseClk [out]: Pointer to store frequency of LSE clock in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *        otherwise return error.
@@ -769,7 +769,9 @@ static rcc_RequestState_t Rcc_ClkSrc_Wait_Flag( rcc_RegId_t regId, uint32_t flag
 
     for( uint32_t iterationCnt = 0u; timeout > iterationCnt; iterationCnt ++ )
     {
-        if( expectedVal == Rcc_Get_RegVal( regId, flagMask ) )
+        const uint32_t actualVal = Rcc_Get_RegVal( regId, flagMask );
+
+        if( expectedVal == actualVal )
         {
             returnState = RCC_REQUEST_OK;
             break;

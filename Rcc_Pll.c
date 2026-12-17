@@ -135,6 +135,10 @@ rcc_RequestState_t Rcc_Pll_Deinit( void )
         {
             break;
         }
+        else
+        {
+            /* No action required */
+        }
     }
 
     return ( retState );
@@ -181,15 +185,15 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
         /* PLL must be inactive during configuration (or is not used) */
         retState = Rcc_Pll_Set_Inactive( pllId );
 
-        if( ( RCC_PLL_SRC_NONE == configStruct->Pll_Source ) ||
-            ( RCC_REQUEST_OK   != retState                 )    )
+        if( ( RCC_PLL_SRC_NONE == configStruct->PllSource ) ||
+            ( RCC_REQUEST_OK   != retState                )    )
         {
             /* PLL is not used or can not be de-activated */
         }
-        else if( ( RCC_PLL_M_DIV_MIN  > configStruct->M_Divider    ) ||
-                 ( RCC_PLL_M_DIV_MAX  < configStruct->M_Divider    ) ||
-                 ( RCC_PLL_N_MULT_MIN > configStruct->N_Multiplier ) ||
-                 ( RCC_PLL_N_MULT_MAX < configStruct->N_Multiplier )    )
+        else if( ( RCC_PLL_M_DIV_MIN  > configStruct->MDivider    ) ||
+                 ( RCC_PLL_M_DIV_MAX  < configStruct->MDivider    ) ||
+                 ( RCC_PLL_N_MULT_MIN > configStruct->NMultiplier ) ||
+                 ( RCC_PLL_N_MULT_MAX < configStruct->NMultiplier )    )
         {
             /* Incorrect PLL internal configuration */
             retState = RCC_REQUEST_ERROR;
@@ -198,11 +202,11 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
         {
             rcc_FreqHz_t freqInHz = 0u;
 
-            retState = Rcc_Pll_Set_Source( pllId, configStruct->Pll_Source );
+            retState = Rcc_Pll_Set_Source( pllId, configStruct->PllSource );
 
             if( RCC_REQUEST_OK == retState )
             {
-                retState = Rcc_Pll_Get_SourceClk( configStruct->Pll_Source, &freqInHz );
+                retState = Rcc_Pll_Get_SourceClk( configStruct->PllSource, &freqInHz );
             }
             else
             {
@@ -212,8 +216,8 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
             /* ---------- Check PLL input and VCO frequency ranges ----------- */
             if( RCC_REQUEST_OK == retState )
             {
-                const rcc_FreqHz_t refFreqHz = freqInHz / configStruct->M_Divider;
-                const uint64_t     vcoFreqHz = (uint64_t)refFreqHz * configStruct->N_Multiplier;
+                const rcc_FreqHz_t refFreqHz = freqInHz / configStruct->MDivider;
+                const uint64_t     vcoFreqHz = (uint64_t)refFreqHz * configStruct->NMultiplier;
 
                 if( ( RCC_PLL_INPUT_MIN_HZ > refFreqHz ) ||
                     ( RCC_PLL_INPUT_MAX_HZ < refFreqHz ) ||
@@ -237,10 +241,10 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
             if( RCC_REQUEST_OK == retState )
             {
                 Rcc_Set_RegVal( RCC_REG_PLLCFGR, RCC_PLLCFGR_PLLM,
-                                ( configStruct->M_Divider - 1u ) << RCC_PLLCFGR_PLLM_Pos );
+                                ( configStruct->MDivider - 1u ) << RCC_PLLCFGR_PLLM_Pos );
 
                 Rcc_Set_RegVal( RCC_REG_PLLCFGR, RCC_PLLCFGR_PLLN,
-                                configStruct->N_Multiplier << RCC_PLLCFGR_PLLN_Pos );
+                                configStruct->NMultiplier << RCC_PLLCFGR_PLLN_Pos );
             }
             else
             {
@@ -250,9 +254,9 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
             /*-------------------- Configure PLL outputs ---------------------*/
             if( RCC_REQUEST_OK == retState )
             {
-                if( RCC_PLL_OUT_DIV_UNUSED != configStruct->P_Divider )
+                if( RCC_PLL_OUT_DIV_UNUSED != configStruct->PDivider )
                 {
-                    retState = Rcc_Pll_Set_OutP( pllId, configStruct->P_Divider );
+                    retState = Rcc_Pll_Set_OutP( pllId, configStruct->PDivider );
                 }
                 else
                 {
@@ -260,12 +264,16 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
                     Rcc_Reset_RegBit( RCC_REG_PLLCFGR, RCC_PLLCFGR_PLLPEN );
                 }
             }
+            else
+            {
+                /* Previous step failed */
+            }
 
             if( RCC_REQUEST_OK == retState )
             {
-                if( RCC_PLL_OUT_DIV_UNUSED != configStruct->Q_Divider )
+                if( RCC_PLL_OUT_DIV_UNUSED != configStruct->QDivider )
                 {
-                    retState = Rcc_Pll_Set_OutQ( pllId, configStruct->Q_Divider );
+                    retState = Rcc_Pll_Set_OutQ( pllId, configStruct->QDivider );
                 }
                 else
                 {
@@ -273,18 +281,26 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
                     Rcc_Reset_RegBit( RCC_REG_PLLCFGR, RCC_PLLCFGR_PLLQEN );
                 }
             }
+            else
+            {
+                /* Previous step failed */
+            }
 
             if( RCC_REQUEST_OK == retState )
             {
-                if( RCC_PLL_OUT_DIV_UNUSED != configStruct->R_Divider )
+                if( RCC_PLL_OUT_DIV_UNUSED != configStruct->RDivider )
                 {
-                    retState = Rcc_Pll_Set_OutR( pllId, configStruct->R_Divider );
+                    retState = Rcc_Pll_Set_OutR( pllId, configStruct->RDivider );
                 }
                 else
                 {
                     /* PLL output R is not used */
                     Rcc_Reset_RegBit( RCC_REG_PLLCFGR, RCC_PLLCFGR_PLLREN );
                 }
+            }
+            else
+            {
+                /* Previous step failed */
             }
 
             /* ------------- Activate PLL if no error occurred -------------- */
@@ -420,7 +436,7 @@ rcc_RequestState_t Rcc_Pll_Set_Inactive( rcc_PllId_t pllId )
  * \brief Reading status of Phase Locked Loop (PLL) block
  *
  * \param pllId  [in]: PLL identification, value from \ref rcc_PllId_t.
- * \param state [out]: Pointer to store actual PLL state. Must not be NULL.
+ * \param state [out]: Pointer to store actual PLL state. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -498,11 +514,13 @@ rcc_RequestState_t Rcc_Pll_Set_Source( rcc_PllId_t pllId, rcc_PllClkSrc_t clkSou
         {
             const uint32_t actualRegVal = Rcc_Get_RegVal( RCC_REG_PLLCFGR, RCC_PLLCFGR_PLLSRC );
 
+            const uint32_t pllState = Rcc_Get_RegBit( RCC_REG_CR, RCC_CR_PLLON );
+
             if( targetRegVal == actualRegVal )
             {
                 /* Clock source is already selected */
             }
-            else if( 0u == Rcc_Get_RegBit( RCC_REG_CR, RCC_CR_PLLON ) )
+            else if( 0u == pllState )
             {
                 Rcc_Set_RegVal( RCC_REG_PLLCFGR, RCC_PLLCFGR_PLLSRC, targetRegVal );
 
@@ -533,7 +551,7 @@ rcc_RequestState_t Rcc_Pll_Set_Source( rcc_PllId_t pllId, rcc_PllClkSrc_t clkSou
  * \brief Returns clock source selected by Phase Locked Loop (PLL) multiplexer
  *
  * \param pllId      [in]: PLL identification, value from \ref rcc_PllId_t.
- * \param clkSource [out]: Pointer to store actual clock source of PLL, value from \ref rcc_PllClkSrc_t. Must not be NULL.
+ * \param clkSource [out]: Pointer to store actual clock source of PLL, value from \ref rcc_PllClkSrc_t. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -652,8 +670,16 @@ rcc_RequestState_t Rcc_Pll_Get_Clk_OutP( rcc_PllId_t pllId, rcc_FreqHz_t * const
             if( 0u == divider )
             {
                 /* PLLPDIV not used - divider selected by PLLP bit */
-                divider = ( 0u != Rcc_Get_RegBit( RCC_REG_PLLCFGR, RCC_PLLCFGR_PLLP ) ) ? RCC_PLL_P_DIV_LEGACY_17 :
-                                                                                          RCC_PLL_P_DIV_LEGACY_7;
+                const uint32_t pllPBit = Rcc_Get_RegBit( RCC_REG_PLLCFGR, RCC_PLLCFGR_PLLP );
+
+                if( 0u != pllPBit )
+                {
+                    divider = RCC_PLL_P_DIV_LEGACY_17;
+                }
+                else
+                {
+                    divider = RCC_PLL_P_DIV_LEGACY_7;
+                }
             }
             else
             {
@@ -1019,7 +1045,9 @@ static rcc_RequestState_t Rcc_Pll_Wait_RegVal( rcc_RegId_t regId, uint32_t regMa
 
     for( uint32_t iterationCnt = 0u; RCC_PLL_TIMEOUT_RAW > iterationCnt; iterationCnt ++ )
     {
-        if( expectedVal == Rcc_Get_RegVal( regId, regMask ) )
+        const uint32_t actualVal = Rcc_Get_RegVal( regId, regMask );
+
+        if( expectedVal == actualVal )
         {
             retState = RCC_REQUEST_OK;
             break;

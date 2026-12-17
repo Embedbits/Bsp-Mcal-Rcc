@@ -110,7 +110,9 @@ rcc_RequestState_t Rcc_ClkBus_Set_SysClkSource( rcc_SystemClkSrc_t systemClkSour
 
         for( uint32_t iterationCnt = 0u; RCC_CLKBUS_TIMEOUT_RAW > iterationCnt; iterationCnt ++ )
         {
-            if( rcc_ClkBus_SysClkSwsLut[ systemClkSource ] == LL_RCC_GetSysClkSource() )
+            const uint32_t actualSource = LL_RCC_GetSysClkSource();
+
+            if( rcc_ClkBus_SysClkSwsLut[ systemClkSource ] == actualSource )
             {
                 returnState = RCC_REQUEST_OK;
                 break;
@@ -237,7 +239,9 @@ rcc_RequestState_t Rcc_ClkBus_Set_AHBDivider( rcc_AHB_Div_t dividerId )
 
         for( uint32_t iterationCnt = 0u; RCC_CLKBUS_TIMEOUT_RAW > iterationCnt; iterationCnt ++ )
         {
-            if( (uint32_t)dividerId == LL_RCC_GetAHBPrescaler() )
+            const uint32_t actualDivider = LL_RCC_GetAHBPrescaler();
+
+            if( (uint32_t)dividerId == actualDivider )
             {
                 returnState = RCC_REQUEST_OK;
                 break;
@@ -347,7 +351,9 @@ rcc_RequestState_t Rcc_ClkBus_Set_APB1Divider( rcc_APB1_Div_t dividerId )
 
         for( uint32_t iterationCnt = 0u; RCC_CLKBUS_TIMEOUT_RAW > iterationCnt; iterationCnt ++ )
         {
-            if( (uint32_t)dividerId == LL_RCC_GetAPB1Prescaler() )
+            const uint32_t actualDivider = LL_RCC_GetAPB1Prescaler();
+
+            if( (uint32_t)dividerId == actualDivider )
             {
                 returnState = RCC_REQUEST_OK;
                 break;
@@ -457,7 +463,9 @@ rcc_RequestState_t Rcc_ClkBus_Set_APB2Divider( rcc_APB2_Div_t dividerId )
 
         for( uint32_t iterationCnt = 0u; RCC_CLKBUS_TIMEOUT_RAW > iterationCnt; iterationCnt ++ )
         {
-            if( (uint32_t)dividerId == LL_RCC_GetAPB2Prescaler() )
+            const uint32_t actualDivider = LL_RCC_GetAPB2Prescaler();
+
+            if( (uint32_t)dividerId == actualDivider )
             {
                 returnState = RCC_REQUEST_OK;
                 break;

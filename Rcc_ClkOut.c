@@ -271,7 +271,14 @@ rcc_RequestState_t Rcc_ClkOut_Set_ClockDivider( rcc_ClkOut_Id_t outId, rcc_ClkOu
     else if( 0u == rcc_ClkOutConfig[ outId ].PreMask )
     {
         /* Output without divider - only "not divided" is accepted */
-        retState = ( RCC_CLK_OUT_DIV_MIN == clkDivider ) ? RCC_REQUEST_OK : RCC_REQUEST_ERROR;
+        if( RCC_CLK_OUT_DIV_MIN == clkDivider )
+        {
+            retState = RCC_REQUEST_OK;
+        }
+        else
+        {
+            retState = RCC_REQUEST_ERROR;
+        }
     }
     else
     {
