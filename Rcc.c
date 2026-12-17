@@ -172,6 +172,11 @@
 /** SysTick reload register holds ticks count decremented by 1 */
 #define RCC_SYSTICK_RELOAD_OFFSET               ( 1u )
 
+/** Dividers of the HSI oscillator supported by \ref Rcc_Set_OscDiv */
+#define RCC_OSC_DIVIDER_2                   ( 2u )
+#define RCC_OSC_DIVIDER_4                   ( 4u )
+#define RCC_OSC_DIVIDER_8                   ( 8u )
+
 /* ============================== TYPEDEFS ================================== */
 
 /**
@@ -282,7 +287,7 @@ static const rcc_Hsi48TrimConfigStruct_t rcc_Hsi48TrimLut[ RCC_HSI48_TRIM_SRC_CN
 /* ------------------------- Peripherals arrays ----------------------------- */
 
 /** \brief Configuration array of registers used by peripheral buses */
-const rcc_ClkBusConfigStruct_t         rcc_ClkBusConfigStruct[] =
+static const rcc_ClkBusConfigStruct_t  rcc_ClkBusConfigStruct[] =
 {
   { .ClkBusId = RCC_CLK_BUS_AHB1  , .EnableRegId = RCC_REG_AHB1ENR , .SleepRegId = RCC_REG_AHB1LPENR , .ResetRegId = RCC_REG_AHB1RSTR  },
   { .ClkBusId = RCC_CLK_BUS_AHB2  , .EnableRegId = RCC_REG_AHB2ENR , .SleepRegId = RCC_REG_AHB2LPENR , .ResetRegId = RCC_REG_AHB2RSTR  },
@@ -298,7 +303,7 @@ const rcc_ClkBusConfigStruct_t         rcc_ClkBusConfigStruct[] =
 _Static_assert( (sizeof(rcc_ClkBusConfigStruct) / sizeof(rcc_ClkBusConfigStruct_t)) == RCC_CLK_BUS_CNT, "Rcc: rcc_ClkBusConfigStruct has incorrect size." );
 
 
-const rcc_ClkSrcConfigStruct_t rcc_PeriphClkSrcConfig[] =
+static const rcc_ClkSrcConfigStruct_t rcc_PeriphClkSrcConfig[] =
 {
   { .PeriphClkSrcId = RCC_CLK_SRC_SYSCLK   , .ClkSrcCallback = Rcc_ClkBus_Get_SysClk    },
   { .PeriphClkSrcId = RCC_CLK_SRC_PLL1RCLK , .ClkSrcCallback = Rcc_Pll_Get_1_RClk       },
@@ -328,7 +333,7 @@ _Static_assert( (sizeof(rcc_PeriphClkSrcConfig) / sizeof(rcc_ClkSrcConfigStruct_
 
 
 /** \brief Configuration array of MCU peripherals. */
-const rcc_PeriphConfigStruct_t          rcc_ConfigStruct[] =
+static const rcc_PeriphConfigStruct_t   rcc_ConfigStruct[] =
 {
   { .PeriphId = RCC_PERIPH_FLASH             , .ClkSrcId = RCC_CLK_SRC_AHBCLK  , .BlockId = RCC_BLOCK_FLASH    , .ClkMuxId = RCC_CLK_MUX_LIST_CNT          },
   { .PeriphId = RCC_PERIPH_SBS               , .ClkSrcId = RCC_CLK_SRC_APB3CLK , .BlockId = RCC_BLOCK_SBS      , .ClkMuxId = RCC_CLK_MUX_LIST_CNT          },
@@ -1010,7 +1015,7 @@ _Static_assert( (sizeof(rcc_ConfigStruct) / sizeof(rcc_PeriphConfigStruct_t)) ==
  *
  * This array is created to reduce size of configuration.
  */
-const rcc_BlockConfigStruct_t           rcc_PeriphBlockConfig[] =
+static const rcc_BlockConfigStruct_t    rcc_PeriphBlockConfig[] =
 {
   { .BlockId = RCC_BLOCK_FLASH      , .ClkBusId = RCC_CLK_BUS_AHB1      , .StateMask = RCC_AHB1ENR_FLITFEN      , .LpCtrlMask = RCC_AHB1LPENR_FLITFLPEN      , .RstCtrlMask = RCC_UNSUPPORTED_FUNCTION   },
   { .BlockId = RCC_BLOCK_SBS        , .ClkBusId = RCC_CLK_BUS_APB3      , .StateMask = RCC_APB3ENR_SBSEN        , .LpCtrlMask = RCC_APB3LPENR_SBSLPEN        , .RstCtrlMask = RCC_UNSUPPORTED_FUNCTION   },
@@ -1471,15 +1476,27 @@ rcc_RequestState_t Rcc_Init( rcc_ConfigStruct_t * const clockConfig )
         {
             retState = Rcc_Set_PeriphActive( RCC_PERIPH_FLASH );
         }
+        else
+        {
+            /* Previous step failed */
+        }
 
         if( RCC_REQUEST_OK == retState )
         {
             retState = Rcc_Set_PeriphActive( RCC_PERIPH_SBS );
         }
+        else
+        {
+            /* Previous step failed */
+        }
 
         if( RCC_REQUEST_OK == retState )
         {
             retState = Rcc_Set_FlashPrefetchActive();
+        }
+        else
+        {
+            /* Previous step failed */
         }
 
 #if defined (PWR_UCPDR_UCPD_DBDIS)
@@ -1557,18 +1574,26 @@ rcc_RequestState_t Rcc_Init( rcc_ConfigStruct_t * const clockConfig )
 
         if( RCC_REQUEST_OK == retState )
         {
-            retState = Rcc_ClkSrc_Set_HseActive( clockConfig->HSE_ClockType );
+            retState = Rcc_ClkSrc_Set_HseActive( clockConfig->HseClockType );
+        }
+        else
+        {
+            /* Previous step failed */
         }
 
         if( RCC_REQUEST_OK == retState )
         {
-            retState = Rcc_ClkSrc_Set_HseClk( clockConfig->HSE_Frequency_Hz );
+            retState = Rcc_ClkSrc_Set_HseClk( clockConfig->HseFrequencyHz );
+        }
+        else
+        {
+            /* Previous step failed */
         }
 
         if( RCC_REQUEST_OK == retState )
         {
             /* Clock security system supervises HSE from now on (HSE is ready) */
-            retState = Rcc_Set_HseCssState( clockConfig->CSS_Enable, clockConfig->HSE_ClockType );
+            retState = Rcc_Set_HseCssState( clockConfig->CssEnable, clockConfig->HseClockType );
         }
         else
         {
@@ -1577,15 +1602,15 @@ rcc_RequestState_t Rcc_Init( rcc_ConfigStruct_t * const clockConfig )
 
         if( RCC_REQUEST_OK == retState )
         {
-            retState = Rcc_ClkSrc_Set_LseConfig( clockConfig->LSE_ClockType, clockConfig->LSE_Drive );
+            retState = Rcc_ClkSrc_Set_LseConfig( clockConfig->LseClockType, clockConfig->LseDrive );
         }
         else
         {
             /* Previous step failed */
         }
 
-        if( ( RCC_REQUEST_OK    == retState                    ) &&
-            ( RCC_LSE_TYPE_NONE != clockConfig->LSE_ClockType )    )
+        if( ( RCC_REQUEST_OK    == retState                   ) &&
+            ( RCC_LSE_TYPE_NONE != clockConfig->LseClockType )    )
         {
             /* LSE is enabled without waiting for the crystal start-up, running LSE with
              * the same configuration is kept (LSE in backup domain runs over resets) */
@@ -1600,38 +1625,66 @@ rcc_RequestState_t Rcc_Init( rcc_ConfigStruct_t * const clockConfig )
         {
             if( RCC_REQUEST_OK == retState )
             {
-                retState = Rcc_Pll_Set_Config( pllId, &clockConfig->Pll_Config[ pllId ] );
+                retState = Rcc_Pll_Set_Config( pllId, &clockConfig->PllConfig[ pllId ] );
+            }
+            else
+            {
+                /* Previous step failed */
             }
         }
 
         if( RCC_REQUEST_OK == retState )
         {
-            retState = Rcc_ClkBus_Set_AHBDivider( clockConfig->AHB_Divider );
+            retState = Rcc_ClkBus_Set_AHBDivider( clockConfig->AhbDivider );
+        }
+        else
+        {
+            /* Previous step failed */
         }
 
         if( RCC_REQUEST_OK == retState )
         {
-            retState = Rcc_ClkBus_Set_APB1Divider( clockConfig->APB1_Divider );
+            retState = Rcc_ClkBus_Set_APB1Divider( clockConfig->Apb1Divider );
+        }
+        else
+        {
+            /* Previous step failed */
         }
 
         if( RCC_REQUEST_OK == retState )
         {
-            retState = Rcc_ClkBus_Set_APB2Divider( clockConfig->APB2_Divider );
+            retState = Rcc_ClkBus_Set_APB2Divider( clockConfig->Apb2Divider );
+        }
+        else
+        {
+            /* Previous step failed */
         }
 
         if( RCC_REQUEST_OK == retState )
         {
-            retState = Rcc_ClkBus_Set_APB3Divider( clockConfig->APB3_Divider );
+            retState = Rcc_ClkBus_Set_APB3Divider( clockConfig->Apb3Divider );
+        }
+        else
+        {
+            /* Previous step failed */
         }
 
         if( RCC_REQUEST_OK == retState )
         {
             retState = Rcc_ClkBus_Set_SysClkSource( clockConfig->SystemClockSource );
         }
+        else
+        {
+            /* Previous step failed */
+        }
 
         if( RCC_REQUEST_OK == retState )
         {
             retState = Rcc_Set_PeriphActive( RCC_PERIPH_FLASH );
+        }
+        else
+        {
+            /* Previous step failed */
         }
 
         if( RCC_REQUEST_OK == retState )
@@ -1668,6 +1721,10 @@ rcc_RequestState_t Rcc_Init( rcc_ConfigStruct_t * const clockConfig )
                 /* Error during initialization process */
             }
         }
+        else
+        {
+            /* Previous step failed */
+        }
 
         for( rcc_ClkOut_Id_t clkOutId = 0u; RCC_CLK_OUT_CNT > clkOutId; clkOutId++ )
         {
@@ -1677,6 +1734,10 @@ rcc_RequestState_t Rcc_Init( rcc_ConfigStruct_t * const clockConfig )
                 (void)Rcc_Set_ClkOutSource( clkOutId, clockConfig->McoConfig[ clkOutId ].ClockSource );
 
                 (void)Rcc_Set_ClkOutDivider( clkOutId, clockConfig->McoConfig[ clkOutId ].ClockDivider );
+            }
+            else
+            {
+                /* Previous step failed */
             }
         }
     }
@@ -1739,16 +1800,16 @@ rcc_RequestState_t Rcc_Get_DefaultConfig( rcc_ConfigStruct_t * const clockConfig
 
     if( RCC_NULL_PTR != clockConfig )
     {
-        clockConfig->HSE_ClockType     = RCC_DEFAULT_HSE_TYPE;
-        clockConfig->HSE_Frequency_Hz  = RCC_DEFAULT_HSE_FREQ_HZ;
-        clockConfig->LSE_ClockType     = RCC_DEFAULT_LSE_TYPE;
-        clockConfig->LSE_Drive         = RCC_LSE_DRIVE_MEDIUM_LOW;
+        clockConfig->HseClockType      = RCC_DEFAULT_HSE_TYPE;
+        clockConfig->HseFrequencyHz    = RCC_DEFAULT_HSE_FREQ_HZ;
+        clockConfig->LseClockType      = RCC_DEFAULT_LSE_TYPE;
+        clockConfig->LseDrive          = RCC_LSE_DRIVE_MEDIUM_LOW;
         clockConfig->SystemClockSource = RCC_SYSTEM_CLOCK_SOURCE_PLL;
-        clockConfig->CSS_Enable        = RCC_FUNCTION_INACTIVE;
-        clockConfig->AHB_Divider       = RCC_AHB_DIVIDER_1;
-        clockConfig->APB1_Divider      = RCC_APB1_DIVIDER_1;
-        clockConfig->APB2_Divider      = RCC_APB2_DIVIDER_1;
-        clockConfig->APB3_Divider      = RCC_APB3_DIVIDER_1;
+        clockConfig->CssEnable         = RCC_FUNCTION_INACTIVE;
+        clockConfig->AhbDivider        = RCC_AHB_DIVIDER_1;
+        clockConfig->Apb1Divider       = RCC_APB1_DIVIDER_1;
+        clockConfig->Apb2Divider       = RCC_APB2_DIVIDER_1;
+        clockConfig->Apb3Divider       = RCC_APB3_DIVIDER_1;
         clockConfig->FlashLatency      = RCC_FLASH_LATENCY_4_WS;
         clockConfig->VoltageScaling    = RCC_PWR_VOLTAGE_SCALE_0;
         clockConfig->SysTickInterval   = RCC_DEFAULT_SYSTICK_INTERVAL_MS;
@@ -1763,27 +1824,27 @@ rcc_RequestState_t Rcc_Get_DefaultConfig( rcc_ConfigStruct_t * const clockConfig
         clockConfig->McoConfig[ RCC_CLK_OUT_LSCO ].ClockDivider = RCC_DEFAULT_CLK_OUT_DIV;
 
 
-        clockConfig->Pll_Config[ RCC_PLL_1 ].Pll_Source   = RCC_PLL_SRC_HSI;
-        clockConfig->Pll_Config[ RCC_PLL_1 ].M_Divider    = RCC_DEFAULT_PLL_M_DIV;
-        clockConfig->Pll_Config[ RCC_PLL_1 ].N_Multiplier = RCC_DEFAULT_PLL_N_MULT;
-        clockConfig->Pll_Config[ RCC_PLL_1 ].P_Divider    = RCC_DEFAULT_PLL_OUT_DIV;
-        clockConfig->Pll_Config[ RCC_PLL_1 ].Q_Divider    = RCC_DEFAULT_PLL_OUT_DIV;
-        clockConfig->Pll_Config[ RCC_PLL_1 ].R_Divider    = RCC_DEFAULT_PLL_OUT_DIV;
+        clockConfig->PllConfig[ RCC_PLL_1 ].PllSource    = RCC_PLL_SRC_HSI;
+        clockConfig->PllConfig[ RCC_PLL_1 ].MDivider     = RCC_DEFAULT_PLL_M_DIV;
+        clockConfig->PllConfig[ RCC_PLL_1 ].NMultiplier  = RCC_DEFAULT_PLL_N_MULT;
+        clockConfig->PllConfig[ RCC_PLL_1 ].PDivider     = RCC_DEFAULT_PLL_OUT_DIV;
+        clockConfig->PllConfig[ RCC_PLL_1 ].QDivider     = RCC_DEFAULT_PLL_OUT_DIV;
+        clockConfig->PllConfig[ RCC_PLL_1 ].RDivider     = RCC_DEFAULT_PLL_OUT_DIV;
 
-        clockConfig->Pll_Config[ RCC_PLL_2 ].Pll_Source   = RCC_PLL_SRC_HSI;
-        clockConfig->Pll_Config[ RCC_PLL_2 ].M_Divider    = RCC_DEFAULT_PLL_M_DIV;
-        clockConfig->Pll_Config[ RCC_PLL_2 ].N_Multiplier = RCC_DEFAULT_PLL_N_MULT;
-        clockConfig->Pll_Config[ RCC_PLL_2 ].P_Divider    = RCC_DEFAULT_PLL_OUT_DIV;
-        clockConfig->Pll_Config[ RCC_PLL_2 ].Q_Divider    = RCC_DEFAULT_PLL_OUT_DIV;
-        clockConfig->Pll_Config[ RCC_PLL_2 ].R_Divider    = RCC_DEFAULT_PLL_OUT_DIV;
+        clockConfig->PllConfig[ RCC_PLL_2 ].PllSource    = RCC_PLL_SRC_HSI;
+        clockConfig->PllConfig[ RCC_PLL_2 ].MDivider     = RCC_DEFAULT_PLL_M_DIV;
+        clockConfig->PllConfig[ RCC_PLL_2 ].NMultiplier  = RCC_DEFAULT_PLL_N_MULT;
+        clockConfig->PllConfig[ RCC_PLL_2 ].PDivider     = RCC_DEFAULT_PLL_OUT_DIV;
+        clockConfig->PllConfig[ RCC_PLL_2 ].QDivider     = RCC_DEFAULT_PLL_OUT_DIV;
+        clockConfig->PllConfig[ RCC_PLL_2 ].RDivider     = RCC_DEFAULT_PLL_OUT_DIV;
 
 #if defined(RCC_CR_PLL3ON)
-        clockConfig->Pll_Config[ RCC_PLL_3 ].Pll_Source   = RCC_PLL_SRC_HSI;
-        clockConfig->Pll_Config[ RCC_PLL_3 ].M_Divider    = RCC_DEFAULT_PLL_M_DIV;
-        clockConfig->Pll_Config[ RCC_PLL_3 ].N_Multiplier = RCC_DEFAULT_PLL_N_MULT;
-        clockConfig->Pll_Config[ RCC_PLL_3 ].P_Divider    = RCC_DEFAULT_PLL_OUT_DIV;
-        clockConfig->Pll_Config[ RCC_PLL_3 ].Q_Divider    = RCC_DEFAULT_PLL_OUT_DIV;
-        clockConfig->Pll_Config[ RCC_PLL_3 ].R_Divider    = RCC_DEFAULT_PLL_OUT_DIV;
+        clockConfig->PllConfig[ RCC_PLL_3 ].PllSource    = RCC_PLL_SRC_HSI;
+        clockConfig->PllConfig[ RCC_PLL_3 ].MDivider     = RCC_DEFAULT_PLL_M_DIV;
+        clockConfig->PllConfig[ RCC_PLL_3 ].NMultiplier  = RCC_DEFAULT_PLL_N_MULT;
+        clockConfig->PllConfig[ RCC_PLL_3 ].PDivider     = RCC_DEFAULT_PLL_OUT_DIV;
+        clockConfig->PllConfig[ RCC_PLL_3 ].QDivider     = RCC_DEFAULT_PLL_OUT_DIV;
+        clockConfig->PllConfig[ RCC_PLL_3 ].RDivider     = RCC_DEFAULT_PLL_OUT_DIV;
 #endif
         retState = RCC_REQUEST_OK;
     }
@@ -1899,6 +1960,10 @@ rcc_RequestState_t Rcc_Set_PeriphActive( rcc_PeriphId_t periphId )
                 retState = RCC_REQUEST_OK;
             }
         }
+        else
+        {
+            /* No action required */
+        }
     }
     else
     {
@@ -1995,12 +2060,13 @@ rcc_RequestState_t Rcc_Set_PeriphInactive( rcc_PeriphId_t periphId )
         }
 
         /* Kernel clock multiplexer back to the default source */
-        const rcc_ClkMuxId_t clkMuxId = rcc_ConfigStruct[ periphId ].ClkMuxId;
+        const rcc_ClkMuxId_t      clkMuxId  = rcc_ConfigStruct[ periphId ].ClkMuxId;
+        const rcc_FunctionState_t muxShared = Rcc_Get_ClkMuxShared( periphId );
 
-        if( ( RCC_REQUEST_OK        == retState                         ) &&
-            ( RCC_CLK_MUX_LIST_CNT   > clkMuxId                         ) &&
-            ( RCC_BLOCK_RTC         != blockId                          ) &&
-            ( RCC_FUNCTION_INACTIVE == Rcc_Get_ClkMuxShared( periphId ) )    )
+        if( ( RCC_REQUEST_OK        == retState  ) &&
+            ( RCC_CLK_MUX_LIST_CNT  >  clkMuxId  ) &&
+            ( RCC_BLOCK_RTC         != blockId   ) &&
+            ( RCC_FUNCTION_INACTIVE == muxShared )    )
         {
             retState = Rcc_ClkMux_Set_ClkInactive( clkMuxId );
         }
@@ -2139,7 +2205,7 @@ rcc_RequestState_t Rcc_Get_PeriphClk( rcc_PeriphId_t periphId, rcc_FreqHz_t * co
  * can be used and correct enumeration will be returned.
  *
  * \param periphId      [in]: ID of required peripheral
- * \param periphClkSrc [out]: Pointer to store peripheral ID matching the actually selected clock source. Must not be NULL.
+ * \param periphClkSrc [out]: Pointer to store peripheral ID matching the actually selected clock source. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -2170,6 +2236,10 @@ rcc_RequestState_t Rcc_Get_PeriphClkSrc( rcc_PeriphId_t periphId, rcc_PeriphId_t
                     {
                         foundPeriphId = periphSearchId;
                     }
+                    else
+                    {
+                        /* No action required */
+                    }
                 }
 
                 if( RCC_PERIPH_ID_CNT > foundPeriphId )
@@ -2180,6 +2250,10 @@ rcc_RequestState_t Rcc_Get_PeriphClkSrc( rcc_PeriphId_t periphId, rcc_PeriphId_t
                 {
                     returnState = RCC_REQUEST_ERROR;
                 }
+            }
+            else
+            {
+                /* Previous step failed */
             }
         }
         else
@@ -3546,7 +3620,7 @@ rcc_RequestState_t Rcc_Get_PllClk_OutR( rcc_PllId_t pllId, rcc_FreqHz_t *pllClk 
  * \brief Activates oscillator.
  *
  * LSE is activated with the input type and driving capability of Rcc_Init()
- * configuration (\ref rcc_ConfigStruct_t::LSE_ClockType, \ref rcc_ConfigStruct_t::LSE_Drive),
+ * configuration (\ref rcc_ConfigStruct_t::LseClockType, \ref rcc_ConfigStruct_t::LseDrive),
  * enabled LSE with the same configuration is kept (LSE is located in backup domain).
  * LSE start-up is not awaited - ready state is reported by Rcc_Get_OscState().
  *
@@ -3559,14 +3633,29 @@ rcc_RequestState_t Rcc_Set_OscActive( rcc_OscId_t oscId )
 {
     rcc_RequestState_t retState = RCC_REQUEST_ERROR;
 
-    switch( oscId )
+    if( RCC_OSC_HSI64 == oscId )
     {
-        case RCC_OSC_HSI64: retState = Rcc_ClkSrc_Set_Hsi64Active(); break;
-        case RCC_OSC_HSI48: retState = Rcc_ClkSrc_Set_Hsi48Active(); break;
-        case RCC_OSC_CSI:   retState = Rcc_ClkSrc_Set_CsiActive();   break;
-        case RCC_OSC_LSI:   retState = Rcc_ClkSrc_Set_LsiActive();   break;
-        case RCC_OSC_LSE:   retState = Rcc_ClkSrc_Set_LseActive();   break;
-        default:            retState = RCC_REQUEST_ERROR;            break;
+        retState = Rcc_ClkSrc_Set_Hsi64Active();
+    }
+    else if( RCC_OSC_HSI48 == oscId )
+    {
+        retState = Rcc_ClkSrc_Set_Hsi48Active();
+    }
+    else if( RCC_OSC_CSI == oscId )
+    {
+        retState = Rcc_ClkSrc_Set_CsiActive();
+    }
+    else if( RCC_OSC_LSI == oscId )
+    {
+        retState = Rcc_ClkSrc_Set_LsiActive();
+    }
+    else if( RCC_OSC_LSE == oscId )
+    {
+        retState = Rcc_ClkSrc_Set_LseActive();
+    }
+    else
+    {
+        retState = RCC_REQUEST_ERROR;
     }
 
     return ( retState );
@@ -3587,14 +3676,29 @@ rcc_RequestState_t Rcc_Set_OscInactive( rcc_OscId_t oscId )
 {
     rcc_RequestState_t retState = RCC_REQUEST_ERROR;
 
-    switch( oscId )
+    if( RCC_OSC_HSI64 == oscId )
     {
-        case RCC_OSC_HSI64: retState = Rcc_ClkSrc_Set_Hsi64Inactive(); break;
-        case RCC_OSC_HSI48: retState = Rcc_ClkSrc_Set_Hsi48Inactive(); break;
-        case RCC_OSC_CSI:   retState = Rcc_ClkSrc_Set_CsiInactive();   break;
-        case RCC_OSC_LSI:   retState = Rcc_ClkSrc_Set_LsiInactive();   break;
-        case RCC_OSC_LSE:   retState = Rcc_ClkSrc_Set_LseInactive();   break;
-        default:            retState = RCC_REQUEST_ERROR;              break;
+        retState = Rcc_ClkSrc_Set_Hsi64Inactive();
+    }
+    else if( RCC_OSC_HSI48 == oscId )
+    {
+        retState = Rcc_ClkSrc_Set_Hsi48Inactive();
+    }
+    else if( RCC_OSC_CSI == oscId )
+    {
+        retState = Rcc_ClkSrc_Set_CsiInactive();
+    }
+    else if( RCC_OSC_LSI == oscId )
+    {
+        retState = Rcc_ClkSrc_Set_LsiInactive();
+    }
+    else if( RCC_OSC_LSE == oscId )
+    {
+        retState = Rcc_ClkSrc_Set_LseInactive();
+    }
+    else
+    {
+        retState = RCC_REQUEST_ERROR;
     }
 
     return ( retState );
@@ -3614,14 +3718,29 @@ rcc_RequestState_t Rcc_Get_OscState( rcc_OscId_t oscId, rcc_FunctionState_t * co
 {
     rcc_RequestState_t reqState = RCC_REQUEST_ERROR;
 
-    switch( oscId )
+    if( RCC_OSC_HSI64 == oscId )
     {
-        case RCC_OSC_HSI64: reqState = Rcc_ClkSrc_Get_Hsi64State( retState ); break;
-        case RCC_OSC_HSI48: reqState = Rcc_ClkSrc_Get_Hsi48State( retState ); break;
-        case RCC_OSC_CSI:   reqState = Rcc_ClkSrc_Get_CsiState( retState );   break;
-        case RCC_OSC_LSI:   reqState = Rcc_ClkSrc_Get_LsiState( retState );   break;
-        case RCC_OSC_LSE:   reqState = Rcc_ClkSrc_Get_LseState( retState );   break;
-        default:            reqState = RCC_REQUEST_ERROR;                     break;
+        reqState = Rcc_ClkSrc_Get_Hsi64State( retState );
+    }
+    else if( RCC_OSC_HSI48 == oscId )
+    {
+        reqState = Rcc_ClkSrc_Get_Hsi48State( retState );
+    }
+    else if( RCC_OSC_CSI == oscId )
+    {
+        reqState = Rcc_ClkSrc_Get_CsiState( retState );
+    }
+    else if( RCC_OSC_LSI == oscId )
+    {
+        reqState = Rcc_ClkSrc_Get_LsiState( retState );
+    }
+    else if( RCC_OSC_LSE == oscId )
+    {
+        reqState = Rcc_ClkSrc_Get_LseState( retState );
+    }
+    else
+    {
+        reqState = RCC_REQUEST_ERROR;
     }
 
     return ( reqState );
@@ -3653,13 +3772,25 @@ rcc_RequestState_t Rcc_Set_OscDiv( rcc_OscId_t oscId, rcc_OscDiv_t oscDiv )
 
         retState = RCC_REQUEST_OK;
 
-        switch( oscDiv )
+        if( 1u == oscDiv )
         {
-            case 1u: llDivider = LL_RCC_HSI_DIV_1;         break;
-            case 2u: llDivider = LL_RCC_HSI_DIV_2;         break;
-            case 4u: llDivider = LL_RCC_HSI_DIV_4;         break;
-            case 8u: llDivider = LL_RCC_HSI_DIV_8;         break;
-            default: retState  = RCC_REQUEST_ERROR;        break;
+            llDivider = LL_RCC_HSI_DIV_1;
+        }
+        else if( RCC_OSC_DIVIDER_2 == oscDiv )
+        {
+            llDivider = LL_RCC_HSI_DIV_2;
+        }
+        else if( RCC_OSC_DIVIDER_4 == oscDiv )
+        {
+            llDivider = LL_RCC_HSI_DIV_4;
+        }
+        else if( RCC_OSC_DIVIDER_8 == oscDiv )
+        {
+            llDivider = LL_RCC_HSI_DIV_8;
+        }
+        else
+        {
+            retState  = RCC_REQUEST_ERROR;
         }
 
         if( RCC_REQUEST_OK == retState )
@@ -3672,8 +3803,11 @@ rcc_RequestState_t Rcc_Set_OscDiv( rcc_OscId_t oscId, rcc_OscDiv_t oscDiv )
 
             for( uint32_t iterationCnt = 0u; RCC_TIMEOUT_RAW > iterationCnt; iterationCnt ++ )
             {
-                if( ( llDivider == LL_RCC_HSI_GetDivider()     ) &&
-                    ( 0u        != LL_RCC_HSI_IsDividerReady() )    )
+                const uint32_t actualDivider = LL_RCC_HSI_GetDivider();
+                const uint32_t dividerReady  = LL_RCC_HSI_IsDividerReady();
+
+                if( ( llDivider == actualDivider ) &&
+                    ( 0u        != dividerReady  )    )
                 {
                     retState = RCC_REQUEST_OK;
                     break;
@@ -3684,8 +3818,10 @@ rcc_RequestState_t Rcc_Set_OscDiv( rcc_OscId_t oscId, rcc_OscDiv_t oscDiv )
                 }
             }
 
-            if( ( RCC_REQUEST_OK == retState                            ) &&
-                ( RCC_REQUEST_OK == Rcc_ClkBus_Get_AHBClk( &hclkFreq ) )    )
+            const rcc_RequestState_t clkState = Rcc_ClkBus_Get_AHBClk( &hclkFreq );
+
+            if( ( RCC_REQUEST_OK == retState ) &&
+                ( RCC_REQUEST_OK == clkState )    )
             {
                 LL_SetSystemCoreClock( hclkFreq );
             }
@@ -3927,6 +4063,10 @@ rcc_RequestState_t Rcc_Set_Hsi48TrimActive( rcc_Hsi48TrimSrc_t trimSource )
         if( RCC_REQUEST_OK == retState )
         {
             retState = Rcc_Set_OscActive( RCC_OSC_HSI48 );
+        }
+        else
+        {
+            /* Previous step failed */
         }
 
         if( RCC_REQUEST_OK == retState )
@@ -4235,7 +4375,7 @@ rcc_RequestState_t Rcc_Get_ClkOutDivider( rcc_ClkOut_Id_t outId, rcc_ClkOut_Div_
  *        \ref Rcc_Set_ResetSourceClear is called or power-on reset occurs.
  *
  * \param resetSrc   [in]: Reset source identification, value from \ref rcc_ResetSrc_t
- * \param flagState [out]: Pointer to store reset source flag state. Must not be NULL.
+ * \param flagState [out]: Pointer to store reset source flag state. Must not be RCC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref RCC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref RCC_REQUEST_ERROR.
@@ -4355,13 +4495,25 @@ static rcc_RequestState_t Rcc_Set_ClkSrcOscActive( rcc_ClkSrcId_t clkSrcId )
     rcc_OscId_t         oscId    = RCC_OSC_CNT;
     rcc_FunctionState_t oscState = RCC_FUNCTION_INACTIVE;
 
-    switch( clkSrcId )
+    if( RCC_CLK_SRC_HSI64CLK == clkSrcId )
     {
-        case RCC_CLK_SRC_HSI64CLK: oscId = RCC_OSC_HSI64; break;
-        case RCC_CLK_SRC_HSI48CLK: oscId = RCC_OSC_HSI48; break;
-        case RCC_CLK_SRC_CSI4CLK:  oscId = RCC_OSC_CSI;   break;
-        case RCC_CLK_SRC_LSICLK:   oscId = RCC_OSC_LSI;   break;
-        default:                   oscId = RCC_OSC_CNT;   break;
+        oscId = RCC_OSC_HSI64;
+    }
+    else if( RCC_CLK_SRC_HSI48CLK == clkSrcId )
+    {
+        oscId = RCC_OSC_HSI48;
+    }
+    else if( RCC_CLK_SRC_CSI4CLK == clkSrcId )
+    {
+        oscId = RCC_OSC_CSI;
+    }
+    else if( RCC_CLK_SRC_LSICLK == clkSrcId )
+    {
+        oscId = RCC_OSC_LSI;
+    }
+    else
+    {
+        oscId = RCC_OSC_CNT;
     }
 
     if( RCC_OSC_CNT > oscId )
@@ -4407,7 +4559,9 @@ static rcc_FunctionState_t Rcc_Get_ClkMuxShared( rcc_PeriphId_t periphId )
     rcc_ClkMuxId_t        ownSelected = RCC_CLK_MUX_LIST_CNT;
     const rcc_BlockList_t ownBlockId  = rcc_ConfigStruct[ periphId ].BlockId;
 
-    if( RCC_REQUEST_OK == Rcc_ClkMux_Get_ClkSrc( rcc_ConfigStruct[ periphId ].ClkMuxId, &ownSelected ) )
+    const rcc_RequestState_t muxState = Rcc_ClkMux_Get_ClkSrc( rcc_ConfigStruct[ periphId ].ClkMuxId, &ownSelected );
+
+    if( RCC_REQUEST_OK == muxState )
     {
         sharedState = RCC_FUNCTION_INACTIVE;
 
@@ -4416,13 +4570,15 @@ static rcc_FunctionState_t Rcc_Get_ClkMuxShared( rcc_PeriphId_t periphId )
             const rcc_PeriphConfigStruct_t * const row           = &rcc_ConfigStruct[ rowIdx ];
             rcc_ClkMuxId_t                         otherSelected = RCC_CLK_MUX_LIST_CNT;
             rcc_FunctionState_t                    otherState    = RCC_FUNCTION_INACTIVE;
+            const rcc_RequestState_t               otherMuxState = Rcc_ClkMux_Get_ClkSrc( row->ClkMuxId, &otherSelected );
+            const rcc_RequestState_t               periphState   = Rcc_Get_PeriphState( (rcc_PeriphId_t)rowIdx, &otherState );
 
-            if( ( ownBlockId           != row->BlockId                                                 ) &&
-                ( RCC_CLK_MUX_LIST_CNT  > row->ClkMuxId                                                ) &&
-                ( RCC_REQUEST_OK       == Rcc_ClkMux_Get_ClkSrc( row->ClkMuxId, &otherSelected )       ) &&
-                ( ownSelected          == otherSelected                                                ) &&
-                ( RCC_REQUEST_OK       == Rcc_Get_PeriphState( (rcc_PeriphId_t)rowIdx, &otherState )   ) &&
-                ( RCC_FUNCTION_ACTIVE  == otherState                                                   )    )
+            if( ( ownBlockId           != row->BlockId  ) &&
+                ( RCC_CLK_MUX_LIST_CNT >  row->ClkMuxId ) &&
+                ( RCC_REQUEST_OK       == otherMuxState ) &&
+                ( ownSelected          == otherSelected ) &&
+                ( RCC_REQUEST_OK       == periphState   ) &&
+                ( RCC_FUNCTION_ACTIVE  == otherState    )    )
             {
                 sharedState = RCC_FUNCTION_ACTIVE;
                 break;
@@ -4756,13 +4912,13 @@ static rcc_RequestState_t Rcc_Get_ExpectedSysClkFrequency( rcc_ConfigStruct_t * 
     {
         if( RCC_SYSTEM_CLOCK_SOURCE_PLL == clockConfig->SystemClockSource )
         {
-            if( RCC_PLL_SRC_HSI == clockConfig->Pll_Config[ RCC_PLL_1 ].Pll_Source )
+            if( RCC_PLL_SRC_HSI == clockConfig->PllConfig[ RCC_PLL_1 ].PllSource )
             {
                 retState = Rcc_ClkSrc_Get_Hsi64Clk( &pllSrcFreq );
             }
-            else if( RCC_PLL_SRC_HSE == clockConfig->Pll_Config[ RCC_PLL_1 ].Pll_Source )
+            else if( RCC_PLL_SRC_HSE == clockConfig->PllConfig[ RCC_PLL_1 ].PllSource )
             {
-                pllSrcFreq = clockConfig->HSE_Frequency_Hz;
+                pllSrcFreq = clockConfig->HseFrequencyHz;
                 retState = RCC_REQUEST_OK;
             }
             else
@@ -4774,9 +4930,9 @@ static rcc_RequestState_t Rcc_Get_ExpectedSysClkFrequency( rcc_ConfigStruct_t * 
             if( RCC_REQUEST_ERROR != retState )
             {
                  *sysClk = __LL_RCC_CALC_PLL1CLK_P_FREQ( pllSrcFreq,
-                                                         clockConfig->Pll_Config[ RCC_PLL_1 ].M_Divider,
-                                                         clockConfig->Pll_Config[ RCC_PLL_1 ].N_Multiplier,
-                                                         clockConfig->Pll_Config[ RCC_PLL_1 ].P_Divider );
+                                                         clockConfig->PllConfig[ RCC_PLL_1 ].MDivider,
+                                                         clockConfig->PllConfig[ RCC_PLL_1 ].NMultiplier,
+                                                         clockConfig->PllConfig[ RCC_PLL_1 ].PDivider );
             }
             else
             {
@@ -4790,7 +4946,7 @@ static rcc_RequestState_t Rcc_Get_ExpectedSysClkFrequency( rcc_ConfigStruct_t * 
         }
         else if( RCC_SYSTEM_CLOCK_SOURCE_HSE == clockConfig->SystemClockSource )
         {
-            *sysClk  = clockConfig->HSE_Frequency_Hz;
+            *sysClk  = clockConfig->HseFrequencyHz;
             retState = RCC_REQUEST_OK;
         }
         else

@@ -383,13 +383,13 @@ void It_Rcc_Set_PllConfig_Pll2UnusedOutput_Disabled( void )
     rcc_FreqHz_t          outPClk = 0u;
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_DefaultConfig( &config ) );
-    pllConfig = config.Pll_Config[ RCC_PLL_1 ];
+    pllConfig = config.PllConfig[ RCC_PLL_1 ];
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Set_PllConfig( RCC_PLL_2, &pllConfig ) );
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_PllClk_OutQ( RCC_PLL_2, &outQClk ) );
     TEST_ASSERT_NOT_EQUAL( 0u, outQClk );
 
-    pllConfig.Q_Divider = 0u;
+    pllConfig.QDivider  = 0u;
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Set_PllConfig( RCC_PLL_2, &pllConfig ) );
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_PllClk_OutQ( RCC_PLL_2, &outQClk ) );
     TEST_ASSERT_EQUAL_UINT32( 0u, outQClk );
@@ -575,7 +575,7 @@ void It_Rcc_Set_OscActive_LseCrystal_StateReadBack( void )
     uint32_t            bdcrValue = 0u;
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_DefaultConfig( &config ) );
-    config.LSE_ClockType = RCC_LSE_TYPE_CRYSTAL;
+    config.LseClockType  = RCC_LSE_TYPE_CRYSTAL;
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Init( &config ) );
 
@@ -638,7 +638,7 @@ void It_Rcc_Set_OscActive_Csi_StateReadBack( void )
  *
  * \details Rcc_Init() with default configuration (PLL1 from HSI), HSE crystal (not started
  *          by the default configuration, bug AB#2115) and CSS
- *          enabled (bug AB#978 - CSS_Enable of the configuration was ignored), HSE
+ *          enabled (bug AB#978 - CssEnable of the configuration was ignored), HSE
  *          supervised for 10 ms. Rcc_Init() repeated with the same configuration - HSE
  *          is stopped and restarted, the clock detector is disabled while HSE is
  *          stopped (RM0481 Rev 5 11.4.10, RM0492 Rev 3 10.4.10), HSE supervised for
@@ -653,8 +653,8 @@ void It_Rcc_Init_HseCss_EnabledWithoutFailure( void )
     rcc_ConfigStruct_t config;
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_DefaultConfig( &config ) );
-    config.HSE_ClockType = RCC_HSE_TYPE_CRYSTAL;
-    config.CSS_Enable    = RCC_FUNCTION_ACTIVE;
+    config.HseClockType  = RCC_HSE_TYPE_CRYSTAL;
+    config.CssEnable     = RCC_FUNCTION_ACTIVE;
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Init( &config ) );
 

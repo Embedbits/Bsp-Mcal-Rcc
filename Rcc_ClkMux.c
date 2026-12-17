@@ -627,13 +627,15 @@ rcc_RequestState_t Rcc_ClkMux_Init( void )
 
     for( rcc_ClkMuxId_t clkMuxId = 0u; RCC_CLK_MUX_LIST_CNT > clkMuxId; clkMuxId++ )
     {
+        const rcc_RequestState_t recordState = Rcc_ClkMux_Check_Record( clkMuxId );
+
         if( clkMuxId != rcc_ClkMuxConfig[ clkMuxId ].ClkMuxId )
         {
             /* Configuration error: Indexes do not match */
             retState = RCC_REQUEST_ERROR;
             break;
         }
-        else if( RCC_REQUEST_OK != Rcc_ClkMux_Check_Record( clkMuxId ) )
+        else if( RCC_REQUEST_OK != recordState )
         {
             /* Configuration error: Clock source value does not belong to the multiplexer field */
             retState = RCC_REQUEST_ERROR;
@@ -810,7 +812,9 @@ rcc_RequestState_t Rcc_ClkMux_Get_ClkSrc( rcc_ClkMuxId_t clkMuxIdIn, rcc_ClkMuxI
                                                    ( blockId       == rcc_ClkMuxConfig[ muxId ].BlockId         ) &&
                                                    ( defaultClkMux == rcc_ClkMuxConfig[ muxId ].DefaultClkMuxId );    muxId ++ )
         {
-            if( Rcc_ClkMux_Get_FieldVal( muxId ) == actualRegVal )
+            const uint32_t fieldVal = Rcc_ClkMux_Get_FieldVal( muxId );
+
+            if( fieldVal == actualRegVal )
             {
                 *clkMuxId = rcc_ClkMuxConfig[ muxId ].ClkMuxId;
                 retState  = RCC_REQUEST_OK;

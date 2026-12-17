@@ -916,7 +916,7 @@ rcc_RequestState_t Rcc_ClkSrc_Get_LseState( rcc_FunctionState_t *retState )
 /**
  * \brief Returns value of Low Speed External (LSE) frequency
  *
- * \param lseClk [out]: Pointer to store frequency of LSE clock in Hz. Must not be NULL.
+ * \param lseClk [out]: Pointer to store frequency of LSE clock in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *        otherwise return error.

@@ -85,7 +85,7 @@ while the PLL is stopped or the output is disabled - the output has no clock.
 
 ### Clock Sources
 Oscillators except HSE (`rcc_OscId_t`: HSI64, HSI48, CSI, LSI, LSE). HSE is configured by
-`rcc_ConfigStruct_t` (`HSE_ClockType`, `HSE_Frequency_Hz`) and started by `Rcc_Init()`.
+`rcc_ConfigStruct_t` (`HseClockType`, `HseFrequencyHz`) and started by `Rcc_Init()`.
 
 `Rcc_Get_DefaultConfig()` (used by StartUp) starts neither HSE nor LSE (`RCC_HSE_TYPE_NONE`,
 `RCC_LSE_TYPE_NONE`, system clock from PLL1 clocked by HSI): external oscillators are board specific and an
@@ -100,7 +100,7 @@ clock gives it by the board defines (defines of the board in `ItBoards.json` / t
 - `rcc_RequestState_t Rcc_Set_OscDiv(rcc_OscId_t oscId, rcc_OscDiv_t oscDiv)`
 - `rcc_RequestState_t Rcc_Get_OscDiv(rcc_OscId_t oscId, rcc_OscDiv_t * const oscDiv)`
 
-**HSE clock security system** (`CSS_Enable` of the `Rcc_Init()` configuration, default inactive) is
+**HSE clock security system** (`CssEnable` of the `Rcc_Init()` configuration, default inactive) is
 enabled by `Rcc_Init()` when HSE is ready; the CSS without HSE (`RCC_HSE_TYPE_NONE`) or an invalid state
 is rejected. Once enabled, the CSS is disabled by a system reset or Standby mode only. A HSE failure
 switches the system clock to HSI (or CSI) by hardware and generates NMI, which is repeated until the
@@ -113,9 +113,9 @@ LSE and LSI are located in the backup domain - the backup domain write protectio
 **LSE** is enabled by `Rcc_Init()` (and by `Rcc_Set_OscActive(RCC_OSC_LSE)`) with the input type
 and driving capability of the `Rcc_Init()` configuration. The start-up of the crystal is not
 awaited - the ready state is reported by `Rcc_Get_OscState(RCC_OSC_LSE, ...)`:
-- `LSE_ClockType` (`rcc_LseType_t`): `RCC_LSE_TYPE_CRYSTAL`, `RCC_LSE_TYPE_SIG_DIGITAL_IN`
+- `LseClockType` (`rcc_LseType_t`): `RCC_LSE_TYPE_CRYSTAL`, `RCC_LSE_TYPE_SIG_DIGITAL_IN`
   (digital bypass, `LSEBYP = 1`, `LSEEXT = 1`) or `RCC_LSE_TYPE_NONE` (`Rcc_Init()` leaves LSE untouched, activation returns error).
-- `LSE_Drive` (`rcc_LseDrive_t`): `RCC_LSE_DRIVE_MEDIUM_LOW` (default), `RCC_LSE_DRIVE_MEDIUM_HIGH`,
+- `LseDrive` (`rcc_LseDrive_t`): `RCC_LSE_DRIVE_MEDIUM_LOW` (default), `RCC_LSE_DRIVE_MEDIUM_HIGH`,
   `RCC_LSE_DRIVE_HIGH` - selected according to the crystal (AN2867), ignored in bypass mode.
 
 LSE keeps running over system resets (backup domain). Enabled LSE (running or starting) with the

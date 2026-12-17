@@ -1205,27 +1205,27 @@ typedef enum
 typedef struct rcc_PllConfigStruct_t
 {
     /** Specifies clock source of the PLL's */
-    rcc_PllClkSrc_t         Pll_Source;
+    rcc_PllClkSrc_t         PllSource;
 
     /** M prescaler - divider, used by both: PLL and PLLSAI1. */
-    rcc_PllMDivider_t       M_Divider;
+    rcc_PllMDivider_t       MDivider;
 
     /** Main PLLN prescaler - multiplier. Must be in range from 8 to 86 */
-    rcc_PllNMult_t          N_Multiplier;
+    rcc_PllNMult_t          NMultiplier;
 
     /** Output P prescaler - divider. Configuration function sets the prescaler
     *  during startup, but the output must be enabled later by user.
     *  If not enabled properly, the SAI peripheral switches to HSI16 automatically. */
-    rcc_PllPDivider_t       P_Divider;
+    rcc_PllPDivider_t       PDivider;
 
     /** Output Q prescaler - divider. Configuration function sets the prescaler
     *  during startup, but the output must be enabled later by user. */
-    rcc_PllQDivider_t       Q_Divider;
+    rcc_PllQDivider_t       QDivider;
 
     /** Output R prescaler - divider. Configuration function sets the prescaler
     *  during startup and the output is enabled at the same time, if the PLL
     *  is used as the system cock source. */
-    rcc_PllRDivider_t       R_Divider;
+    rcc_PllRDivider_t       RDivider;
 
 }   rcc_PllConfigStruct_t;
 
@@ -1243,23 +1243,23 @@ typedef struct
 typedef struct rcc_ConfigStruct_t
 {
     /** Specifies HSE clock type. Ignored if HSE is not used */
-    rcc_HseType_t           HSE_ClockType;
+    rcc_HseType_t           HseClockType;
 
     /** Specified frequency of the HSE oscillator. Ignored if HSE is not used */
-    rcc_FreqHz_t            HSE_Frequency_Hz;
+    rcc_FreqHz_t            HseFrequencyHz;
 
     /** Specifies LSE clock type. LSE is enabled by Rcc_Init() (start-up not awaited),
      *  RCC_LSE_TYPE_NONE leaves LSE untouched */
-    rcc_LseType_t           LSE_ClockType;
+    rcc_LseType_t           LseClockType;
 
     /** Specifies driving capability of LSE crystal oscillator. Ignored in bypass mode */
-    rcc_LseDrive_t          LSE_Drive;
+    rcc_LseDrive_t          LseDrive;
 
     /** Specifies clock source of the whole system */
     rcc_SystemClkSrc_t      SystemClockSource;
 
     /** Specifies clock source of the main PLL */
-    rcc_PllConfigStruct_t   Pll_Config[ RCC_PLL_CNT ];
+    rcc_PllConfigStruct_t   PllConfig[ RCC_PLL_CNT ];
 
     /**
     * \brief Enables or disables Clock Security System (CSS) of HSE.
@@ -1277,16 +1277,16 @@ typedef struct rcc_ConfigStruct_t
     * \warning Once enabled, the CSS can't be turned off by software (just by
     *          reset or Standby mode).
     */
-    rcc_FunctionState_t     CSS_Enable;
+    rcc_FunctionState_t     CssEnable;
 
     /** AHB prescaler - divider */
-    rcc_AHB_Div_t           AHB_Divider;
+    rcc_AHB_Div_t           AhbDivider;
     /** APB1 prescaler - divider */
-    rcc_APB1_Div_t          APB1_Divider;
+    rcc_APB1_Div_t          Apb1Divider;
     /** APB2 prescaler - divider */
-    rcc_APB2_Div_t          APB2_Divider;
+    rcc_APB2_Div_t          Apb2Divider;
     /** APB3 prescaler - divider */
-    rcc_APB3_Div_t          APB3_Divider;
+    rcc_APB3_Div_t          Apb3Divider;
 
     /** Value of time in ms [0.001s] between SysTicks */
     rcc_Time_ms_t           SysTickInterval;

@@ -73,57 +73,57 @@ typedef struct
 
     /* ------------------- Input divider M configuration -------------------- */
 
-    rcc_RegId_t       M_DivRegId;        /**< PLL M divider register ID                      */
-    volatile uint32_t M_DivMask;         /**< PLL M divider mask                             */
+    rcc_RegId_t       MDivRegId;         /**< PLL M divider register ID                      */
+    volatile uint32_t MDivMask;          /**< PLL M divider mask                             */
 
-    rcc_PllMDivider_t M_DivStepsize;     /**< PLL M divider step size                        */
-    rcc_PllMDivider_t M_DivMaxValue;     /**< PLL M divider maximal value                    */
-    rcc_PllMDivider_t M_DivMinValue;     /**< PLL M divider minimal value                    */
+    rcc_PllMDivider_t MDivStepsize;      /**< PLL M divider step size                        */
+    rcc_PllMDivider_t MDivMaxValue;      /**< PLL M divider maximal value                    */
+    rcc_PllMDivider_t MDivMinValue;      /**< PLL M divider minimal value                    */
 
     /* ----------------- Internal multiplier N configuration ---------------- */
 
-    rcc_RegId_t       N_MultRegId;       /**< PLL N multiplier register ID                   */
-    volatile uint32_t N_MultMask;        /**< PLL N multiplier mask                          */
+    rcc_RegId_t       NMultRegId;        /**< PLL N multiplier register ID                   */
+    volatile uint32_t NMultMask;         /**< PLL N multiplier mask                          */
 
-    rcc_PllNMult_t    N_MultStepsize;    /**< PLL N multiplier step size                     */
-    rcc_PllNMult_t    N_MultMaxValue;    /**< PLL N multiplier maximal value                 */
-    rcc_PllNMult_t    N_MultMinValue;    /**< PLL N multiplier minimal value                 */
+    rcc_PllNMult_t    NMultStepsize;     /**< PLL N multiplier step size                     */
+    rcc_PllNMult_t    NMultMaxValue;     /**< PLL N multiplier maximal value                 */
+    rcc_PllNMult_t    NMultMinValue;     /**< PLL N multiplier minimal value                 */
 
     /* ----------------------- Output P configuration ----------------------- */
 
-    rcc_RegId_t       Out_P_StateRegId;  /** PLL output P activation state register ID       */
-    volatile uint32_t Out_P_StateMask;   /** PLL output P activation state mask              */
+    rcc_RegId_t       OutPStateRegId;    /** PLL output P activation state register ID       */
+    volatile uint32_t OutPStateMask;     /** PLL output P activation state mask              */
 
-    rcc_RegId_t       Out_P_ConfRegId;   /**< PLL output P configuration register ID         */
-    volatile uint32_t Out_P_ConfMask;    /**< PLL output P configuration mask                */
+    rcc_RegId_t       OutPConfRegId;     /**< PLL output P configuration register ID         */
+    volatile uint32_t OutPConfMask;      /**< PLL output P configuration mask                */
 
-    rcc_PllPDivider_t Out_P_DivStepsize; /**< PLL Q divider step size                        */
-    rcc_PllPDivider_t Out_P_DivMaxValue; /**< PLL Q divider maximal value                    */
-    rcc_PllPDivider_t Out_P_DivMinValue; /**< PLL Q divider minimal value                    */
+    rcc_PllPDivider_t OutPDivStepsize;   /**< PLL Q divider step size                        */
+    rcc_PllPDivider_t OutPDivMaxValue;   /**< PLL Q divider maximal value                    */
+    rcc_PllPDivider_t OutPDivMinValue;   /**< PLL Q divider minimal value                    */
 
     /* ----------------------- Output Q configuration ----------------------- */
 
-    rcc_RegId_t       Out_Q_StateRegId;  /** PLL output Q activation state register ID       */
-    volatile uint32_t Out_Q_StateMask;   /** PLL output Q activation state mask              */
+    rcc_RegId_t       OutQStateRegId;    /** PLL output Q activation state register ID       */
+    volatile uint32_t OutQStateMask;     /** PLL output Q activation state mask              */
 
-    rcc_RegId_t       Out_Q_ConfRegId;   /** PLL output Q configuration register ID          */
-    volatile uint32_t Out_Q_ConfMask;    /** PLL output Q configuration mask                 */
+    rcc_RegId_t       OutQConfRegId;     /** PLL output Q configuration register ID          */
+    volatile uint32_t OutQConfMask;      /** PLL output Q configuration mask                 */
 
-    rcc_PllQDivider_t Out_Q_DivStepsize; /**< PLL Q divider step size                        */
-    rcc_PllQDivider_t Out_Q_DivMaxValue; /**< PLL Q divider maximal value                    */
-    rcc_PllQDivider_t Out_Q_DivMinValue; /**< PLL Q divider minimal value                    */
+    rcc_PllQDivider_t OutQDivStepsize;   /**< PLL Q divider step size                        */
+    rcc_PllQDivider_t OutQDivMaxValue;   /**< PLL Q divider maximal value                    */
+    rcc_PllQDivider_t OutQDivMinValue;   /**< PLL Q divider minimal value                    */
 
     /* ----------------------- Output R configuration ----------------------- */
 
-    rcc_RegId_t       Out_R_StateRegId;  /** PLL output R activation state register ID       */
-    volatile uint32_t Out_R_StateMask;   /** PLL output R activation state mask              */
+    rcc_RegId_t       OutRStateRegId;    /** PLL output R activation state register ID       */
+    volatile uint32_t OutRStateMask;     /** PLL output R activation state mask              */
 
-    rcc_RegId_t       Out_R_ConfRegId;   /** PLL output R configuration register ID          */
-    volatile uint32_t Out_R_ConfMask;    /** PLL output R configuration mask                 */
+    rcc_RegId_t       OutRConfRegId;     /** PLL output R configuration register ID          */
+    volatile uint32_t OutRConfMask;      /** PLL output R configuration mask                 */
 
-    rcc_PllRDivider_t Out_R_DivStepsize; /**< PLL R divider step size                        */
-    rcc_PllRDivider_t Out_R_DivMaxValue; /**< PLL R divider maximal value                    */
-    rcc_PllRDivider_t Out_R_DivMinValue; /**< PLL R divider minimal value                    */
+    rcc_PllRDivider_t OutRDivStepsize;   /**< PLL R divider step size                        */
+    rcc_PllRDivider_t OutRDivMaxValue;   /**< PLL R divider maximal value                    */
+    rcc_PllRDivider_t OutRDivMinValue;   /**< PLL R divider minimal value                    */
 
 }   rcc_PllConfig_t;
 
@@ -169,57 +169,57 @@ static const rcc_PllConfig_t            rcc_Pll_Config[] =
 
     /* ------------------- Input divider M configuration -------------------- */
 
-    .M_DivRegId        = RCC_REG_PLL1CFGR,
-    .M_DivMask         = RCC_PLL1CFGR_PLL1M,
+    .MDivRegId         = RCC_REG_PLL1CFGR,
+    .MDivMask          = RCC_PLL1CFGR_PLL1M,
 
-    .M_DivStepsize     = 1u,  /**< PLL 1 input divider value step size. */
-    .M_DivMinValue     = 1u,  /**< PLL 1 input divider minimum value.   */
-    .M_DivMaxValue     = 63u, /**< PLL 1 input divider maximum value.   */
+    .MDivStepsize      = 1u,  /**< PLL 1 input divider value step size. */
+    .MDivMinValue      = 1u,  /**< PLL 1 input divider minimum value.   */
+    .MDivMaxValue      = 63u, /**< PLL 1 input divider maximum value.   */
 
     /* ----------------- Internal multiplier N configuration ---------------- */
 
-    .N_MultRegId       = RCC_REG_PLL1DIVR,
-    .N_MultMask        = RCC_PLL1DIVR_PLL1N,
+    .NMultRegId        = RCC_REG_PLL1DIVR,
+    .NMultMask         = RCC_PLL1DIVR_PLL1N,
 
-    .N_MultStepsize    = 1u,   /**< PLL 1 internal multiplier value step size. */
-    .N_MultMinValue    = 4u,   /**< PLL 1 internal multiplier minimum value.   */
-    .N_MultMaxValue    = 512u, /**< PLL 1 internal multiplier maximum value.   */
+    .NMultStepsize     = 1u,   /**< PLL 1 internal multiplier value step size. */
+    .NMultMinValue     = 4u,   /**< PLL 1 internal multiplier minimum value.   */
+    .NMultMaxValue     = 512u, /**< PLL 1 internal multiplier maximum value.   */
 
     /* ----------------------- Output P configuration ----------------------- */
 
-    .Out_P_StateRegId  = RCC_REG_PLL1CFGR,
-    .Out_P_StateMask   = RCC_PLL1CFGR_PLL1PEN,
+    .OutPStateRegId    = RCC_REG_PLL1CFGR,
+    .OutPStateMask     = RCC_PLL1CFGR_PLL1PEN,
 
-    .Out_P_ConfRegId   = RCC_REG_PLL1DIVR,
-    .Out_P_ConfMask    = RCC_PLL1DIVR_PLL1P,
+    .OutPConfRegId     = RCC_REG_PLL1DIVR,
+    .OutPConfMask      = RCC_PLL1DIVR_PLL1P,
 
-    .Out_P_DivStepsize = 2u,   /**< PLL 1 Output P value step size. */
-    .Out_P_DivMinValue = 2u,   /**< PLL 1 Output P minimum value.   */
-    .Out_P_DivMaxValue = 128u, /**< PLL 1 Output P maximum value.   */
+    .OutPDivStepsize   = 2u,   /**< PLL 1 Output P value step size. */
+    .OutPDivMinValue   = 2u,   /**< PLL 1 Output P minimum value.   */
+    .OutPDivMaxValue   = 128u, /**< PLL 1 Output P maximum value.   */
 
     /* ----------------------- Output Q configuration ----------------------- */
 
-    .Out_Q_StateRegId  = RCC_REG_PLL1CFGR,
-    .Out_Q_StateMask   = RCC_PLL1CFGR_PLL1QEN,
+    .OutQStateRegId    = RCC_REG_PLL1CFGR,
+    .OutQStateMask     = RCC_PLL1CFGR_PLL1QEN,
 
-    .Out_Q_ConfRegId   = RCC_REG_PLL1DIVR,
-    .Out_Q_ConfMask    = RCC_PLL1DIVR_PLL1Q,
+    .OutQConfRegId     = RCC_REG_PLL1DIVR,
+    .OutQConfMask      = RCC_PLL1DIVR_PLL1Q,
 
-    .Out_Q_DivStepsize = 1u,   /**< PLL 1 Output Q value step size. */
-    .Out_Q_DivMinValue = 1u,   /**< PLL 1 Output Q minimum value.   */
-    .Out_Q_DivMaxValue = 128u, /**< PLL 1 Output Q maximum value.   */
+    .OutQDivStepsize   = 1u,   /**< PLL 1 Output Q value step size. */
+    .OutQDivMinValue   = 1u,   /**< PLL 1 Output Q minimum value.   */
+    .OutQDivMaxValue   = 128u, /**< PLL 1 Output Q maximum value.   */
 
     /* ----------------------- Output R configuration ----------------------- */
 
-    .Out_R_StateRegId  = RCC_REG_PLL1CFGR,
-    .Out_R_StateMask   = RCC_PLL1CFGR_PLL1REN,
+    .OutRStateRegId    = RCC_REG_PLL1CFGR,
+    .OutRStateMask     = RCC_PLL1CFGR_PLL1REN,
 
-    .Out_R_ConfRegId   = RCC_REG_PLL1DIVR,
-    .Out_R_ConfMask    = RCC_PLL1DIVR_PLL1R,
+    .OutRConfRegId     = RCC_REG_PLL1DIVR,
+    .OutRConfMask      = RCC_PLL1DIVR_PLL1R,
 
-    .Out_R_DivStepsize = 1u,   /**< PLL 1 Output R value step size. */
-    .Out_R_DivMinValue = 1u,   /**< PLL 1 Output R minimum value.   */
-    .Out_R_DivMaxValue = 128u, /**< PLL 1 Output R maximum value.   */
+    .OutRDivStepsize   = 1u,   /**< PLL 1 Output R value step size. */
+    .OutRDivMinValue   = 1u,   /**< PLL 1 Output R minimum value.   */
+    .OutRDivMaxValue   = 128u, /**< PLL 1 Output R maximum value.   */
   },
   {
     .PllId             = RCC_PLL_2,
@@ -241,57 +241,57 @@ static const rcc_PllConfig_t            rcc_Pll_Config[] =
 
     /* ------------------- Input divider M configuration -------------------- */
 
-    .M_DivRegId        = RCC_REG_PLL2CFGR,
-    .M_DivMask         = RCC_PLL2CFGR_PLL2M,
+    .MDivRegId         = RCC_REG_PLL2CFGR,
+    .MDivMask          = RCC_PLL2CFGR_PLL2M,
 
-    .M_DivStepsize     = 1u,  /**< PLL 2 input divider value step size. */
-    .M_DivMinValue     = 1u,  /**< PLL 2 input divider minimum value.   */
-    .M_DivMaxValue     = 63u, /**< PLL 2 input divider maximum value.   */
+    .MDivStepsize      = 1u,  /**< PLL 2 input divider value step size. */
+    .MDivMinValue      = 1u,  /**< PLL 2 input divider minimum value.   */
+    .MDivMaxValue      = 63u, /**< PLL 2 input divider maximum value.   */
 
     /* ----------------- Internal multiplier N configuration ---------------- */
 
-    .N_MultRegId       = RCC_REG_PLL2DIVR,
-    .N_MultMask        = RCC_PLL2DIVR_PLL2N,
+    .NMultRegId        = RCC_REG_PLL2DIVR,
+    .NMultMask         = RCC_PLL2DIVR_PLL2N,
 
-    .N_MultStepsize    = 1u,   /**< PLL 2 internal multiplier value step size. */
-    .N_MultMinValue    = 4u,   /**< PLL 2 internal multiplier minimum value.   */
-    .N_MultMaxValue    = 512u, /**< PLL 2 internal multiplier maximum value.   */
+    .NMultStepsize     = 1u,   /**< PLL 2 internal multiplier value step size. */
+    .NMultMinValue     = 4u,   /**< PLL 2 internal multiplier minimum value.   */
+    .NMultMaxValue     = 512u, /**< PLL 2 internal multiplier maximum value.   */
 
     /* ----------------------- Output P configuration ----------------------- */
 
-    .Out_P_StateRegId  = RCC_REG_PLL2CFGR,
-    .Out_P_StateMask   = RCC_PLL2CFGR_PLL2PEN,
+    .OutPStateRegId    = RCC_REG_PLL2CFGR,
+    .OutPStateMask     = RCC_PLL2CFGR_PLL2PEN,
 
-    .Out_P_ConfRegId   = RCC_REG_PLL2DIVR,
-    .Out_P_ConfMask    = RCC_PLL2DIVR_PLL2P,
+    .OutPConfRegId     = RCC_REG_PLL2DIVR,
+    .OutPConfMask      = RCC_PLL2DIVR_PLL2P,
 
-    .Out_P_DivStepsize = 1u,   /**< PLL 2 Output P value step size. */
-    .Out_P_DivMinValue = 1u,   /**< PLL 2 Output P minimum value.   */
-    .Out_P_DivMaxValue = 128u, /**< PLL 2 Output P maximum value.   */
+    .OutPDivStepsize   = 1u,   /**< PLL 2 Output P value step size. */
+    .OutPDivMinValue   = 1u,   /**< PLL 2 Output P minimum value.   */
+    .OutPDivMaxValue   = 128u, /**< PLL 2 Output P maximum value.   */
 
     /* ----------------------- Output Q configuration ----------------------- */
 
-    .Out_Q_StateRegId  = RCC_REG_PLL2CFGR,
-    .Out_Q_StateMask   = RCC_PLL2CFGR_PLL2QEN,
+    .OutQStateRegId    = RCC_REG_PLL2CFGR,
+    .OutQStateMask     = RCC_PLL2CFGR_PLL2QEN,
 
-    .Out_Q_ConfRegId   = RCC_REG_PLL2DIVR,
-    .Out_Q_ConfMask    = RCC_PLL2DIVR_PLL2Q,
+    .OutQConfRegId     = RCC_REG_PLL2DIVR,
+    .OutQConfMask      = RCC_PLL2DIVR_PLL2Q,
 
-    .Out_Q_DivStepsize = 1u,   /**< PLL 2 Output Q value step size. */
-    .Out_Q_DivMinValue = 1u,   /**< PLL 2 Output Q minimum value.   */
-    .Out_Q_DivMaxValue = 128u, /**< PLL 2 Output Q maximum value.   */
+    .OutQDivStepsize   = 1u,   /**< PLL 2 Output Q value step size. */
+    .OutQDivMinValue   = 1u,   /**< PLL 2 Output Q minimum value.   */
+    .OutQDivMaxValue   = 128u, /**< PLL 2 Output Q maximum value.   */
 
     /* ----------------------- Output R configuration ----------------------- */
 
-    .Out_R_StateRegId  = RCC_REG_PLL2CFGR,
-    .Out_R_StateMask   = RCC_PLL2CFGR_PLL2REN,
+    .OutRStateRegId    = RCC_REG_PLL2CFGR,
+    .OutRStateMask     = RCC_PLL2CFGR_PLL2REN,
 
-    .Out_R_ConfRegId   = RCC_REG_PLL2DIVR,
-    .Out_R_ConfMask    = RCC_PLL2DIVR_PLL2R,
+    .OutRConfRegId     = RCC_REG_PLL2DIVR,
+    .OutRConfMask      = RCC_PLL2DIVR_PLL2R,
 
-    .Out_R_DivStepsize = 1u,   /**< PLL 2 Output R value step size. */
-    .Out_R_DivMinValue = 1u,   /**< PLL 2 Output R minimum value.   */
-    .Out_R_DivMaxValue = 128u, /**< PLL 2 Output R maximum value.   */
+    .OutRDivStepsize   = 1u,   /**< PLL 2 Output R value step size. */
+    .OutRDivMinValue   = 1u,   /**< PLL 2 Output R minimum value.   */
+    .OutRDivMaxValue   = 128u, /**< PLL 2 Output R maximum value.   */
   },
 #if defined(RCC_CR_PLL3ON)
   {
@@ -314,57 +314,57 @@ static const rcc_PllConfig_t            rcc_Pll_Config[] =
 
     /* ------------------- Input divider M configuration -------------------- */
 
-    .M_DivRegId        = RCC_REG_PLL3CFGR,
-    .M_DivMask         = RCC_PLL3CFGR_PLL3M,
+    .MDivRegId         = RCC_REG_PLL3CFGR,
+    .MDivMask          = RCC_PLL3CFGR_PLL3M,
 
-    .M_DivStepsize     = 1u,  /**< PLL 3 input divider value step size. */
-    .M_DivMinValue     = 1u,  /**< PLL 3 input divider minimum value.   */
-    .M_DivMaxValue     = 63u, /**< PLL 3 input divider maximum value.   */
+    .MDivStepsize      = 1u,  /**< PLL 3 input divider value step size. */
+    .MDivMinValue      = 1u,  /**< PLL 3 input divider minimum value.   */
+    .MDivMaxValue      = 63u, /**< PLL 3 input divider maximum value.   */
 
     /* ----------------- Internal multiplier N configuration ---------------- */
 
-    .N_MultRegId       = RCC_REG_PLL3DIVR,
-    .N_MultMask        = RCC_PLL3DIVR_PLL3N,
+    .NMultRegId        = RCC_REG_PLL3DIVR,
+    .NMultMask         = RCC_PLL3DIVR_PLL3N,
 
-    .N_MultStepsize    = 1u,   /**< PLL 3 internal multiplier value step size. */
-    .N_MultMinValue    = 4u,   /**< PLL 3 internal multiplier minimum value.   */
-    .N_MultMaxValue    = 512u, /**< PLL 3 internal multiplier maximum value.   */
+    .NMultStepsize     = 1u,   /**< PLL 3 internal multiplier value step size. */
+    .NMultMinValue     = 4u,   /**< PLL 3 internal multiplier minimum value.   */
+    .NMultMaxValue     = 512u, /**< PLL 3 internal multiplier maximum value.   */
 
     /* ----------------------- Output P configuration ----------------------- */
 
-    .Out_P_StateRegId  = RCC_REG_PLL3CFGR,
-    .Out_P_StateMask   = RCC_PLL3CFGR_PLL3PEN,
+    .OutPStateRegId    = RCC_REG_PLL3CFGR,
+    .OutPStateMask     = RCC_PLL3CFGR_PLL3PEN,
 
-    .Out_P_ConfRegId   = RCC_REG_PLL3DIVR,
-    .Out_P_ConfMask    = RCC_PLL3DIVR_PLL3P,
+    .OutPConfRegId     = RCC_REG_PLL3DIVR,
+    .OutPConfMask      = RCC_PLL3DIVR_PLL3P,
 
-    .Out_P_DivStepsize = 1u,   /**< PLL 2 Output P value step size. */
-    .Out_P_DivMinValue = 1u,   /**< PLL 2 Output P minimum value.   */
-    .Out_P_DivMaxValue = 128u, /**< PLL 2 Output P maximum value.   */
+    .OutPDivStepsize   = 1u,   /**< PLL 2 Output P value step size. */
+    .OutPDivMinValue   = 1u,   /**< PLL 2 Output P minimum value.   */
+    .OutPDivMaxValue   = 128u, /**< PLL 2 Output P maximum value.   */
 
     /* ----------------------- Output Q configuration ----------------------- */
 
-    .Out_Q_StateRegId  = RCC_REG_PLL3CFGR,
-    .Out_Q_StateMask   = RCC_PLL3CFGR_PLL3QEN,
+    .OutQStateRegId    = RCC_REG_PLL3CFGR,
+    .OutQStateMask     = RCC_PLL3CFGR_PLL3QEN,
 
-    .Out_Q_ConfRegId   = RCC_REG_PLL3DIVR,
-    .Out_Q_ConfMask    = RCC_PLL3DIVR_PLL3Q,
+    .OutQConfRegId     = RCC_REG_PLL3DIVR,
+    .OutQConfMask      = RCC_PLL3DIVR_PLL3Q,
 
-    .Out_Q_DivStepsize = 1u,   /**< PLL 2 Output Q value step size. */
-    .Out_Q_DivMinValue = 1u,   /**< PLL 2 Output Q minimum value.   */
-    .Out_Q_DivMaxValue = 128u, /**< PLL 2 Output Q maximum value.   */
+    .OutQDivStepsize   = 1u,   /**< PLL 2 Output Q value step size. */
+    .OutQDivMinValue   = 1u,   /**< PLL 2 Output Q minimum value.   */
+    .OutQDivMaxValue   = 128u, /**< PLL 2 Output Q maximum value.   */
 
     /* ----------------------- Output R configuration ----------------------- */
 
-    .Out_R_StateRegId  = RCC_REG_PLL3CFGR,
-    .Out_R_StateMask   = RCC_PLL3CFGR_PLL3REN,
+    .OutRStateRegId    = RCC_REG_PLL3CFGR,
+    .OutRStateMask     = RCC_PLL3CFGR_PLL3REN,
 
-    .Out_R_ConfRegId   = RCC_REG_PLL3DIVR,
-    .Out_R_ConfMask    = RCC_PLL3DIVR_PLL3R,
+    .OutRConfRegId     = RCC_REG_PLL3DIVR,
+    .OutRConfMask      = RCC_PLL3DIVR_PLL3R,
 
-    .Out_R_DivStepsize = 1u,   /**< PLL 2 Output R value step size. */
-    .Out_R_DivMinValue = 1u,   /**< PLL 2 Output R minimum value.   */
-    .Out_R_DivMaxValue = 128u, /**< PLL 2 Output R maximum value.   */
+    .OutRDivStepsize   = 1u,   /**< PLL 2 Output R value step size. */
+    .OutRDivMinValue   = 1u,   /**< PLL 2 Output R minimum value.   */
+    .OutRDivMaxValue   = 128u, /**< PLL 2 Output R maximum value.   */
   },
 #endif
 };
@@ -402,6 +402,10 @@ rcc_RequestState_t Rcc_Pll_Init( void )
             retState = RCC_REQUEST_ERROR;
             break;
         }
+        else
+        {
+            /* No action required */
+        }
     }
 
     return ( retState );
@@ -427,6 +431,10 @@ rcc_RequestState_t Rcc_Pll_Deinit( void )
         if( retState != RCC_REQUEST_OK )
         {
             break;
+        }
+        else
+        {
+            /* No action required */
         }
     }
 
@@ -469,7 +477,7 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
     if( ( RCC_NULL_PTR != configStruct ) &&
         ( RCC_PLL_CNT   >  pllId       )    )
     {
-        if( RCC_PLL_SRC_NONE == configStruct->Pll_Source )
+        if( RCC_PLL_SRC_NONE == configStruct->PllSource )
         {
             /* PLL is not used */
             retState = Rcc_Pll_Set_Inactive( pllId );
@@ -481,27 +489,35 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
 
             if( RCC_REQUEST_OK == retState )
             {
-                retState = Rcc_Pll_Set_Source( pllId, configStruct->Pll_Source );
+                retState = Rcc_Pll_Set_Source( pllId, configStruct->PllSource );
+            }
+            else
+            {
+                /* Previous step failed */
             }
 
             /*------------- Configure PLL internal clock ---------------------*/
 
-            if( ( rcc_Pll_Config[ pllId ].M_DivMinValue  <= configStruct->M_Divider    ) &&
-                ( rcc_Pll_Config[ pllId ].M_DivMaxValue  >= configStruct->M_Divider    ) &&
-                ( rcc_Pll_Config[ pllId ].N_MultMinValue <= configStruct->N_Multiplier ) &&
-                ( rcc_Pll_Config[ pllId ].N_MultMaxValue >= configStruct->N_Multiplier )    )
+            if( ( rcc_Pll_Config[ pllId ].MDivMinValue  <= configStruct->MDivider    ) &&
+                ( rcc_Pll_Config[ pllId ].MDivMaxValue  >= configStruct->MDivider    ) &&
+                ( rcc_Pll_Config[ pllId ].NMultMinValue <= configStruct->NMultiplier ) &&
+                ( rcc_Pll_Config[ pllId ].NMultMaxValue >= configStruct->NMultiplier )    )
             {
                 /* -------- Configure PLL M divider and N multiplier -------- */
 
                 if( RCC_REQUEST_ERROR != retState )
                 {
-                    Rcc_Set_RegVal( rcc_Pll_Config[ pllId ].M_DivRegId,
-                                    rcc_Pll_Config[ pllId ].M_DivMask,
-                                    configStruct->M_Divider << RCC_PLL1CFGR_PLL1M_Pos );
+                    Rcc_Set_RegVal( rcc_Pll_Config[ pllId ].MDivRegId,
+                                    rcc_Pll_Config[ pllId ].MDivMask,
+                                    configStruct->MDivider << RCC_PLL1CFGR_PLL1M_Pos );
 
-                    Rcc_Set_RegVal( rcc_Pll_Config[ pllId ].N_MultRegId,
-                                    rcc_Pll_Config[ pllId ].N_MultMask,
-                                    ( configStruct->N_Multiplier - RCC_PLL_N_REG_OFFSET ) << RCC_PLL1DIVR_PLL1N_Pos );
+                    Rcc_Set_RegVal( rcc_Pll_Config[ pllId ].NMultRegId,
+                                    rcc_Pll_Config[ pllId ].NMultMask,
+                                    ( configStruct->NMultiplier - RCC_PLL_N_REG_OFFSET ) << RCC_PLL1DIVR_PLL1N_Pos );
+                }
+                else
+                {
+                    /* No action required */
                 }
 
                 /* ---------- Configure PLL input frequency range ----------- */
@@ -510,7 +526,7 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
                 rcc_FreqHz_t      refFreqHz = 0u;
                 rcc_FreqHz_t      vcoFreqHz = 0u;
                 uint32_t          regValue  = 0u;
-                rcc_PllMDivider_t inputDiv  = configStruct->M_Divider;
+                rcc_PllMDivider_t inputDiv  = configStruct->MDivider;
 
                 if( RCC_PLL_M_DIV_MIN > inputDiv )
                 {
@@ -523,15 +539,15 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
 
                 if( RCC_REQUEST_OK == retState )
                 {
-                    if( RCC_PLL_SRC_CSI == configStruct->Pll_Source )
+                    if( RCC_PLL_SRC_CSI == configStruct->PllSource )
                     {
                         retState = Rcc_ClkSrc_Get_CsiClk( &freqInHz );
                     }
-                    else if( RCC_PLL_SRC_HSE == configStruct->Pll_Source )
+                    else if( RCC_PLL_SRC_HSE == configStruct->PllSource )
                     {
                         retState = Rcc_ClkSrc_Get_HseClk( &freqInHz );
                     }
-                    else if( RCC_PLL_SRC_HSI == configStruct->Pll_Source )
+                    else if( RCC_PLL_SRC_HSI == configStruct->PllSource )
                     {
                         retState = Rcc_ClkSrc_Get_Hsi64Clk( &freqInHz );
                     }
@@ -548,7 +564,7 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
 
                 /* Input range is defined for reference frequency after DIVM divider */
                 refFreqHz = freqInHz / inputDiv;
-                vcoFreqHz = refFreqHz * configStruct->N_Multiplier;
+                vcoFreqHz = refFreqHz * configStruct->NMultiplier;
 
                 if( RCC_REQUEST_OK == retState )
                 {
@@ -644,15 +660,15 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
 
             /*-------------------- Configure PLL P output --------------------*/
 
-            if( ( 0u             != configStruct->P_Divider ) &&
-                ( RCC_REQUEST_OK == retState                )    )
+            if( ( 0u             != configStruct->PDivider ) &&
+                ( RCC_REQUEST_OK == retState               )    )
             {
-                retState = Rcc_Pll_Set_OutP( pllId, configStruct->P_Divider );
+                retState = Rcc_Pll_Set_OutP( pllId, configStruct->PDivider );
             }
             else if( RCC_REQUEST_OK == retState )
             {
                 /* PLL output P is not used - disabled (may be enabled by an earlier configuration) */
-                Rcc_Reset_RegBit( rcc_Pll_Config[ pllId ].Out_P_StateRegId, rcc_Pll_Config[ pllId ].Out_P_StateMask );
+                Rcc_Reset_RegBit( rcc_Pll_Config[ pllId ].OutPStateRegId, rcc_Pll_Config[ pllId ].OutPStateMask );
             }
             else
             {
@@ -661,15 +677,15 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
 
             /*-------------------- Configure PLL Q output --------------------*/
 
-            if( ( 0u             != configStruct->Q_Divider ) &&
-                ( RCC_REQUEST_OK == retState                )    )
+            if( ( 0u             != configStruct->QDivider ) &&
+                ( RCC_REQUEST_OK == retState               )    )
             {
-                retState = Rcc_Pll_Set_OutQ( pllId, configStruct->Q_Divider );
+                retState = Rcc_Pll_Set_OutQ( pllId, configStruct->QDivider );
             }
             else if( RCC_REQUEST_OK == retState )
             {
                 /* PLL output Q is not used - disabled (may be enabled by an earlier configuration) */
-                Rcc_Reset_RegBit( rcc_Pll_Config[ pllId ].Out_Q_StateRegId, rcc_Pll_Config[ pllId ].Out_Q_StateMask );
+                Rcc_Reset_RegBit( rcc_Pll_Config[ pllId ].OutQStateRegId, rcc_Pll_Config[ pllId ].OutQStateMask );
             }
             else
             {
@@ -678,15 +694,15 @@ rcc_RequestState_t Rcc_Pll_Set_Config( rcc_PllId_t pllId, rcc_PllConfigStruct_t 
 
             /*-------------------- Configure PLL R output --------------------*/
 
-            if( ( 0u             != configStruct->R_Divider ) &&
-                ( RCC_REQUEST_OK == retState                )    )
+            if( ( 0u             != configStruct->RDivider ) &&
+                ( RCC_REQUEST_OK == retState               )    )
             {
-                retState = Rcc_Pll_Set_OutR( pllId, configStruct->R_Divider );
+                retState = Rcc_Pll_Set_OutR( pllId, configStruct->RDivider );
             }
             else if( RCC_REQUEST_OK == retState )
             {
                 /* PLL output R is not used - disabled (may be enabled by an earlier configuration) */
-                Rcc_Reset_RegBit( rcc_Pll_Config[ pllId ].Out_R_StateRegId, rcc_Pll_Config[ pllId ].Out_R_StateMask );
+                Rcc_Reset_RegBit( rcc_Pll_Config[ pllId ].OutRStateRegId, rcc_Pll_Config[ pllId ].OutRStateMask );
             }
             else
             {
@@ -758,8 +774,8 @@ rcc_RequestState_t Rcc_Pll_Get_InternalClk( rcc_PllId_t pllId, rcc_FreqHz_t * co
             inputClkFreq = 0u;
         }
 
-        uint32_t mDivRegValue  = Rcc_Get_RegVal( rcc_Pll_Config[ pllId ].M_DivRegId , rcc_Pll_Config[ pllId ].M_DivMask  );
-        uint32_t nMultRegValue = Rcc_Get_RegVal( rcc_Pll_Config[ pllId ].N_MultRegId, rcc_Pll_Config[ pllId ].N_MultMask );
+        uint32_t mDivRegValue  = Rcc_Get_RegVal( rcc_Pll_Config[ pllId ].MDivRegId , rcc_Pll_Config[ pllId ].MDivMask  );
+        uint32_t nMultRegValue = Rcc_Get_RegVal( rcc_Pll_Config[ pllId ].NMultRegId, rcc_Pll_Config[ pllId ].NMultMask );
 
         /* PLLxN register holds multiplier decremented by 1 */
         pllNMult = ( nMultRegValue >> RCC_PLL1DIVR_PLL1N_Pos ) + RCC_PLL_N_REG_OFFSET;
@@ -885,7 +901,7 @@ rcc_RequestState_t Rcc_Pll_Set_Inactive( rcc_PllId_t pllId )
  * \brief Reading status of Phase Locked Loop (PLL) block
  *
  * \param pllId  [in]: PLL identification, value from \ref rcc_PllId_t.
- * \param state [out]: Pointer to store actual PLL state. Must not be NULL.
+ * \param state [out]: Pointer to store actual PLL state. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -1013,7 +1029,7 @@ rcc_RequestState_t Rcc_Pll_Set_Source( rcc_PllId_t pllId, rcc_PllClkSrc_t clkSou
  * \brief Returns clock source selected by Phase Locked Loop (PLL) multiplexer
  *
  * \param pllId      [in]: PLL identification, value from \ref rcc_PllId_t.
- * \param clkSource [out]: Pointer to store actual clock source of PLL, value from \ref rcc_PllClkSrc_t. Must not be NULL.
+ * \param clkSource [out]: Pointer to store actual clock source of PLL, value from \ref rcc_PllClkSrc_t. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -1073,23 +1089,23 @@ rcc_RequestState_t Rcc_Pll_Set_OutP( rcc_PllId_t pllId, rcc_PllPDivider_t divide
 
     if( RCC_PLL_CNT > pllId )
     {
-        uint32_t modulo = divider % rcc_Pll_Config[ pllId ].Out_P_DivStepsize;
+        uint32_t modulo = divider % rcc_Pll_Config[ pllId ].OutPDivStepsize;
 
-        if( ( rcc_Pll_Config[ pllId ].Out_P_DivMinValue <= divider ) &&
-            ( rcc_Pll_Config[ pllId ].Out_P_DivMaxValue >= divider ) &&
+        if( ( rcc_Pll_Config[ pllId ].OutPDivMinValue <= divider ) &&
+            ( rcc_Pll_Config[ pllId ].OutPDivMaxValue >= divider ) &&
             ( 0u                                        == modulo  )    )
         {
             uint32_t regValue = divider - RCC_PLL_OUT_DIV_REG_OFFSET;
 
             /* Bit shift "RCC_PLL1DIVR_PLL1P_Pos" is used for all PLL's.
                                  * At least this ST did not screw up. */
-            Rcc_Set_RegVal( rcc_Pll_Config[ pllId ].Out_P_ConfRegId,
-                            rcc_Pll_Config[ pllId ].Out_P_ConfMask,
+            Rcc_Set_RegVal( rcc_Pll_Config[ pllId ].OutPConfRegId,
+                            rcc_Pll_Config[ pllId ].OutPConfMask,
                             regValue << RCC_PLL1DIVR_PLL1P_Pos );
 
             /* Activate output P */
-            Rcc_Set_RegVal( rcc_Pll_Config[ pllId ].Out_P_StateRegId,
-                            rcc_Pll_Config[ pllId ].Out_P_StateMask,
+            Rcc_Set_RegVal( rcc_Pll_Config[ pllId ].OutPStateRegId,
+                            rcc_Pll_Config[ pllId ].OutPStateMask,
                             1u << RCC_PLL1CFGR_PLL1PEN_Pos );
 
             retState = RCC_REQUEST_OK;
@@ -1129,11 +1145,11 @@ rcc_RequestState_t Rcc_Pll_Get_Clk_OutP( rcc_PllId_t pllId, rcc_FreqHz_t * const
     if( RCC_PLL_CNT > pllId )
     {
         retState = Rcc_Pll_Get_OutClk( pllId,
-                                       rcc_Pll_Config[ pllId ].Out_P_ConfRegId,
-                                       rcc_Pll_Config[ pllId ].Out_P_ConfMask,
+                                       rcc_Pll_Config[ pllId ].OutPConfRegId,
+                                       rcc_Pll_Config[ pllId ].OutPConfMask,
                                        RCC_PLL1DIVR_PLL1P_Pos,
-                                       rcc_Pll_Config[ pllId ].Out_P_StateRegId,
-                                       rcc_Pll_Config[ pllId ].Out_P_StateMask,
+                                       rcc_Pll_Config[ pllId ].OutPStateRegId,
+                                       rcc_Pll_Config[ pllId ].OutPStateMask,
                                        pllClk );
     }
     else
@@ -1160,23 +1176,23 @@ rcc_RequestState_t Rcc_Pll_Set_OutQ( rcc_PllId_t pllId, rcc_PllQDivider_t divide
 
     if( RCC_PLL_CNT > pllId )
     {
-        uint32_t modulo = divider % rcc_Pll_Config[ pllId ].Out_Q_DivStepsize;
+        uint32_t modulo = divider % rcc_Pll_Config[ pllId ].OutQDivStepsize;
 
-        if( ( rcc_Pll_Config[ pllId ].Out_Q_DivMinValue <= divider ) &&
-            ( rcc_Pll_Config[ pllId ].Out_Q_DivMaxValue >= divider ) &&
+        if( ( rcc_Pll_Config[ pllId ].OutQDivMinValue <= divider ) &&
+            ( rcc_Pll_Config[ pllId ].OutQDivMaxValue >= divider ) &&
             ( 0u                                        == modulo  )    )
         {
             uint32_t regValue = divider - RCC_PLL_OUT_DIV_REG_OFFSET;
 
             /* Bit shift "RCC_PLL1DIVR_PLL1Q_Pos" is used for all PLL's.
                                  * At least this ST did not screw up. */
-            Rcc_Set_RegVal( rcc_Pll_Config[ pllId ].Out_Q_ConfRegId,
-                            rcc_Pll_Config[ pllId ].Out_Q_ConfMask,
+            Rcc_Set_RegVal( rcc_Pll_Config[ pllId ].OutQConfRegId,
+                            rcc_Pll_Config[ pllId ].OutQConfMask,
                             regValue << RCC_PLL1DIVR_PLL1Q_Pos );
 
             /* Activate output Q */
-            Rcc_Set_RegVal( rcc_Pll_Config[ pllId ].Out_Q_StateRegId,
-                            rcc_Pll_Config[ pllId ].Out_Q_StateMask,
+            Rcc_Set_RegVal( rcc_Pll_Config[ pllId ].OutQStateRegId,
+                            rcc_Pll_Config[ pllId ].OutQStateMask,
                             1u << RCC_PLL1CFGR_PLL1QEN_Pos );
 
             retState = RCC_REQUEST_OK;
@@ -1216,11 +1232,11 @@ rcc_RequestState_t Rcc_Pll_Get_Clk_OutQ( rcc_PllId_t pllId, rcc_FreqHz_t * const
     if( RCC_PLL_CNT > pllId )
     {
         retState = Rcc_Pll_Get_OutClk( pllId,
-                                       rcc_Pll_Config[ pllId ].Out_Q_ConfRegId,
-                                       rcc_Pll_Config[ pllId ].Out_Q_ConfMask,
+                                       rcc_Pll_Config[ pllId ].OutQConfRegId,
+                                       rcc_Pll_Config[ pllId ].OutQConfMask,
                                        RCC_PLL1DIVR_PLL1Q_Pos,
-                                       rcc_Pll_Config[ pllId ].Out_Q_StateRegId,
-                                       rcc_Pll_Config[ pllId ].Out_Q_StateMask,
+                                       rcc_Pll_Config[ pllId ].OutQStateRegId,
+                                       rcc_Pll_Config[ pllId ].OutQStateMask,
                                        pllClk );
     }
     else
@@ -1247,23 +1263,23 @@ rcc_RequestState_t Rcc_Pll_Set_OutR( rcc_PllId_t pllId, rcc_PllRDivider_t divide
 
     if( RCC_PLL_CNT > pllId )
     {
-        uint32_t modulo = divider % rcc_Pll_Config[ pllId ].Out_R_DivStepsize;
+        uint32_t modulo = divider % rcc_Pll_Config[ pllId ].OutRDivStepsize;
 
-        if( ( rcc_Pll_Config[ pllId ].Out_R_DivMinValue <= divider ) &&
-            ( rcc_Pll_Config[ pllId ].Out_R_DivMaxValue >= divider ) &&
+        if( ( rcc_Pll_Config[ pllId ].OutRDivMinValue <= divider ) &&
+            ( rcc_Pll_Config[ pllId ].OutRDivMaxValue >= divider ) &&
             ( 0u                                        == modulo  )    )
         {
             uint32_t regValue = divider - RCC_PLL_OUT_DIV_REG_OFFSET;
 
             /* Bit shift "RCC_PLL1DIVR_PLL1P_Pos" is used for all PLL's.
                                  * At least this ST did not screw up. */
-            Rcc_Set_RegVal( rcc_Pll_Config[ pllId ].Out_R_ConfRegId,
-                            rcc_Pll_Config[ pllId ].Out_R_ConfMask,
+            Rcc_Set_RegVal( rcc_Pll_Config[ pllId ].OutRConfRegId,
+                            rcc_Pll_Config[ pllId ].OutRConfMask,
                             regValue << RCC_PLL1DIVR_PLL1R_Pos );
 
             /* Activate output R */
-            Rcc_Set_RegVal( rcc_Pll_Config[ pllId ].Out_R_StateRegId,
-                            rcc_Pll_Config[ pllId ].Out_R_StateMask,
+            Rcc_Set_RegVal( rcc_Pll_Config[ pllId ].OutRStateRegId,
+                            rcc_Pll_Config[ pllId ].OutRStateMask,
                             1u << RCC_PLL1CFGR_PLL1REN_Pos );
 
             retState = RCC_REQUEST_OK;
@@ -1303,11 +1319,11 @@ rcc_RequestState_t Rcc_Pll_Get_Clk_OutR( rcc_PllId_t pllId, rcc_FreqHz_t * const
     if( RCC_PLL_CNT > pllId )
     {
         retState = Rcc_Pll_Get_OutClk( pllId,
-                                       rcc_Pll_Config[ pllId ].Out_R_ConfRegId,
-                                       rcc_Pll_Config[ pllId ].Out_R_ConfMask,
+                                       rcc_Pll_Config[ pllId ].OutRConfRegId,
+                                       rcc_Pll_Config[ pllId ].OutRConfMask,
                                        RCC_PLL1DIVR_PLL1R_Pos,
-                                       rcc_Pll_Config[ pllId ].Out_R_StateRegId,
-                                       rcc_Pll_Config[ pllId ].Out_R_StateMask,
+                                       rcc_Pll_Config[ pllId ].OutRStateRegId,
+                                       rcc_Pll_Config[ pllId ].OutRStateMask,
                                        pllClk );
     }
     else
