@@ -242,7 +242,7 @@ rcc_RequestState_t Rcc_ClkOut_Set_ClockSource( rcc_ClkOut_Id_t outId, rcc_ClkOut
  * disabled LSCO (LSCOEN = 0).
  *
  * \param outId      [in]: Clock output identification, value from \ref rcc_ClkOut_Id_t
- * \param clkSource [out]: Pointer to store clock output source. Must not be NULL.
+ * \param clkSource [out]: Pointer to store clock output source. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -350,7 +350,7 @@ rcc_RequestState_t Rcc_ClkOut_Set_ClockDivider( rcc_ClkOut_Id_t outId, rcc_ClkOu
  * \brief Function used to get clock output divider.
  *
  * \param outId      [in]: Clock output identification, value from \ref rcc_ClkOut_Id_t
- * \param clkDivider [out]: Pointer to store clock output divider (1 for LSCO). Must not be NULL.
+ * \param clkDivider [out]: Pointer to store clock output divider (1 for LSCO). Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.

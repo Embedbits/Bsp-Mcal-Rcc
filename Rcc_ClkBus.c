@@ -166,7 +166,7 @@ rcc_RequestState_t Rcc_ClkBus_Set_SysClkSource( rcc_SystemClkSrc_t systemClkSour
  *
  * System clock source multiplexer is used for selection of main clock source.
  *
- * \param systemClkSource [out]: Pointer to store actual clock source ID. Must not be NULL.
+ * \param systemClkSource [out]: Pointer to store actual clock source ID. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -208,7 +208,7 @@ rcc_RequestState_t Rcc_ClkBus_Get_SysClkSource( rcc_SystemClkSrc_t * const syste
  * \note This function reads real values from registers and calculate actual
  *       frequency.
  *
- * \param busClk [out]: Pointer to store SYSCLK value. Must not be NULL.
+ * \param busClk [out]: Pointer to store SYSCLK value. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -274,7 +274,7 @@ rcc_RequestState_t Rcc_ClkBus_Set_AHBDivider( rcc_AHB_Div_t dividerId )
 /**
  * \brief Read AHB divider.
  *
- * \param dividerId [out]: Pointer to store AHB divider. Must not be NULL.
+ * \param dividerId [out]: Pointer to store AHB divider. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -300,7 +300,7 @@ rcc_RequestState_t Rcc_ClkBus_Get_AHBDivider( rcc_AHB_Div_t * const dividerId )
 /**
  * \brief Reading of High performance clock frequency (HCLK) in Hz
  *
- * \param busClk [out]: Pointer to store bus clock frequency in Hz. Must not be NULL.
+ * \param busClk [out]: Pointer to store bus clock frequency in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -333,7 +333,7 @@ rcc_RequestState_t Rcc_ClkBus_Get_AHBClk( rcc_FreqHz_t * const busClk )
 /**
  * \brief Reading of AHB clock divided by 8 (SysTick external reference clock) in Hz
  *
- * \param busClk [out]: Pointer to store clock frequency in Hz. Must not be NULL.
+ * \param busClk [out]: Pointer to store clock frequency in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -398,7 +398,7 @@ rcc_RequestState_t Rcc_ClkBus_Set_APB1Divider( rcc_APB1_Div_t dividerId )
 /**
  * \brief Read APB1 divider.
  *
- * \param dividerId [out]: Pointer to store APB1 divider. Must not be NULL.
+ * \param dividerId [out]: Pointer to store APB1 divider. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -424,7 +424,7 @@ rcc_RequestState_t Rcc_ClkBus_Get_APB1Divider( rcc_APB1_Div_t * const dividerId 
 /**
  * \brief Reading of output frequency of APB1 clock bus
  *
- * \param busClk [out]: Pointer to store bus clock frequency in Hz. Must not be NULL.
+ * \param busClk [out]: Pointer to store bus clock frequency in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -493,7 +493,7 @@ rcc_RequestState_t Rcc_ClkBus_Set_APB2Divider( rcc_APB2_Div_t dividerId )
 /**
  * \brief Read APB2 divider.
  *
- * \param dividerId [out]: Pointer to store APB2 divider. Must not be NULL.
+ * \param dividerId [out]: Pointer to store APB2 divider. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -519,7 +519,7 @@ rcc_RequestState_t Rcc_ClkBus_Get_APB2Divider( rcc_APB2_Div_t * const dividerId 
 /**
  * \brief Reading of output frequency of APB2 clock bus
  *
- * \param busClk [out]: Pointer to store bus clock frequency in Hz. Must not be NULL.
+ * \param busClk [out]: Pointer to store bus clock frequency in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -588,7 +588,7 @@ rcc_RequestState_t Rcc_ClkBus_Set_APB3Divider( rcc_APB3_Div_t dividerId )
 /**
  * \brief Read APB3 divider.
  *
- * \param dividerId [out]: Pointer to store APB3 divider. Must not be NULL.
+ * \param dividerId [out]: Pointer to store APB3 divider. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -614,7 +614,7 @@ rcc_RequestState_t Rcc_ClkBus_Get_APB3Divider( rcc_APB3_Div_t * const dividerId 
 /**
  * \brief Reading of output frequency of APB3 clock bus
  *
- * \param busClk [out]: Pointer to store bus clock frequency in Hz. Must not be NULL.
+ * \param busClk [out]: Pointer to store bus clock frequency in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -647,7 +647,7 @@ rcc_RequestState_t Rcc_ClkBus_Get_APB3Clk( rcc_FreqHz_t * const busClk )
 /**
  * \brief Reading of kernel clock frequency of timers on APB1 bus
  *
- * \param timClk [out]: Pointer to store timer kernel clock frequency in Hz. Must not be NULL.
+ * \param timClk [out]: Pointer to store timer kernel clock frequency in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -680,7 +680,7 @@ rcc_RequestState_t Rcc_ClkBus_Get_APB1TimClk( rcc_FreqHz_t * const timClk )
 /**
  * \brief Reading of kernel clock frequency of timers on APB2 bus
  *
- * \param timClk [out]: Pointer to store timer kernel clock frequency in Hz. Must not be NULL.
+ * \param timClk [out]: Pointer to store timer kernel clock frequency in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.

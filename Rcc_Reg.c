@@ -37,7 +37,7 @@ typedef struct
  * This structure is used to store addresses of RCC registers.
  * It is used to reduce code size while referring to RCC registers.
  */
-const rcc_RegList_t                     rcc_RegList[] =
+static const rcc_RegList_t              rcc_RegList[] =
 {
     { .RegId = RCC_REG_CR        , .RegAddr = &(RCC->CR)       }, /**< RCC clock control register                                     */
     { .RegId = RCC_REG_ICSCR1    , .RegAddr = &(RCC->ICSCR1)   }, /**< RCC internal clock sources calibration register 1              */

@@ -166,11 +166,11 @@ typedef struct
 /** \brief Oscillator control functions */
 typedef struct
 {
-    rcc_RequestState_t ( *SetActive   )( void );                                /**< Oscillator activation               */
-    rcc_RequestState_t ( *SetInactive )( void );                                /**< Oscillator de-activation            */
-    rcc_RequestState_t ( *GetState    )( rcc_FunctionState_t * const retState ); /**< Oscillator state                    */
-    rcc_RequestState_t ( *SetDiv      )( rcc_OscDiv_t oscDiv );                 /**< Divider setter (NULL - no divider)  */
-    rcc_RequestState_t ( *GetDiv      )( rcc_OscDiv_t * const oscDiv );         /**< Divider getter (NULL - no divider)  */
+    rcc_RequestState_t ( *SetActive   )( void );                                /**< Oscillator activation                      */
+    rcc_RequestState_t ( *SetInactive )( void );                                /**< Oscillator de-activation                   */
+    rcc_RequestState_t ( *GetState    )( rcc_FunctionState_t * const retState ); /**< Oscillator state                          */
+    rcc_RequestState_t ( *SetDiv      )( rcc_OscDiv_t oscDiv );                 /**< Divider setter (RCC_NULL_PTR - no divider) */
+    rcc_RequestState_t ( *GetDiv      )( rcc_OscDiv_t * const oscDiv );         /**< Divider getter (RCC_NULL_PTR - no divider) */
 }   rcc_OscCtrl_t;
 
 
@@ -252,7 +252,7 @@ const uint32_t MSIRangeTable[16u]  = {48000000U, 24000000U, 16000000U, 12000000U
 /* ------------------------- Peripherals arrays ----------------------------- */
 
 /** \brief Configuration array of registers used by peripheral buses */
-const rcc_ClkBusConfigStruct_t         rcc_ClkBusConfigStruct[] =
+static const rcc_ClkBusConfigStruct_t  rcc_ClkBusConfigStruct[] =
 {
   { .ClkBusId = RCC_CLK_BUS_AHB1  , .EnableRegId = RCC_REG_AHB1ENR , .SleepRegId = RCC_REG_AHB1SMENR , .ResetRegId = RCC_REG_AHB1RSTR  },
   { .ClkBusId = RCC_CLK_BUS_AHB2_1, .EnableRegId = RCC_REG_AHB2ENR1, .SleepRegId = RCC_REG_AHB2SMENR1, .ResetRegId = RCC_REG_AHB2RSTR1 },
@@ -267,7 +267,7 @@ const rcc_ClkBusConfigStruct_t         rcc_ClkBusConfigStruct[] =
 _Static_assert( (sizeof(rcc_ClkBusConfigStruct) / sizeof(rcc_ClkBusConfigStruct_t)) == RCC_CLK_BUS_CNT, "Rcc: rcc_ClkBusConfigStruct has incorrect size." );
 
 
-const rcc_ClkSrcConfigStruct_t rcc_PeriphClkSrcConfig[] =
+static const rcc_ClkSrcConfigStruct_t rcc_PeriphClkSrcConfig[] =
 {
   { .PeriphClkSrcId = RCC_CLK_SRC_SYSCLK      , .ClkSrcCallback = Rcc_ClkBus_Get_SysClk       },
   { .PeriphClkSrcId = RCC_CLK_SRC_PLL1RCLK    , .ClkSrcCallback = Rcc_Pll_Get_1_RClk          },
@@ -302,7 +302,7 @@ _Static_assert( (sizeof(rcc_PeriphClkSrcConfig) / sizeof(rcc_ClkSrcConfigStruct_
 
 
 /** \brief Configuration array of MCU peripherals, indexed by \ref rcc_PeriphId_t */
-const rcc_PeriphConfigStruct_t          rcc_ConfigStruct[] =
+static const rcc_PeriphConfigStruct_t   rcc_ConfigStruct[] =
 {
   /*------------------------------ System core -------------------------------*/
 
@@ -615,7 +615,7 @@ _Static_assert( (sizeof(rcc_ConfigStruct) / sizeof(rcc_PeriphConfigStruct_t)) ==
 
 
 /** \brief Configuration array of peripheral blocks, indexed by \ref rcc_BlockList_t */
-const rcc_BlockConfigStruct_t           rcc_PeriphBlockConfig[] =
+static const rcc_BlockConfigStruct_t    rcc_PeriphBlockConfig[] =
 {
   /*------------------------------ System core -------------------------------*/
 
@@ -970,7 +970,7 @@ rcc_ModuleVersion_t Rcc_Get_ModuleVersion( void )
  *  5. System clock source (PLL1 waits for EPOD booster), exact flash latency,
  *     SysTick, CMSIS SystemCoreClock, clock outputs.
  *
- * \param clockConfig [in]: Clock configuration. Must not be NULL.
+ * \param clockConfig [in]: Clock configuration. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns \ref RCC_REQUEST_OK if request was
  *         success, otherwise returns \ref RCC_REQUEST_ERROR.
@@ -1113,20 +1113,20 @@ rcc_RequestState_t Rcc_Init( rcc_ConfigStruct_t * const clockConfig )
         /*-------------------------- HSE and PLLs -----------------------------*/
         if( RCC_REQUEST_OK == retState )
         {
-            retState = Rcc_ClkSrc_Set_HseActive( clockConfig->HSE_ClockType );
+            retState = Rcc_ClkSrc_Set_HseActive( clockConfig->HseClockType );
         }
         else
         {
             /* Error during initialization process */
         }
 
-        if( ( RCC_REQUEST_OK    == retState                   ) &&
-            ( RCC_HSE_TYPE_NONE != clockConfig->HSE_ClockType )    )
+        if( ( RCC_REQUEST_OK    == retState                  ) &&
+            ( RCC_HSE_TYPE_NONE != clockConfig->HseClockType )    )
         {
-            retState = Rcc_ClkSrc_Set_HseClk( clockConfig->HSE_Frequency_Hz );
+            retState = Rcc_ClkSrc_Set_HseClk( clockConfig->HseFrequencyHz );
 
-            if( ( RCC_REQUEST_OK      == retState                ) &&
-                ( RCC_FUNCTION_ACTIVE == clockConfig->CSS_Enable )    )
+            if( ( RCC_REQUEST_OK      == retState               ) &&
+                ( RCC_FUNCTION_ACTIVE == clockConfig->CssEnable )    )
             {
                 LL_RCC_HSE_EnableCSS();
             }
@@ -1144,7 +1144,7 @@ rcc_RequestState_t Rcc_Init( rcc_ConfigStruct_t * const clockConfig )
         {
             if( RCC_REQUEST_OK == retState )
             {
-                retState = Rcc_Pll_Set_Config( pllId, &clockConfig->Pll_Config[ pllId ] );
+                retState = Rcc_Pll_Set_Config( pllId, &clockConfig->PllConfig[ pllId ] );
             }
             else
             {
@@ -1155,7 +1155,7 @@ rcc_RequestState_t Rcc_Init( rcc_ConfigStruct_t * const clockConfig )
         /*-------------------------- Bus dividers -----------------------------*/
         if( RCC_REQUEST_OK == retState )
         {
-            retState = Rcc_ClkBus_Set_AHBDivider( clockConfig->AHB_Divider );
+            retState = Rcc_ClkBus_Set_AHBDivider( clockConfig->AhbDivider );
         }
         else
         {
@@ -1164,7 +1164,7 @@ rcc_RequestState_t Rcc_Init( rcc_ConfigStruct_t * const clockConfig )
 
         if( RCC_REQUEST_OK == retState )
         {
-            retState = Rcc_ClkBus_Set_APB1Divider( clockConfig->APB1_Divider );
+            retState = Rcc_ClkBus_Set_APB1Divider( clockConfig->Apb1Divider );
         }
         else
         {
@@ -1173,7 +1173,7 @@ rcc_RequestState_t Rcc_Init( rcc_ConfigStruct_t * const clockConfig )
 
         if( RCC_REQUEST_OK == retState )
         {
-            retState = Rcc_ClkBus_Set_APB2Divider( clockConfig->APB2_Divider );
+            retState = Rcc_ClkBus_Set_APB2Divider( clockConfig->Apb2Divider );
         }
         else
         {
@@ -1182,7 +1182,7 @@ rcc_RequestState_t Rcc_Init( rcc_ConfigStruct_t * const clockConfig )
 
         if( RCC_REQUEST_OK == retState )
         {
-            retState = Rcc_ClkBus_Set_APB3Divider( clockConfig->APB3_Divider );
+            retState = Rcc_ClkBus_Set_APB3Divider( clockConfig->Apb3Divider );
         }
         else
         {
@@ -1279,7 +1279,7 @@ void Rcc_Task( void )
  * by MSIS 4 MHz (reset range, M = 1, N = 80, P = Q = R = 2), voltage range 1,
  * bus dividers 1, HSE, PLL2 and PLL3 not used, SysTick 1 ms.
  *
- * \param clockConfig [out]: Pointer to clock configuration structure. Must not be NULL.
+ * \param clockConfig [out]: Pointer to clock configuration structure. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -1290,14 +1290,14 @@ rcc_RequestState_t Rcc_Get_DefaultConfig( rcc_ConfigStruct_t * const clockConfig
 
     if( RCC_NULL_PTR != clockConfig )
     {
-        clockConfig->HSE_ClockType     = RCC_HSE_TYPE_NONE;
-        clockConfig->HSE_Frequency_Hz  = RCC_DEFAULT_HSE_FREQ_HZ;
+        clockConfig->HseClockType      = RCC_HSE_TYPE_NONE;
+        clockConfig->HseFrequencyHz    = RCC_DEFAULT_HSE_FREQ_HZ;
         clockConfig->SystemClockSource = RCC_SYSTEM_CLOCK_SOURCE_PLL;
-        clockConfig->CSS_Enable        = RCC_FUNCTION_INACTIVE;
-        clockConfig->AHB_Divider       = RCC_AHB_DIVIDER_1;
-        clockConfig->APB1_Divider      = RCC_APB1_DIVIDER_1;
-        clockConfig->APB2_Divider      = RCC_APB2_DIVIDER_1;
-        clockConfig->APB3_Divider      = RCC_APB3_DIVIDER_1;
+        clockConfig->CssEnable         = RCC_FUNCTION_INACTIVE;
+        clockConfig->AhbDivider        = RCC_AHB_DIVIDER_1;
+        clockConfig->Apb1Divider       = RCC_APB1_DIVIDER_1;
+        clockConfig->Apb2Divider       = RCC_APB2_DIVIDER_1;
+        clockConfig->Apb3Divider       = RCC_APB3_DIVIDER_1;
         clockConfig->FlashLatency      = RCC_FLASH_LATENCY_0_WS;
         clockConfig->VoltageScaling    = RCC_PWR_VOLTAGE_SCALE_1;
         clockConfig->SysTickInterval   = RCC_DEFAULT_SYSTICK_INTERVAL_MS;
@@ -1310,15 +1310,15 @@ rcc_RequestState_t Rcc_Get_DefaultConfig( rcc_ConfigStruct_t * const clockConfig
 
         for( rcc_PllId_t pllId = RCC_PLL_1; RCC_PLL_CNT > pllId; pllId++ )
         {
-            clockConfig->Pll_Config[ pllId ].Pll_Source   = RCC_PLL_SRC_NONE;
-            clockConfig->Pll_Config[ pllId ].M_Divider    = RCC_DEFAULT_PLL_M_DIV;
-            clockConfig->Pll_Config[ pllId ].N_Multiplier = RCC_DEFAULT_PLL_N_MULT;
-            clockConfig->Pll_Config[ pllId ].P_Divider    = RCC_DEFAULT_PLL_OUT_DIV;
-            clockConfig->Pll_Config[ pllId ].Q_Divider    = RCC_DEFAULT_PLL_OUT_DIV;
-            clockConfig->Pll_Config[ pllId ].R_Divider    = RCC_DEFAULT_PLL_OUT_DIV;
+            clockConfig->PllConfig[ pllId ].PllSource    = RCC_PLL_SRC_NONE;
+            clockConfig->PllConfig[ pllId ].MDivider     = RCC_DEFAULT_PLL_M_DIV;
+            clockConfig->PllConfig[ pllId ].NMultiplier  = RCC_DEFAULT_PLL_N_MULT;
+            clockConfig->PllConfig[ pllId ].PDivider     = RCC_DEFAULT_PLL_OUT_DIV;
+            clockConfig->PllConfig[ pllId ].QDivider     = RCC_DEFAULT_PLL_OUT_DIV;
+            clockConfig->PllConfig[ pllId ].RDivider     = RCC_DEFAULT_PLL_OUT_DIV;
         }
 
-        clockConfig->Pll_Config[ RCC_PLL_1 ].Pll_Source = RCC_PLL_SRC_MSIS;
+        clockConfig->PllConfig[ RCC_PLL_1 ].PllSource  = RCC_PLL_SRC_MSIS;
 
         retState = RCC_REQUEST_OK;
     }
@@ -1568,7 +1568,7 @@ rcc_RequestState_t Rcc_Set_PeriphInactive( rcc_PeriphId_t periphId )
  * interface clock (RCC_APB3ENR.RTCAPBEN) and kernel clock (RCC_BDCR.RTCEN).
  *
  * \param periphId   [in]: ID of required peripheral, value from \ref rcc_PeriphId_t
- * \param funcState [out]: Pointer to store state of peripheral activation. Must not be NULL.
+ * \param funcState [out]: Pointer to store state of peripheral activation. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -1632,7 +1632,7 @@ rcc_RequestState_t Rcc_Get_PeriphState( rcc_PeriphId_t periphId, rcc_FunctionSta
  * \brief Returns clock frequency for selected peripheral.
  *
  * \param periphId   [in]: ID of required peripheral, value from \ref rcc_PeriphId_t
- * \param periphClk [out]: Pointer to store frequency for selected peripheral in Hz. Must not be NULL.
+ * \param periphClk [out]: Pointer to store frequency for selected peripheral in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error (also for external clock input pin source).
@@ -1679,7 +1679,7 @@ rcc_RequestState_t Rcc_Get_PeriphClk( rcc_PeriphId_t periphId, rcc_FreqHz_t * co
  * will be returned.
  *
  * \param periphId      [in]: ID of required peripheral, value from \ref rcc_PeriphId_t
- * \param periphClkSrc [out]: Pointer to store peripheral ID matching the actually selected clock source. Must not be NULL.
+ * \param periphClkSrc [out]: Pointer to store peripheral ID matching the actually selected clock source. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -1858,7 +1858,7 @@ rcc_RequestState_t Rcc_Set_ResetInactive( rcc_PeriphId_t periphId )
  * \brief Reading state of peripheral reset
  *
  * \param periphId   [in]: ID of required peripheral, value from \ref rcc_PeriphId_t
- * \param funcState [out]: Pointer to store reset state. Must not be NULL.
+ * \param funcState [out]: Pointer to store reset state. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -2014,7 +2014,7 @@ rcc_RequestState_t Rcc_Set_SleepInactive( rcc_PeriphId_t periphId )
  * \brief Reading state of peripheral clock in Sleep and Stop modes
  *
  * \param periphId   [in]: ID of required peripheral, value from \ref rcc_PeriphId_t
- * \param funcState [out]: Pointer to store state. Must not be NULL.
+ * \param funcState [out]: Pointer to store state. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -2107,7 +2107,7 @@ rcc_RequestState_t Rcc_Set_ClkBusDivider( rcc_ClkBusId_t clkBusId, rcc_ClkBusDiv
  * \brief Function used for getting clock bus divider
  *
  * \param clkBusId       [in]: ID of required clock bus, value from \ref rcc_ClkBusId_t
- * \param clkBusDivider [out]: Pointer to store current clock bus divider. Must not be NULL.
+ * \param clkBusDivider [out]: Pointer to store current clock bus divider. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -2146,7 +2146,7 @@ rcc_RequestState_t Rcc_Get_ClkBusDivider( rcc_ClkBusId_t clkBusId, rcc_ClkBusDiv
  * \brief Function used for getting clock bus frequency
  *
  * \param clkBusId    [in]: ID of required clock bus, value from \ref rcc_ClkBusId_t
- * \param clkBusFreq [out]: Pointer to store current clock bus frequency in Hz. Must not be NULL.
+ * \param clkBusFreq [out]: Pointer to store current clock bus frequency in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -2193,7 +2193,7 @@ rcc_RequestState_t Rcc_Get_ClkBusClk( rcc_ClkBusId_t clkBusId, rcc_FreqHz_t * co
  * \pre   Lower range is configured only while the system clock is within the
  *        limit of the new range (\ref Rcc_Init switches to HSI16 first).
  *
- * \param clockConfig [in]: Configuration structure (VoltageScaling). Must not be NULL.
+ * \param clockConfig [in]: Configuration structure (VoltageScaling). Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -2295,7 +2295,7 @@ rcc_RequestState_t Rcc_Set_PwrRange( rcc_ConfigStruct_t * const clockConfig )
  * clock of the configuration divided by AHB divider) and actual voltage range
  * (see \ref rcc_FlashLatency_t). Configured FlashLatency is used as minimum.
  *
- * \param clockConfig [in]: Configuration structure. Must not be NULL.
+ * \param clockConfig [in]: Configuration structure. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error (also when the frequency exceeds the range).
@@ -2312,7 +2312,7 @@ rcc_RequestState_t Rcc_Set_FlashLatency( rcc_ConfigStruct_t * const clockConfig 
 
         if( RCC_REQUEST_OK == retState )
         {
-            const rcc_FreqHz_t expectedHclk = __LL_RCC_CALC_HCLK_FREQ( expectedSysClk, clockConfig->AHB_Divider );
+            const rcc_FreqHz_t expectedHclk = __LL_RCC_CALC_HCLK_FREQ( expectedSysClk, clockConfig->AhbDivider );
 
             retState = Rcc_Get_FlashLatencyFreq( expectedHclk, clockConfig->FlashLatency, &latency );
         }
@@ -2459,7 +2459,7 @@ rcc_RequestState_t Rcc_Set_SysTickInterval( rcc_Time_ms_t sysTickInterval )
 /**
  * \brief Returns the interval between SysTick's in ms [0.001s]
  *
- * \param sysTickInterval [out]: Pointer to store interval between ticks in ms [0.001s]. Must not be NULL.
+ * \param sysTickInterval [out]: Pointer to store interval between ticks in ms [0.001s]. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -2503,7 +2503,7 @@ rcc_RequestState_t Rcc_Get_SysTickInterval( rcc_Time_ms_t * const sysTickInterva
  * \brief Configures Phase Locked Loop (source, dividers, multiplier, outputs) and activates it.
  *
  * \param pllId        [in]: Phase Locked Loop identification, value from \ref rcc_PllId_t
- * \param configStruct [in]: Phase Locked Loop configuration. Must not be NULL.
+ * \param configStruct [in]: Phase Locked Loop configuration. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -2518,7 +2518,7 @@ rcc_RequestState_t Rcc_Set_PllConfig( rcc_PllId_t pllId, rcc_PllConfigStruct_t *
  * \brief Reads Phase Locked Loop internal (VCO) clock frequency.
  *
  * \param pllId   [in]: Phase Locked Loop identification, value from \ref rcc_PllId_t
- * \param pllClk [out]: Pointer to store VCO frequency in Hz. Must not be NULL.
+ * \param pllClk [out]: Pointer to store VCO frequency in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -2561,7 +2561,7 @@ rcc_RequestState_t Rcc_Set_PllInactive( rcc_PllId_t pllId )
  * \brief Reads activation state of Phase Locked Loop.
  *
  * \param pllId     [in]: Phase Locked Loop identification, value from \ref rcc_PllId_t
- * \param retState [out]: Pointer to store activation state (PLL locked). Must not be NULL.
+ * \param retState [out]: Pointer to store activation state (PLL locked). Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -2591,7 +2591,7 @@ rcc_RequestState_t Rcc_Set_PllsSource( rcc_PllId_t pllId, rcc_PllClkSrc_t clkSou
  * \brief Reads clock source of Phase Locked Loop.
  *
  * \param pllId      [in]: Phase Locked Loop identification, value from \ref rcc_PllId_t
- * \param clkSource [out]: Pointer to store PLL clock source. Must not be NULL.
+ * \param clkSource [out]: Pointer to store PLL clock source. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -2606,7 +2606,7 @@ rcc_RequestState_t Rcc_Get_PllsSource( rcc_PllId_t pllId, rcc_PllClkSrc_t * cons
  * \brief Reads frequency of Phase Locked Loop output P.
  *
  * \param pllId   [in]: Phase Locked Loop identification, value from \ref rcc_PllId_t
- * \param pllClk [out]: Pointer to store frequency in Hz. Must not be NULL.
+ * \param pllClk [out]: Pointer to store frequency in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error. A stopped PLL or a disabled output has no
@@ -2622,7 +2622,7 @@ rcc_RequestState_t Rcc_Get_PllClk_OutP( rcc_PllId_t pllId, rcc_FreqHz_t *pllClk 
  * \brief Reads frequency of Phase Locked Loop output Q.
  *
  * \param pllId   [in]: Phase Locked Loop identification, value from \ref rcc_PllId_t
- * \param pllClk [out]: Pointer to store frequency in Hz. Must not be NULL.
+ * \param pllClk [out]: Pointer to store frequency in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error. A stopped PLL or a disabled output has no
@@ -2638,7 +2638,7 @@ rcc_RequestState_t Rcc_Get_PllClk_OutQ( rcc_PllId_t pllId, rcc_FreqHz_t *pllClk 
  * \brief Reads frequency of Phase Locked Loop output R.
  *
  * \param pllId   [in]: Phase Locked Loop identification, value from \ref rcc_PllId_t
- * \param pllClk [out]: Pointer to store frequency in Hz. Must not be NULL.
+ * \param pllClk [out]: Pointer to store frequency in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error. A stopped PLL or a disabled output has no
@@ -2707,7 +2707,7 @@ rcc_RequestState_t Rcc_Set_OscInactive( rcc_OscId_t oscId )
  * \brief Reads activation state of oscillator.
  *
  * \param oscId     [in]: Oscillator identification, value from \ref rcc_OscId_t
- * \param retState [out]: Pointer to store activation state (oscillator ready). Must not be NULL.
+ * \param retState [out]: Pointer to store activation state (oscillator ready). Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -2814,7 +2814,7 @@ rcc_RequestState_t Rcc_Set_OscDiv( rcc_OscId_t oscId, rcc_OscDiv_t oscDiv )
  * \brief Reads divider of oscillator output.
  *
  * \param oscId   [in]: Oscillator identification, value from \ref rcc_OscId_t
- * \param oscDiv [out]: Pointer to store divider value (1 for oscillators without divider). Must not be NULL.
+ * \param oscDiv [out]: Pointer to store divider value (1 for oscillators without divider). Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -3182,7 +3182,7 @@ rcc_RequestState_t Rcc_Set_RtcClkSource( rcc_Rtc_ClkSource_t clkSource )
 /**
  * \brief Reads Real Time Clock (RTC) clock source.
  *
- * \param clkSource [out]: Pointer to store RTC clock source. Must not be NULL.
+ * \param clkSource [out]: Pointer to store RTC clock source. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -3213,7 +3213,7 @@ rcc_RequestState_t Rcc_Set_ClkOutSource( rcc_ClkOut_Id_t outId, rcc_ClkOut_Sourc
  * \brief Function used to get clock output signal source.
  *
  * \param outId      [in]: Clock output identification, value from \ref rcc_ClkOut_Id_t
- * \param clkSource [out]: Pointer to store clock output source. Must not be NULL.
+ * \param clkSource [out]: Pointer to store clock output source. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -3243,7 +3243,7 @@ rcc_RequestState_t Rcc_Set_ClkOutDivider( rcc_ClkOut_Id_t outId, rcc_ClkOut_Div_
  * \brief Function used to get clock output divider.
  *
  * \param outId       [in]: Clock output identification, value from \ref rcc_ClkOut_Id_t
- * \param clkDivider [out]: Pointer to store clock output divider. Must not be NULL.
+ * \param clkDivider [out]: Pointer to store clock output divider. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -3263,7 +3263,7 @@ rcc_RequestState_t Rcc_Get_ClkOutDivider( rcc_ClkOut_Id_t outId, rcc_ClkOut_Div_
  *        \ref Rcc_Set_ResetSourceClear is called or power-on reset occurs.
  *
  * \param resetSrc   [in]: Reset source identification, value from \ref rcc_ResetSrc_t
- * \param flagState [out]: Pointer to store reset source flag state. Must not be NULL.
+ * \param flagState [out]: Pointer to store reset source flag state. Must not be RCC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref RCC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref RCC_REQUEST_ERROR.
@@ -3978,21 +3978,21 @@ static rcc_RequestState_t Rcc_Get_ExpectedSysClkFrequency( rcc_ConfigStruct_t * 
     if( ( RCC_NULL_PTR != clockConfig ) &&
         ( RCC_NULL_PTR != sysClk      )    )
     {
-        const rcc_PllConfigStruct_t * const pll1Config = &clockConfig->Pll_Config[ RCC_PLL_1 ];
+        const rcc_PllConfigStruct_t * const pll1Config = &clockConfig->PllConfig[ RCC_PLL_1 ];
 
         if( RCC_SYSTEM_CLOCK_SOURCE_PLL == clockConfig->SystemClockSource )
         {
-            if( RCC_PLL_SRC_MSIS == pll1Config->Pll_Source )
+            if( RCC_PLL_SRC_MSIS == pll1Config->PllSource )
             {
                 retState = Rcc_ClkSrc_Get_MsisClk( &pllSrcFreq );
             }
-            else if( RCC_PLL_SRC_HSI == pll1Config->Pll_Source )
+            else if( RCC_PLL_SRC_HSI == pll1Config->PllSource )
             {
                 retState = Rcc_ClkSrc_Get_Hsi16Clk( &pllSrcFreq );
             }
-            else if( RCC_PLL_SRC_HSE == pll1Config->Pll_Source )
+            else if( RCC_PLL_SRC_HSE == pll1Config->PllSource )
             {
-                pllSrcFreq = clockConfig->HSE_Frequency_Hz;
+                pllSrcFreq = clockConfig->HseFrequencyHz;
                 retState   = RCC_REQUEST_OK;
             }
             else
@@ -4001,11 +4001,11 @@ static rcc_RequestState_t Rcc_Get_ExpectedSysClkFrequency( rcc_ConfigStruct_t * 
                 retState = RCC_REQUEST_ERROR;
             }
 
-            if( ( RCC_REQUEST_OK == retState              ) &&
-                ( 0u             != pll1Config->M_Divider ) &&
-                ( 0u             != pll1Config->R_Divider )    )
+            if( ( RCC_REQUEST_OK == retState             ) &&
+                ( 0u             != pll1Config->MDivider ) &&
+                ( 0u             != pll1Config->RDivider )    )
             {
-                *sysClk = ( ( pllSrcFreq / pll1Config->M_Divider ) * pll1Config->N_Multiplier ) / pll1Config->R_Divider;
+                *sysClk = ( ( pllSrcFreq / pll1Config->MDivider ) * pll1Config->NMultiplier ) / pll1Config->RDivider;
             }
             else
             {
@@ -4023,7 +4023,7 @@ static rcc_RequestState_t Rcc_Get_ExpectedSysClkFrequency( rcc_ConfigStruct_t * 
         }
         else if( RCC_SYSTEM_CLOCK_SOURCE_HSE == clockConfig->SystemClockSource )
         {
-            *sysClk  = clockConfig->HSE_Frequency_Hz;
+            *sysClk  = clockConfig->HseFrequencyHz;
             retState = RCC_REQUEST_OK;
         }
         else

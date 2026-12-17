@@ -205,7 +205,7 @@ rcc_RequestState_t Rcc_ClkSrc_Set_HseInactive( void )
 /**
  * \brief Reading status of High Speed External (HSE) block
  *
- * \param retState [out]: Pointer to store actual status (enabled and ready). Must not be NULL.
+ * \param retState [out]: Pointer to store actual status (enabled and ready). Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -246,7 +246,7 @@ rcc_RequestState_t Rcc_ClkSrc_Set_HseClk( rcc_FreqHz_t clkFreq )
 /**
  * \brief Reading High Speed External (HSE) frequency configured by user
  *
- * \param clkFreq [out]: Pointer to store frequency of HSE clock in Hz. Must not be NULL.
+ * \param clkFreq [out]: Pointer to store frequency of HSE clock in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -273,7 +273,7 @@ rcc_RequestState_t Rcc_ClkSrc_Get_HseClk( rcc_FreqHz_t * const clkFreq )
 /**
  * \brief Reading High Speed External (HSE) frequency divided by 32 (RTC clock source)
  *
- * \param clkFreq [out]: Pointer to store frequency in Hz. Must not be NULL.
+ * \param clkFreq [out]: Pointer to store frequency in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -324,7 +324,7 @@ rcc_RequestState_t Rcc_ClkSrc_Set_Hsi16Inactive( void )
 /**
  * \brief Reading status of 16 MHz High Speed Internal (HSI16) oscillator
  *
- * \param retState [out]: Pointer to store actual status (enabled and ready). Must not be NULL.
+ * \param retState [out]: Pointer to store actual status (enabled and ready). Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -338,7 +338,7 @@ rcc_RequestState_t Rcc_ClkSrc_Get_Hsi16State( rcc_FunctionState_t * const retSta
 /**
  * \brief Reading 16 MHz High Speed Internal (HSI16) oscillator frequency
  *
- * \param clkFreq [out]: Pointer to store frequency of HSI16 clock in Hz. Must not be NULL.
+ * \param clkFreq [out]: Pointer to store frequency of HSI16 clock in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -389,7 +389,7 @@ rcc_RequestState_t Rcc_ClkSrc_Set_Hsi48Inactive( void )
 /**
  * \brief Reading status of 48 MHz High Speed Internal (HSI48) oscillator
  *
- * \param retState [out]: Pointer to store actual status (enabled and ready). Must not be NULL.
+ * \param retState [out]: Pointer to store actual status (enabled and ready). Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -403,7 +403,7 @@ rcc_RequestState_t Rcc_ClkSrc_Get_Hsi48State( rcc_FunctionState_t * const retSta
 /**
  * \brief Reading 48 MHz High Speed Internal (HSI48) oscillator frequency
  *
- * \param clkFreq [out]: Pointer to store frequency of HSI48 clock in Hz. Must not be NULL.
+ * \param clkFreq [out]: Pointer to store frequency of HSI48 clock in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -430,7 +430,7 @@ rcc_RequestState_t Rcc_ClkSrc_Get_Hsi48Clk( rcc_FreqHz_t * const clkFreq )
 /**
  * \brief Reading 48 MHz High Speed Internal (HSI48) oscillator frequency divided by 2 (RNG clock source)
  *
- * \param clkFreq [out]: Pointer to store frequency in Hz. Must not be NULL.
+ * \param clkFreq [out]: Pointer to store frequency in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -483,7 +483,7 @@ rcc_RequestState_t Rcc_ClkSrc_Set_MsisInactive( void )
 /**
  * \brief Reading status of Multi-Speed Internal oscillator system clock output (MSIS)
  *
- * \param retState [out]: Pointer to store actual status (enabled and ready). Must not be NULL.
+ * \param retState [out]: Pointer to store actual status (enabled and ready). Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -500,7 +500,7 @@ rcc_RequestState_t Rcc_ClkSrc_Get_MsisState( rcc_FunctionState_t * const retStat
  * Range is taken from ICSCR1 (MSIRGSEL = 1) or from the range after Standby
  * mode in CSR (MSIRGSEL = 0, reset state).
  *
- * \param clkFreq [out]: Pointer to store frequency of MSIS clock in Hz. Must not be NULL.
+ * \param clkFreq [out]: Pointer to store frequency of MSIS clock in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -612,7 +612,7 @@ rcc_RequestState_t Rcc_ClkSrc_Set_MsisDiv( rcc_OscDiv_t oscDiv )
 /**
  * \brief Reads Multi-Speed Internal oscillator system clock output (MSIS) divider
  *
- * \param oscDiv [out]: Pointer to store divider of 48 MHz MSI reference. Must not be NULL.
+ * \param oscDiv [out]: Pointer to store divider of 48 MHz MSI reference. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error (also for ranges of 3.072 MHz MSI reference).
@@ -665,7 +665,7 @@ rcc_RequestState_t Rcc_ClkSrc_Set_MsikInactive( void )
 /**
  * \brief Reading status of Multi-Speed Internal oscillator kernel clock output (MSIK)
  *
- * \param retState [out]: Pointer to store actual status (enabled and ready). Must not be NULL.
+ * \param retState [out]: Pointer to store actual status (enabled and ready). Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -679,7 +679,7 @@ rcc_RequestState_t Rcc_ClkSrc_Get_MsikState( rcc_FunctionState_t * const retStat
 /**
  * \brief Reading Multi-Speed Internal oscillator kernel clock output (MSIK) frequency
  *
- * \param clkFreq [out]: Pointer to store frequency of MSIK clock in Hz. Must not be NULL.
+ * \param clkFreq [out]: Pointer to store frequency of MSIK clock in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -791,7 +791,7 @@ rcc_RequestState_t Rcc_ClkSrc_Set_MsikDiv( rcc_OscDiv_t oscDiv )
 /**
  * \brief Reads Multi-Speed Internal oscillator kernel clock output (MSIK) divider
  *
- * \param oscDiv [out]: Pointer to store divider of 48 MHz MSI reference. Must not be NULL.
+ * \param oscDiv [out]: Pointer to store divider of 48 MHz MSI reference. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error (also for ranges of 3.072 MHz MSI reference).
@@ -869,7 +869,7 @@ rcc_RequestState_t Rcc_ClkSrc_Set_LseInactive( void )
 /**
  * \brief Reading status of Low Speed External (LSE) oscillator
  *
- * \param retState [out]: Pointer to store actual status (enabled and ready). Must not be NULL.
+ * \param retState [out]: Pointer to store actual status (enabled and ready). Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -883,7 +883,7 @@ rcc_RequestState_t Rcc_ClkSrc_Get_LseState( rcc_FunctionState_t * const retState
 /**
  * \brief Returns value of Low Speed External (LSE) frequency
  *
- * \param lseClk [out]: Pointer to store frequency of LSE clock in Hz. Must not be NULL.
+ * \param lseClk [out]: Pointer to store frequency of LSE clock in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -960,7 +960,7 @@ rcc_RequestState_t Rcc_ClkSrc_Set_LsiInactive( void )
 /**
  * \brief Reading status of Low Speed Internal (LSI) oscillator
  *
- * \param retState [out]: Pointer to store actual status (enabled and ready). Must not be NULL.
+ * \param retState [out]: Pointer to store actual status (enabled and ready). Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -974,7 +974,7 @@ rcc_RequestState_t Rcc_ClkSrc_Get_LsiState( rcc_FunctionState_t * const retState
 /**
  * \brief Returns value of Low Speed Internal (LSI) frequency (after LSI prescaler)
  *
- * \param lsiClk [out]: Pointer to store frequency of LSI clock in Hz. Must not be NULL.
+ * \param lsiClk [out]: Pointer to store frequency of LSI clock in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -1085,7 +1085,7 @@ rcc_RequestState_t Rcc_ClkSrc_Set_LsiDiv( rcc_OscDiv_t oscDiv )
 /**
  * \brief Reads Low Speed Internal (LSI) prescaler.
  *
- * \param oscDiv [out]: Pointer to store divider value (1 or 128). Must not be NULL.
+ * \param oscDiv [out]: Pointer to store divider value (1 or 128). Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error.
@@ -1201,7 +1201,7 @@ static rcc_RequestState_t Rcc_ClkSrc_Set_Osc( rcc_ClkSrc_CtrlFunc_t ctrlFunc, rc
  *
  * \param enableFunc [in]: Function returning oscillator enable bit
  * \param readyFunc  [in]: LL ready flag function of the oscillator
- * \param retState  [out]: Pointer to store oscillator state. Must not be NULL.
+ * \param retState  [out]: Pointer to store oscillator state. Must not be RCC_NULL_PTR.
  *
  * \return Returns "OK" if request was success, otherwise returns error.
  */
@@ -1269,7 +1269,7 @@ static rcc_RequestState_t Rcc_ClkSrc_Get_MsiRangeIdx( rcc_OscDiv_t oscDiv, uint3
  * \brief Converts MSI range index to divider of 48 MHz MSI reference.
  *
  * \param rangeIdx [in]: MSI range index
- * \param oscDiv  [out]: Pointer to store divider. Must not be NULL.
+ * \param oscDiv  [out]: Pointer to store divider. Must not be RCC_NULL_PTR.
  *
  * \return Returns "OK" if the range is derived from 48 MHz MSI reference,
  *         otherwise returns error.
