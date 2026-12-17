@@ -331,7 +331,7 @@ void It_Rcc_Init_HsePllWithCss_MaxClock( void )
     const uint32_t      hsePresent = It_Rcc_Is_HseClockPresent();
 
     It_Rcc_Get_HsePllConfig( &config );
-    config.CSS_Enable = RCC_FUNCTION_ACTIVE;
+    config.CssEnable  = RCC_FUNCTION_ACTIVE;
 
     if( 0u != hsePresent )
     {
@@ -392,7 +392,7 @@ void It_Rcc_Init_HsePllLowerClock_NormalMode( void )
     if( 0u != hsePresent )
     {
         It_Rcc_Get_HsePllConfig( &config );
-        config.Pll_Config[ RCC_PLL_1 ].N_Multiplier = IT_RCC_HSE_PLL_LOWER_N;
+        config.PllConfig[ RCC_PLL_1 ].NMultiplier  = IT_RCC_HSE_PLL_LOWER_N;
 
         TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Init( &config ) );
 
@@ -423,7 +423,7 @@ void It_Rcc_Init_HsiSysClk_PllInactive( void )
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_DefaultConfig( &config ) );
     config.SystemClockSource                  = RCC_SYSTEM_CLOCK_SOURCE_HSI;
-    config.Pll_Config[ RCC_PLL_1 ].Pll_Source = RCC_PLL_SRC_NONE;
+    config.PllConfig[ RCC_PLL_1 ].PllSource  = RCC_PLL_SRC_NONE;
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Init( &config ) );
 
@@ -458,11 +458,11 @@ void It_Rcc_Init_HseSysClkRange2_HseFrequency( void )
     if( 0u != hsePresent )
     {
         TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_DefaultConfig( &config ) );
-        config.HSE_ClockType                      = IT_RCC_HSE_TYPE;
-        config.HSE_Frequency_Hz                   = IT_RCC_HSE_FREQ_HZ;
+        config.HseClockType                       = IT_RCC_HSE_TYPE;
+        config.HseFrequencyHz                     = IT_RCC_HSE_FREQ_HZ;
         config.SystemClockSource                  = RCC_SYSTEM_CLOCK_SOURCE_HSE;
         config.VoltageScaling                     = RCC_PWR_VOLTAGE_SCALE_2;
-        config.Pll_Config[ RCC_PLL_1 ].Pll_Source = RCC_PLL_SRC_NONE;
+        config.PllConfig[ RCC_PLL_1 ].PllSource  = RCC_PLL_SRC_NONE;
 
         TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Init( &config ) );
 
@@ -557,10 +557,10 @@ void It_Rcc_Init_MsiPll_80MHz( void )
     rcc_PllClkSrc_t    pllSource = RCC_PLL_SRC_NONE;
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_DefaultConfig( &config ) );
-    config.MSI_Range                            = RCC_MSI_RANGE_4MHZ;
-    config.Pll_Config[ RCC_PLL_1 ].Pll_Source   = RCC_PLL_SRC_MSI;
-    config.Pll_Config[ RCC_PLL_1 ].N_Multiplier = IT_RCC_MSI_PLL_N;
-    config.Pll_Config[ RCC_PLL_1 ].Q_Divider    = 0u;
+    config.MsiRange                             = RCC_MSI_RANGE_4MHZ;
+    config.PllConfig[ RCC_PLL_1 ].PllSource    = RCC_PLL_SRC_MSI;
+    config.PllConfig[ RCC_PLL_1 ].NMultiplier  = IT_RCC_MSI_PLL_N;
+    config.PllConfig[ RCC_PLL_1 ].QDivider     = 0u;
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Init( &config ) );
 
@@ -689,8 +689,8 @@ void It_Rcc_Set_PllConfig_PllIsSysClk_Rejected( void )
 {
     rcc_PllConfigStruct_t pllConfig =
     {
-        .Pll_Source = RCC_PLL_SRC_HSI, .M_Divider = 1u, .N_Multiplier = 8u,
-        .P_Divider  = 0u,              .Q_Divider = 0u, .R_Divider    = 2u
+        .PllSource  = RCC_PLL_SRC_HSI, .MDivider  = 1u, .NMultiplier  = 8u,
+        .PDivider   = 0u,              .QDivider  = 0u, .RDivider     = 2u
     };
     rcc_FunctionState_t   state = RCC_FUNCTION_INACTIVE;
     rcc_FreqHz_t          freq  = 0u;
@@ -825,15 +825,15 @@ void It_Rcc_Set_PllConfig_PllNotSysClk_LocksAndStops( void )
     rcc_ConfigStruct_t    config;
     rcc_PllConfigStruct_t pllConfig =
     {
-        .Pll_Source = RCC_PLL_SRC_HSI, .M_Divider = 1u, .N_Multiplier = 20u,
-        .P_Divider  = 0u,              .Q_Divider = 4u, .R_Divider    = 2u
+        .PllSource  = RCC_PLL_SRC_HSI, .MDivider  = 1u, .NMultiplier  = 20u,
+        .PDivider   = 0u,              .QDivider  = 4u, .RDivider     = 2u
     };
     rcc_FunctionState_t   state = RCC_FUNCTION_INACTIVE;
     rcc_FreqHz_t          freq  = 0u;
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_DefaultConfig( &config ) );
     config.SystemClockSource                  = RCC_SYSTEM_CLOCK_SOURCE_HSI;
-    config.Pll_Config[ RCC_PLL_1 ].Pll_Source = RCC_PLL_SRC_NONE;
+    config.PllConfig[ RCC_PLL_1 ].PllSource  = RCC_PLL_SRC_NONE;
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Init( &config ) );
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Set_PllConfig( RCC_PLL_1, &pllConfig ) );
@@ -872,8 +872,8 @@ void It_Rcc_Set_PllConfig_PllSai1_LocksWithMainPll( void )
 #if defined(RCC_CR_PLLSAI1ON)
     rcc_PllConfigStruct_t pllConfig =
     {
-        .Pll_Source = RCC_PLL_SRC_HSI, .M_Divider = 1u, .N_Multiplier = 12u,
-        .P_Divider  = 0u,              .Q_Divider = 4u, .R_Divider    = 0u
+        .PllSource  = RCC_PLL_SRC_HSI, .MDivider  = 1u, .NMultiplier  = 12u,
+        .PDivider   = 0u,              .QDivider  = 4u, .RDivider     = 0u
     };
     rcc_FunctionState_t   state = RCC_FUNCTION_INACTIVE;
     rcc_FreqHz_t          freq  = 0u;
@@ -889,7 +889,7 @@ void It_Rcc_Set_PllConfig_PllSai1_LocksWithMainPll( void )
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_ClkBusClk( RCC_CLK_BUS_AHB1, &freq ) );
     TEST_ASSERT_EQUAL_UINT32( IT_RCC_DEFAULT_SYSCLK_HZ, freq );
 
-    pllConfig.Pll_Source = RCC_PLL_SRC_HSE;
+    pllConfig.PllSource  = RCC_PLL_SRC_HSE;
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_PllConfig( RCC_PLL_2, &pllConfig ) );
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Set_PllInactive( RCC_PLL_2 ) );
@@ -1177,17 +1177,17 @@ static void It_Rcc_Get_HsePllConfig( rcc_ConfigStruct_t * const config )
 {
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_DefaultConfig( config ) );
 
-    config->HSE_ClockType    = IT_RCC_HSE_TYPE;
-    config->HSE_Frequency_Hz = IT_RCC_HSE_FREQ_HZ;
-    config->APB1_Divider     = RCC_APB1_DIVIDER_2;
-    config->APB2_Divider     = RCC_APB2_DIVIDER_2;
+    config->HseClockType     = IT_RCC_HSE_TYPE;
+    config->HseFrequencyHz   = IT_RCC_HSE_FREQ_HZ;
+    config->Apb1Divider      = RCC_APB1_DIVIDER_2;
+    config->Apb2Divider      = RCC_APB2_DIVIDER_2;
 
-    config->Pll_Config[ RCC_PLL_1 ].Pll_Source   = RCC_PLL_SRC_HSE;
-    config->Pll_Config[ RCC_PLL_1 ].M_Divider    = 1u;
-    config->Pll_Config[ RCC_PLL_1 ].N_Multiplier = IT_RCC_HSE_PLL_N;
-    config->Pll_Config[ RCC_PLL_1 ].P_Divider    = 0u;
-    config->Pll_Config[ RCC_PLL_1 ].Q_Divider    = IT_RCC_HSE_PLL_Q;
-    config->Pll_Config[ RCC_PLL_1 ].R_Divider    = IT_RCC_HSE_PLL_R;
+    config->PllConfig[ RCC_PLL_1 ].PllSource    = RCC_PLL_SRC_HSE;
+    config->PllConfig[ RCC_PLL_1 ].MDivider     = 1u;
+    config->PllConfig[ RCC_PLL_1 ].NMultiplier  = IT_RCC_HSE_PLL_N;
+    config->PllConfig[ RCC_PLL_1 ].PDivider     = 0u;
+    config->PllConfig[ RCC_PLL_1 ].QDivider     = IT_RCC_HSE_PLL_Q;
+    config->PllConfig[ RCC_PLL_1 ].RDivider     = IT_RCC_HSE_PLL_R;
 }
 
 
@@ -1201,9 +1201,9 @@ static void It_Rcc_Get_MsiConfig( rcc_ConfigStruct_t * const config, rcc_MsiRang
 {
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_DefaultConfig( config ) );
 
-    config->MSI_Range                            = msiRange;
+    config->MsiRange                             = msiRange;
     config->SystemClockSource                    = RCC_SYSTEM_CLOCK_SOURCE_MSI;
-    config->Pll_Config[ RCC_PLL_1 ].Pll_Source   = RCC_PLL_SRC_NONE;
+    config->PllConfig[ RCC_PLL_1 ].PllSource    = RCC_PLL_SRC_NONE;
 }
 
 

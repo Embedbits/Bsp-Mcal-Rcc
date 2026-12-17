@@ -129,7 +129,7 @@ PLLSAI2 of STM32L4 has no output Q. The PLL can not be reconfigured while it is 
 
 Oscillators: HSI16, MSI, HSI48 (not on STM32L47x / L48x), LSI, LSE (HSE is configured by `Rcc_Init()`).
 The oscillators have no output divider (only divider 1 is accepted), the MSI frequency is selected
-by `MSI_Range` of the configuration (100 kHz - 48 MHz, MSIRGSEL is set). Backup domain write
+by `MsiRange` of the configuration (100 kHz - 48 MHz, MSIRGSEL is set). Backup domain write
 protection (LSE, RTC, LSCO) is released automatically.
 
 ### RTC Clock Source

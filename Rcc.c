@@ -1088,26 +1088,26 @@ rcc_RequestState_t Rcc_Init( rcc_ConfigStruct_t * const clockConfig )
 
         if( RCC_REQUEST_OK == retState )
         {
-            retState = Rcc_ClkSrc_Set_HseActive( clockConfig->HSE_ClockType );
+            retState = Rcc_ClkSrc_Set_HseActive( clockConfig->HseClockType );
         }
         else
         {
             /* Previous step failed */
         }
 
-        if( ( RCC_REQUEST_OK    == retState                   ) &&
-            ( RCC_HSE_TYPE_NONE != clockConfig->HSE_ClockType )    )
+        if( ( RCC_REQUEST_OK    == retState                  ) &&
+            ( RCC_HSE_TYPE_NONE != clockConfig->HseClockType )    )
         {
-            retState = Rcc_ClkSrc_Set_HseClk( clockConfig->HSE_Frequency_Hz );
+            retState = Rcc_ClkSrc_Set_HseClk( clockConfig->HseFrequencyHz );
         }
         else
         {
             /* No action required */
         }
 
-        if( ( RCC_REQUEST_OK      == retState                   ) &&
-            ( RCC_FUNCTION_ACTIVE == clockConfig->CSS_Enable    ) &&
-            ( RCC_HSE_TYPE_NONE   != clockConfig->HSE_ClockType )    )
+        if( ( RCC_REQUEST_OK      == retState                  ) &&
+            ( RCC_FUNCTION_ACTIVE == clockConfig->CssEnable    ) &&
+            ( RCC_HSE_TYPE_NONE   != clockConfig->HseClockType )    )
         {
             /* CSS can be disabled only by reset */
             Rcc_Set_RegBit( RCC_REG_CR, RCC_CR_CSSON );
@@ -1121,7 +1121,7 @@ rcc_RequestState_t Rcc_Init( rcc_ConfigStruct_t * const clockConfig )
         {
             if( RCC_REQUEST_OK == retState )
             {
-                retState = Rcc_Pll_Set_Config( pllId, &clockConfig->Pll_Config[ pllId ] );
+                retState = Rcc_Pll_Set_Config( pllId, &clockConfig->PllConfig[ pllId ] );
             }
             else
             {
@@ -1131,7 +1131,7 @@ rcc_RequestState_t Rcc_Init( rcc_ConfigStruct_t * const clockConfig )
 
         if( RCC_REQUEST_OK == retState )
         {
-            retState = Rcc_ClkBus_Set_APB1Divider( clockConfig->APB1_Divider );
+            retState = Rcc_ClkBus_Set_APB1Divider( clockConfig->Apb1Divider );
         }
         else
         {
@@ -1140,7 +1140,7 @@ rcc_RequestState_t Rcc_Init( rcc_ConfigStruct_t * const clockConfig )
 
         if( RCC_REQUEST_OK == retState )
         {
-            retState = Rcc_ClkBus_Set_APB2Divider( clockConfig->APB2_Divider );
+            retState = Rcc_ClkBus_Set_APB2Divider( clockConfig->Apb2Divider );
         }
         else
         {
@@ -1271,14 +1271,14 @@ rcc_RequestState_t Rcc_Get_DefaultConfig( rcc_ConfigStruct_t * const clockConfig
 
     if( RCC_NULL_PTR != clockConfig )
     {
-        clockConfig->HSE_ClockType     = RCC_HSE_TYPE_NONE;
-        clockConfig->HSE_Frequency_Hz  = RCC_DEFAULT_HSE_FREQ_HZ;
-        clockConfig->MSI_Range         = RCC_MSI_RANGE_4MHZ;
+        clockConfig->HseClockType      = RCC_HSE_TYPE_NONE;
+        clockConfig->HseFrequencyHz    = RCC_DEFAULT_HSE_FREQ_HZ;
+        clockConfig->MsiRange          = RCC_MSI_RANGE_4MHZ;
         clockConfig->SystemClockSource = RCC_SYSTEM_CLOCK_SOURCE_PLL;
-        clockConfig->CSS_Enable        = RCC_FUNCTION_INACTIVE;
-        clockConfig->AHB_Divider       = RCC_AHB_DIVIDER_1;
-        clockConfig->APB1_Divider      = RCC_APB1_DIVIDER_1;
-        clockConfig->APB2_Divider      = RCC_APB2_DIVIDER_1;
+        clockConfig->CssEnable         = RCC_FUNCTION_INACTIVE;
+        clockConfig->AhbDivider        = RCC_AHB_DIVIDER_1;
+        clockConfig->Apb1Divider       = RCC_APB1_DIVIDER_1;
+        clockConfig->Apb2Divider       = RCC_APB2_DIVIDER_1;
         clockConfig->FlashLatency      = RCC_FLASH_LATENCY_0_WS;
         clockConfig->VoltageScaling    = RCC_PWR_VOLTAGE_SCALE_1;
         clockConfig->SysTickInterval   = RCC_DEFAULT_SYSTICK_INTERVAL_MS;
@@ -1292,17 +1292,17 @@ rcc_RequestState_t Rcc_Get_DefaultConfig( rcc_ConfigStruct_t * const clockConfig
         for( rcc_PllId_t pllId = RCC_PLL_1; RCC_PLL_CNT > pllId; pllId++ )
         {
             /* PLLSAI1 and PLLSAI2 are not used by default */
-            clockConfig->Pll_Config[ pllId ].Pll_Source   = RCC_PLL_SRC_NONE;
-            clockConfig->Pll_Config[ pllId ].M_Divider    = RCC_DEFAULT_PLL_M_DIV;
-            clockConfig->Pll_Config[ pllId ].N_Multiplier = RCC_DEFAULT_PLL_N_MULT;
-            clockConfig->Pll_Config[ pllId ].P_Divider    = RCC_DEFAULT_PLL_OUT_UNUSED;
-            clockConfig->Pll_Config[ pllId ].Q_Divider    = RCC_DEFAULT_PLL_OUT_UNUSED;
-            clockConfig->Pll_Config[ pllId ].R_Divider    = RCC_DEFAULT_PLL_OUT_UNUSED;
+            clockConfig->PllConfig[ pllId ].PllSource    = RCC_PLL_SRC_NONE;
+            clockConfig->PllConfig[ pllId ].MDivider     = RCC_DEFAULT_PLL_M_DIV;
+            clockConfig->PllConfig[ pllId ].NMultiplier  = RCC_DEFAULT_PLL_N_MULT;
+            clockConfig->PllConfig[ pllId ].PDivider     = RCC_DEFAULT_PLL_OUT_UNUSED;
+            clockConfig->PllConfig[ pllId ].QDivider     = RCC_DEFAULT_PLL_OUT_UNUSED;
+            clockConfig->PllConfig[ pllId ].RDivider     = RCC_DEFAULT_PLL_OUT_UNUSED;
         }
 
-        clockConfig->Pll_Config[ RCC_PLL_1 ].Pll_Source = RCC_PLL_SRC_HSI;
-        clockConfig->Pll_Config[ RCC_PLL_1 ].Q_Divider  = RCC_DEFAULT_PLL_Q_DIV;
-        clockConfig->Pll_Config[ RCC_PLL_1 ].R_Divider  = RCC_DEFAULT_PLL_R_DIV;
+        clockConfig->PllConfig[ RCC_PLL_1 ].PllSource  = RCC_PLL_SRC_HSI;
+        clockConfig->PllConfig[ RCC_PLL_1 ].QDivider   = RCC_DEFAULT_PLL_Q_DIV;
+        clockConfig->PllConfig[ RCC_PLL_1 ].RDivider   = RCC_DEFAULT_PLL_R_DIV;
 
         retState = RCC_REQUEST_OK;
     }
@@ -1586,7 +1586,7 @@ rcc_RequestState_t Rcc_Get_PeriphClk( rcc_PeriphId_t periphId, rcc_FreqHz_t * co
  * enumeration will be returned.
  *
  * \param periphId      [in]: ID of required peripheral
- * \param periphClkSrc [out]: Pointer to store peripheral ID matching the actually selected clock source. Must not be NULL.
+ * \param periphClkSrc [out]: Pointer to store peripheral ID matching the actually selected clock source. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *         otherwise return error (also if the selected source has no
@@ -2224,7 +2224,7 @@ rcc_RequestState_t Rcc_Set_FlashLatency( rcc_ConfigStruct_t * const clockConfig 
             ( 0u              < expectedSysClk ) &&
             ( maxSysClk      >= expectedSysClk )    )
         {
-            const uint32_t ahbPresc = ( (uint32_t)clockConfig->AHB_Divider & RCC_CFGR_HPRE ) >> RCC_CFGR_HPRE_Pos;
+            const uint32_t ahbPresc = ( (uint32_t)clockConfig->AhbDivider & RCC_CFGR_HPRE ) >> RCC_CFGR_HPRE_Pos;
             const uint32_t hclkFreq = expectedSysClk >> AHBPrescTable[ ahbPresc ];
             uint32_t       latency  = Rcc_Get_FlashLatency( clockConfig->VoltageScaling, hclkFreq ) << FLASH_ACR_LATENCY_Pos;
 
@@ -2621,7 +2621,7 @@ rcc_RequestState_t Rcc_Get_OscState( rcc_OscId_t oscId, rcc_FunctionState_t * co
  * \brief Configures divider of oscillator output.
  *
  * Oscillators of STM32L4 family have no output divider - divider 1 is accepted
- * only. Frequency of MSI is selected by its range (\ref rcc_ConfigStruct_t::MSI_Range).
+ * only. Frequency of MSI is selected by its range (\ref rcc_ConfigStruct_t::MsiRange).
  *
  * \param oscId  [in]: Oscillator identification
  * \param oscDiv [in]: Divider value
@@ -2779,7 +2779,7 @@ rcc_RequestState_t Rcc_Get_ClkOutDivider( rcc_ClkOut_Id_t outId, rcc_ClkOut_Div_
  *        \ref Rcc_Set_ResetSourceClear is called or power-on reset occurs.
  *
  * \param resetSrc   [in]: Reset source identification, value from \ref rcc_ResetSrc_t
- * \param flagState [out]: Pointer to store reset source flag state. Must not be NULL.
+ * \param flagState [out]: Pointer to store reset source flag state. Must not be RCC_NULL_PTR.
  *
  * \return Function processing state. Returns \ref RCC_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref RCC_REQUEST_ERROR.
@@ -2977,8 +2977,11 @@ static rcc_RequestState_t Rcc_Set_SupplyValid( rcc_BlockList_t blockId )
 
     if( 0u != supplyMask )
     {
-        /* PWR registers are accessible with enabled interface clock only */
-        retState = Rcc_Set_PeriphActive( RCC_PERIPH_PWR );
+        /* PWR registers are accessible with enabled interface clock only. PWR has no clock multiplexer and no
+         * independent supply, its clock is enabled directly (no recursion through Rcc_Set_PeriphActive()) */
+        Rcc_Set_RegBit( RCC_REG_APB1ENR1, RCC_APB1ENR1_PWREN );
+
+        retState = Rcc_Wait_RegVal( RCC_REG_APB1ENR1, RCC_APB1ENR1_PWREN, RCC_APB1ENR1_PWREN );
 
         if( RCC_REQUEST_OK == retState )
         {
@@ -3126,7 +3129,7 @@ static rcc_RequestState_t Rcc_Set_MsiRangeIfUsed( rcc_ConfigStruct_t * const clo
 
     for( rcc_PllId_t pllId = RCC_PLL_1; RCC_PLL_CNT > pllId; pllId++ )
     {
-        if( RCC_PLL_SRC_MSI == clockConfig->Pll_Config[ pllId ].Pll_Source )
+        if( RCC_PLL_SRC_MSI == clockConfig->PllConfig[ pllId ].PllSource )
         {
             msiUsed = RCC_FUNCTION_ACTIVE;
         }
@@ -3138,7 +3141,7 @@ static rcc_RequestState_t Rcc_Set_MsiRangeIfUsed( rcc_ConfigStruct_t * const clo
 
     if( RCC_FUNCTION_ACTIVE == msiUsed )
     {
-        retState = Rcc_ClkSrc_Set_MsiRange( clockConfig->MSI_Range );
+        retState = Rcc_ClkSrc_Set_MsiRange( clockConfig->MsiRange );
 
         if( RCC_REQUEST_OK == retState )
         {
@@ -3176,8 +3179,8 @@ static rcc_RequestState_t Rcc_Set_SysClkWithBoost( rcc_ConfigStruct_t * const cl
     rcc_FunctionState_t transition = RCC_FUNCTION_INACTIVE;
 
 #if defined(PWR_CR5_R1MODE)
-    if( ( RCC_MAX_SYSCLK_SCALE1_HZ < sysClk                   ) &&
-        ( RCC_AHB_DIVIDER_1        == clockConfig->AHB_Divider )    )
+    if( ( RCC_MAX_SYSCLK_SCALE1_HZ < sysClk                  ) &&
+        ( RCC_AHB_DIVIDER_1        == clockConfig->AhbDivider )    )
     {
         transition = RCC_FUNCTION_ACTIVE;
     }
@@ -3195,7 +3198,7 @@ static rcc_RequestState_t Rcc_Set_SysClkWithBoost( rcc_ConfigStruct_t * const cl
     }
     else
     {
-        retState = Rcc_ClkBus_Set_AHBDivider( clockConfig->AHB_Divider );
+        retState = Rcc_ClkBus_Set_AHBDivider( clockConfig->AhbDivider );
     }
 
     if( RCC_REQUEST_OK == retState )
@@ -3216,7 +3219,7 @@ static rcc_RequestState_t Rcc_Set_SysClkWithBoost( rcc_ConfigStruct_t * const cl
             /* Intermediate AHB prescaler state (at least 1 us) */
         }
 
-        retState = Rcc_ClkBus_Set_AHBDivider( clockConfig->AHB_Divider );
+        retState = Rcc_ClkBus_Set_AHBDivider( clockConfig->AhbDivider );
     }
     else
     {
@@ -3485,8 +3488,8 @@ static rcc_RequestState_t Rcc_Get_ExpectedSysClkFrequency( rcc_ConfigStruct_t * 
     if( ( RCC_NULL_PTR != clockConfig ) &&
         ( RCC_NULL_PTR != sysClk      )    )
     {
-        const rcc_PllConfigStruct_t * const pllConfig = &clockConfig->Pll_Config[ RCC_PLL_1 ];
-        const uint32_t                      msiIdx    = (uint32_t)clockConfig->MSI_Range >> RCC_CR_MSIRANGE_Pos;
+        const rcc_PllConfigStruct_t * const pllConfig = &clockConfig->PllConfig[ RCC_PLL_1 ];
+        const uint32_t                      msiIdx    = (uint32_t)clockConfig->MsiRange >> RCC_CR_MSIRANGE_Pos;
 
         if( RCC_MSI_RANGE_CNT > msiIdx )
         {
@@ -3509,22 +3512,22 @@ static rcc_RequestState_t Rcc_Get_ExpectedSysClkFrequency( rcc_ConfigStruct_t * 
         }
         else if( RCC_SYSTEM_CLOCK_SOURCE_HSE == clockConfig->SystemClockSource )
         {
-            *sysClk  = clockConfig->HSE_Frequency_Hz;
+            *sysClk  = clockConfig->HseFrequencyHz;
             retState = RCC_REQUEST_OK;
         }
         else if( RCC_SYSTEM_CLOCK_SOURCE_PLL == clockConfig->SystemClockSource )
         {
             /* Main PLL output R */
-            if( RCC_PLL_SRC_HSI == pllConfig->Pll_Source )
+            if( RCC_PLL_SRC_HSI == pllConfig->PllSource )
             {
                 retState = Rcc_ClkSrc_Get_HsiClk( &pllSrcFreq );
             }
-            else if( RCC_PLL_SRC_HSE == pllConfig->Pll_Source )
+            else if( RCC_PLL_SRC_HSE == pllConfig->PllSource )
             {
-                pllSrcFreq = clockConfig->HSE_Frequency_Hz;
+                pllSrcFreq = clockConfig->HseFrequencyHz;
                 retState   = RCC_REQUEST_OK;
             }
-            else if( RCC_PLL_SRC_MSI == pllConfig->Pll_Source )
+            else if( RCC_PLL_SRC_MSI == pllConfig->PllSource )
             {
                 pllSrcFreq = msiFreq;
                 retState   = RCC_REQUEST_OK;
@@ -3535,13 +3538,13 @@ static rcc_RequestState_t Rcc_Get_ExpectedSysClkFrequency( rcc_ConfigStruct_t * 
                 retState = RCC_REQUEST_ERROR;
             }
 
-            if( ( RCC_REQUEST_OK == retState              ) &&
-                ( 0u             != pllConfig->M_Divider  ) &&
-                ( 0u             != pllConfig->R_Divider  )    )
+            if( ( RCC_REQUEST_OK == retState            ) &&
+                ( 0u             != pllConfig->MDivider ) &&
+                ( 0u             != pllConfig->RDivider )    )
             {
-                const uint64_t vcoFreq = ( (uint64_t)pllSrcFreq * pllConfig->N_Multiplier ) / pllConfig->M_Divider;
+                const uint64_t vcoFreq = ( (uint64_t)pllSrcFreq * pllConfig->NMultiplier ) / pllConfig->MDivider;
 
-                *sysClk = (rcc_FreqHz_t)( vcoFreq / pllConfig->R_Divider );
+                *sysClk = (rcc_FreqHz_t)( vcoFreq / pllConfig->RDivider );
             }
             else
             {

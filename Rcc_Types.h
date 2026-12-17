@@ -475,7 +475,7 @@ typedef enum
 /** \brief Oscillator divider value type definition.
  * \note Oscillators of STM32L4 family have no output divider - only value 1 is
  *       valid. Frequency of MSI oscillator is selected by its range
- *       (\ref rcc_ConfigStruct_t::MSI_Range). */
+ *       (\ref rcc_ConfigStruct_t::MsiRange). */
 typedef uint32_t rcc_OscDiv_t;
 
 
@@ -756,24 +756,24 @@ typedef enum
 typedef struct rcc_PllConfigStruct_t
 {
     /** Specifies clock source of the PLL's (common for all PLLs) */
-    rcc_PllClkSrc_t         Pll_Source;
+    rcc_PllClkSrc_t         PllSource;
 
     /** M prescaler - input divider. PLL input frequency must be in range 4 - 16 MHz */
-    rcc_PllMDivider_t       M_Divider;
+    rcc_PllMDivider_t       MDivider;
 
     /** N multiplier. VCO frequency must be in range 64 - 344 MHz */
-    rcc_PllNMult_t          N_Multiplier;
+    rcc_PllNMult_t          NMultiplier;
 
     /** Output P prescaler - divider (SAI clock). Value 0 - output disabled. */
-    rcc_PllPDivider_t       P_Divider;
+    rcc_PllPDivider_t       PDivider;
 
     /** Output Q prescaler - divider (48 MHz clock of USB / RNG / SDMMC). Value
      *  0 - output disabled. */
-    rcc_PllQDivider_t       Q_Divider;
+    rcc_PllQDivider_t       QDivider;
 
     /** Output R prescaler - divider (system clock of main PLL, ADC clock of
      *  PLLSAI1 / PLLSAI2). Value 0 - output disabled. */
-    rcc_PllRDivider_t       R_Divider;
+    rcc_PllRDivider_t       RDivider;
 
 }   rcc_PllConfigStruct_t;
 
@@ -791,20 +791,20 @@ typedef struct
 typedef struct rcc_ConfigStruct_t
 {
     /** Specifies HSE clock type. Ignored if HSE is not used */
-    rcc_HseType_t           HSE_ClockType;
+    rcc_HseType_t           HseClockType;
 
     /** Specified frequency of the HSE oscillator (4 - 48 MHz). Ignored if HSE is not used */
-    rcc_FreqHz_t            HSE_Frequency_Hz;
+    rcc_FreqHz_t            HseFrequencyHz;
 
     /** Frequency range of MSI oscillator. Applied if MSI is used as system clock
      *  or PLL source. */
-    rcc_MsiRange_t          MSI_Range;
+    rcc_MsiRange_t          MsiRange;
 
     /** Specifies clock source of the whole system */
     rcc_SystemClkSrc_t      SystemClockSource;
 
     /** Configuration of PLLs (main PLL, PLLSAI1 and PLLSAI2 if available) */
-    rcc_PllConfigStruct_t   Pll_Config[ RCC_PLL_CNT ];
+    rcc_PllConfigStruct_t   PllConfig[ RCC_PLL_CNT ];
 
     /**
     * \brief Enables or disables Clock Security System (CSS).
@@ -816,18 +816,18 @@ typedef struct rcc_ConfigStruct_t
     *          (clear CSSF flag). Otherwise the NMI is generated repeatedly.
     * \warning Once enabled, the CSS can't be turned off by software on L4 MCU
     *          family (just by reset).
-    * \note CSS is activated only if HSE is used (HSE_ClockType is not NONE).
+    * \note CSS is activated only if HSE is used (HseClockType is not NONE).
     * \note CSS also sends an event to break inputs of advanced-control timers
     *       in case of HSE failure.
     */
-    rcc_FunctionState_t     CSS_Enable;
+    rcc_FunctionState_t     CssEnable;
 
     /** AHB prescaler - divider */
-    rcc_AHB_Div_t           AHB_Divider;
+    rcc_AHB_Div_t           AhbDivider;
     /** APB1 prescaler - divider */
-    rcc_APB1_Div_t          APB1_Divider;
+    rcc_APB1_Div_t          Apb1Divider;
     /** APB2 prescaler - divider */
-    rcc_APB2_Div_t          APB2_Divider;
+    rcc_APB2_Div_t          Apb2Divider;
 
     /** Value of time in ms [0.001s] between SysTicks */
     rcc_Time_ms_t           SysTickInterval;

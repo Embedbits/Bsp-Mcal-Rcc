@@ -602,7 +602,7 @@ rcc_RequestState_t Rcc_ClkSrc_Get_LseState( rcc_FunctionState_t * const retState
 /**
  * \brief Returns value of Low Speed External (LSE) frequency
  *
- * \param lseClk [out]: Pointer to store frequency of LSE clock in Hz. Must not be NULL.
+ * \param lseClk [out]: Pointer to store frequency of LSE clock in Hz. Must not be RCC_NULL_PTR.
  *
  * \return State of request execution. Returns "OK" if request was success,
  *        otherwise return error.
@@ -727,7 +727,7 @@ static rcc_RequestState_t Rcc_ClkSrc_Set_OscEnable( rcc_ClkSrcOscId_t oscId, rcc
  * \brief Reads state of an oscillator (active only if enabled and ready).
  *
  * \param oscId     [in]: Oscillator identification (valid)
- * \param retState [out]: Pointer to store oscillator state. Must not be NULL.
+ * \param retState [out]: Pointer to store oscillator state. Must not be RCC_NULL_PTR.
  *
  * \return Returns "OK" if request was success, otherwise returns error.
  */
