@@ -242,7 +242,7 @@ void Ut_Rcc_Get_ModuleVersion_ReturnsVersion( void )
  */
 void Ut_Rcc_Deinit_Task_NoRegisterAccess( void )
 {
-    Rcc_Deinit( NULL );
+    Rcc_Deinit( RCC_NULL_PTR );
     Rcc_Task();
 
     TEST_ASSERT_EQUAL_HEX32( 0u, RCC->CR );
@@ -271,28 +271,28 @@ void Ut_Rcc_Get_DefaultConfig_FillsHsiPll84MHz( void )
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_DefaultConfig( &config ) );
 
-    TEST_ASSERT_EQUAL( RCC_HSE_TYPE_NONE,           config.HSE_ClockType );
+    TEST_ASSERT_EQUAL( RCC_HSE_TYPE_NONE,           config.HseClockType );
     TEST_ASSERT_EQUAL( RCC_SYSTEM_CLOCK_SOURCE_PLL, config.SystemClockSource );
-    TEST_ASSERT_EQUAL( RCC_FUNCTION_INACTIVE,       config.CSS_Enable );
-    TEST_ASSERT_EQUAL( RCC_AHB_DIVIDER_1,           config.AHB_Divider );
-    TEST_ASSERT_EQUAL( RCC_APB1_DIVIDER_2,          config.APB1_Divider );
-    TEST_ASSERT_EQUAL( RCC_APB2_DIVIDER_1,          config.APB2_Divider );
+    TEST_ASSERT_EQUAL( RCC_FUNCTION_INACTIVE,       config.CssEnable );
+    TEST_ASSERT_EQUAL( RCC_AHB_DIVIDER_1,           config.AhbDivider );
+    TEST_ASSERT_EQUAL( RCC_APB1_DIVIDER_2,          config.Apb1Divider );
+    TEST_ASSERT_EQUAL( RCC_APB2_DIVIDER_1,          config.Apb2Divider );
     TEST_ASSERT_EQUAL_UINT32( 1u,                   config.SysTickInterval );
     TEST_ASSERT_EQUAL( RCC_FLASH_LATENCY_0_WS,      config.FlashLatency );
 #if defined(RCC_MAX_FREQUENCY_SCALE1)
     TEST_ASSERT_EQUAL( RCC_PWR_VOLTAGE_SCALE_1,     config.VoltageScaling );
 #endif /* RCC_MAX_FREQUENCY_SCALE1 */
 
-    TEST_ASSERT_EQUAL( RCC_PLL_SRC_HSI, config.Pll_Config[ RCC_PLL_MAIN ].Pll_Source );
-    TEST_ASSERT_EQUAL_UINT32( 16u,      config.Pll_Config[ RCC_PLL_MAIN ].M_Divider );
-    TEST_ASSERT_EQUAL_UINT32( 336u,     config.Pll_Config[ RCC_PLL_MAIN ].N_Multiplier );
-    TEST_ASSERT_EQUAL_UINT32( 4u,       config.Pll_Config[ RCC_PLL_MAIN ].P_Divider );
-    TEST_ASSERT_EQUAL_UINT32( 7u,       config.Pll_Config[ RCC_PLL_MAIN ].Q_Divider );
-    TEST_ASSERT_EQUAL_UINT32( 0u,       config.Pll_Config[ RCC_PLL_MAIN ].R_Divider );
+    TEST_ASSERT_EQUAL( RCC_PLL_SRC_HSI, config.PllConfig[ RCC_PLL_MAIN ].PllSource );
+    TEST_ASSERT_EQUAL_UINT32( 16u,      config.PllConfig[ RCC_PLL_MAIN ].MDivider );
+    TEST_ASSERT_EQUAL_UINT32( 336u,     config.PllConfig[ RCC_PLL_MAIN ].NMultiplier );
+    TEST_ASSERT_EQUAL_UINT32( 4u,       config.PllConfig[ RCC_PLL_MAIN ].PDivider );
+    TEST_ASSERT_EQUAL_UINT32( 7u,       config.PllConfig[ RCC_PLL_MAIN ].QDivider );
+    TEST_ASSERT_EQUAL_UINT32( 0u,       config.PllConfig[ RCC_PLL_MAIN ].RDivider );
 
     for( uint32_t pllId = (uint32_t)RCC_PLL_MAIN + 1u; (uint32_t)RCC_PLL_CNT > pllId; pllId++ )
     {
-        TEST_ASSERT_EQUAL( RCC_PLL_SRC_NONE, config.Pll_Config[ pllId ].Pll_Source );
+        TEST_ASSERT_EQUAL( RCC_PLL_SRC_NONE, config.PllConfig[ pllId ].PllSource );
     }
 
     for( uint32_t outId = 0u; (uint32_t)RCC_CLK_OUT_CNT > outId; outId++ )
@@ -304,27 +304,27 @@ void Ut_Rcc_Get_DefaultConfig_FillsHsiPll84MHz( void )
 
 
 /**
- * \brief   Rcc_Get_DefaultConfig() rejects NULL pointer.
+ * \brief   Rcc_Get_DefaultConfig() rejects RCC_NULL_PTR pointer.
  *
  * \par Expected results
  * - RCC_REQUEST_ERROR is returned.
  */
 void Ut_Rcc_Get_DefaultConfig_NullPtr_ReturnsError( void )
 {
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_DefaultConfig( NULL ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_DefaultConfig( RCC_NULL_PTR ) );
 }
 
 /* ============================ INITIALIZATION ============================== */
 
 /**
- * \brief   Rcc_Init() rejects NULL configuration.
+ * \brief   Rcc_Init() rejects RCC_NULL_PTR configuration.
  *
  * \par Expected results
  * - RCC_REQUEST_ERROR, no register is written.
  */
 void Ut_Rcc_Init_NullConfig_ReturnsErrorWithoutWrite( void )
 {
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Init( NULL ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Init( RCC_NULL_PTR ) );
 
     TEST_ASSERT_EQUAL_HEX32( 0u, RCC->CR );
     TEST_ASSERT_EQUAL_HEX32( 0u, RCC->APB1ENR );
@@ -397,7 +397,7 @@ void Ut_Rcc_Init_HseCrystalPll_Configures168MHz( void )
     rcc_FreqHz_t       clkFreq = 0u;
 
     Ut_Rcc_Get_HsePllConfig( &config );
-    config.CSS_Enable = RCC_FUNCTION_ACTIVE;
+    config.CssEnable  = RCC_FUNCTION_ACTIVE;
 
     Ut_Rcc_Start_HwModel();
 
@@ -448,8 +448,8 @@ void Ut_Rcc_Init_HseBypassSysClk_BypassesOscillator( void )
     rcc_FreqHz_t       ahbClk = 0u;
 
     Ut_Rcc_Get_HsiOnlyConfig( &config );
-    config.HSE_ClockType     = RCC_HSE_TYPE_SIG_IN;
-    config.HSE_Frequency_Hz  = TEST_RCC_HSE_BYPASS_FREQ_HZ;
+    config.HseClockType      = RCC_HSE_TYPE_SIG_IN;
+    config.HseFrequencyHz    = TEST_RCC_HSE_BYPASS_FREQ_HZ;
     config.SystemClockSource = RCC_SYSTEM_CLOCK_SOURCE_HSE;
 
     Ut_Rcc_Start_HwModel();
@@ -593,8 +593,8 @@ void Ut_Rcc_Init_CalledTwice_ReconfiguresRunningPll( void )
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Init( &config ) );
 
-    config.Pll_Config[ RCC_PLL_MAIN ].N_Multiplier = 432u;
-    config.Pll_Config[ RCC_PLL_MAIN ].Q_Divider    = 9u;
+    config.PllConfig[ RCC_PLL_MAIN ].NMultiplier  = 432u;
+    config.PllConfig[ RCC_PLL_MAIN ].QDivider     = 9u;
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Init( &config ) );
 
@@ -662,7 +662,7 @@ void Ut_Rcc_Init_ClockOutput_ConfiguresMcoAndPin( void )
  */
 void Ut_Rcc_Set_PeriphActive_EveryRegBank_SetsOwnEnableBit( void )
 {
-    const utRcc_PeriphRegs_t * table    = NULL;
+    const utRcc_PeriphRegs_t * table    = RCC_NULL_PTR;
     uint32_t                   tableCnt = 0u;
     rcc_FunctionState_t        state    = RCC_FUNCTION_INACTIVE;
 
@@ -720,7 +720,7 @@ void Ut_Rcc_Set_PeriphActive_NoClockEnable_AlwaysActive( void )
     rcc_FunctionState_t state = RCC_FUNCTION_INACTIVE;
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Set_PeriphActive( RCC_PERIPH_SYSTICK ) );
-    Ut_Rcc_Check_OtherRegsClear( utRcc_EnableRegs, TEST_RCC_ARRAY_CNT( utRcc_EnableRegs ), NULL );
+    Ut_Rcc_Check_OtherRegsClear( utRcc_EnableRegs, TEST_RCC_ARRAY_CNT( utRcc_EnableRegs ), RCC_NULL_PTR );
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Set_PeriphInactive( RCC_PERIPH_SYSTICK ) );
 
@@ -831,7 +831,7 @@ void Ut_Rcc_Set_PeriphActive_RtcHseDiv_ConfiguresRtcPrescaler( void )
  * \brief   Peripheral clock functions reject invalid arguments.
  *
  * \details Calls clock / reset / sleep functions with RCC_PERIPH_ID_CNT and
- *          state reading functions with NULL pointer.
+ *          state reading functions with RCC_NULL_PTR pointer.
  *
  * \par Expected results
  * - RCC_REQUEST_ERROR in all cases, no enable / reset / sleep register is written.
@@ -849,20 +849,20 @@ void Ut_Rcc_PeriphFunctions_InvalidArgs_ReturnError( void )
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_SleepActive   ( RCC_PERIPH_ID_CNT ) );
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_SleepInactive ( RCC_PERIPH_ID_CNT ) );
 
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PeriphState ( RCC_PERIPH_ID_CNT, &state ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PeriphState ( RCC_PERIPH_GPIOA,  NULL   ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ResetState  ( RCC_PERIPH_ID_CNT, &state ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ResetState  ( RCC_PERIPH_GPIOA,  NULL   ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_SleepState  ( RCC_PERIPH_ID_CNT, &state ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_SleepState  ( RCC_PERIPH_GPIOA,  NULL   ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PeriphClk   ( RCC_PERIPH_ID_CNT, &freq  ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PeriphClk   ( RCC_PERIPH_GPIOA,  NULL   ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PeriphClkSrc( RCC_PERIPH_ID_CNT, &srcId ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PeriphClkSrc( RCC_PERIPH_GPIOA,  NULL   ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PeriphState ( RCC_PERIPH_ID_CNT, &state       ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PeriphState ( RCC_PERIPH_GPIOA,  RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ResetState  ( RCC_PERIPH_ID_CNT, &state       ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ResetState  ( RCC_PERIPH_GPIOA,  RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_SleepState  ( RCC_PERIPH_ID_CNT, &state       ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_SleepState  ( RCC_PERIPH_GPIOA,  RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PeriphClk   ( RCC_PERIPH_ID_CNT, &freq        ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PeriphClk   ( RCC_PERIPH_GPIOA,  RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PeriphClkSrc( RCC_PERIPH_ID_CNT, &srcId       ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PeriphClkSrc( RCC_PERIPH_GPIOA,  RCC_NULL_PTR ) );
 
-    Ut_Rcc_Check_OtherRegsClear( utRcc_EnableRegs, TEST_RCC_ARRAY_CNT( utRcc_EnableRegs ), NULL );
-    Ut_Rcc_Check_OtherRegsClear( utRcc_ResetRegs,  TEST_RCC_ARRAY_CNT( utRcc_ResetRegs ),  NULL );
-    Ut_Rcc_Check_OtherRegsClear( utRcc_SleepRegs,  TEST_RCC_ARRAY_CNT( utRcc_SleepRegs ),  NULL );
+    Ut_Rcc_Check_OtherRegsClear( utRcc_EnableRegs, TEST_RCC_ARRAY_CNT( utRcc_EnableRegs ), RCC_NULL_PTR );
+    Ut_Rcc_Check_OtherRegsClear( utRcc_ResetRegs,  TEST_RCC_ARRAY_CNT( utRcc_ResetRegs ),  RCC_NULL_PTR );
+    Ut_Rcc_Check_OtherRegsClear( utRcc_SleepRegs,  TEST_RCC_ARRAY_CNT( utRcc_SleepRegs ),  RCC_NULL_PTR );
 }
 
 /* ====================== PERIPHERAL CLOCK FREQUENCY ======================== */
@@ -1050,7 +1050,7 @@ void Ut_Rcc_Get_PeriphClkSrc_RtcNoClock_ReturnsError( void )
  */
 void Ut_Rcc_Set_ResetActive_EveryRegBank_SetsOwnResetBit( void )
 {
-    const utRcc_PeriphRegs_t * table    = NULL;
+    const utRcc_PeriphRegs_t * table    = RCC_NULL_PTR;
     uint32_t                   tableCnt = 0u;
     rcc_FunctionState_t        state    = RCC_FUNCTION_INACTIVE;
 
@@ -1092,7 +1092,7 @@ void Ut_Rcc_Set_ResetActive_NoResetControl_ReturnsError( void )
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_ResetActive( RCC_PERIPH_FLASH ) );
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_ResetActive( RCC_PERIPH_RTC_LSE ) );
-    Ut_Rcc_Check_OtherRegsClear( utRcc_ResetRegs, TEST_RCC_ARRAY_CNT( utRcc_ResetRegs ), NULL );
+    Ut_Rcc_Check_OtherRegsClear( utRcc_ResetRegs, TEST_RCC_ARRAY_CNT( utRcc_ResetRegs ), RCC_NULL_PTR );
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Set_ResetInactive( RCC_PERIPH_FLASH ) );
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Set_ResetInactive( RCC_PERIPH_RTC_LSE ) );
@@ -1115,7 +1115,7 @@ void Ut_Rcc_Set_ResetActive_NoResetControl_ReturnsError( void )
  */
 void Ut_Rcc_Set_SleepActive_EveryRegBank_SetsOwnSleepBit( void )
 {
-    const utRcc_PeriphRegs_t * table    = NULL;
+    const utRcc_PeriphRegs_t * table    = RCC_NULL_PTR;
     uint32_t                   tableCnt = 0u;
     rcc_FunctionState_t        state    = RCC_FUNCTION_INACTIVE;
 
@@ -1175,7 +1175,7 @@ void Ut_Rcc_Set_SleepInactive_NoSleepControl_AlwaysActive( void )
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Set_SleepInactive( RCC_PERIPH_SYSTICK ) );
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Set_SleepActive( RCC_PERIPH_SYSTICK ) );
-    Ut_Rcc_Check_OtherRegsClear( utRcc_SleepRegs, TEST_RCC_ARRAY_CNT( utRcc_SleepRegs ), NULL );
+    Ut_Rcc_Check_OtherRegsClear( utRcc_SleepRegs, TEST_RCC_ARRAY_CNT( utRcc_SleepRegs ), RCC_NULL_PTR );
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_SleepState( RCC_PERIPH_SYSTICK, &state ) );
     TEST_ASSERT_EQUAL( RCC_FUNCTION_ACTIVE, state );
@@ -1235,8 +1235,8 @@ void Ut_Rcc_Set_ClkBusDivider_InvalidArgs_ReturnsErrorWithoutWrite( void )
 
     TEST_ASSERT_EQUAL_HEX32( 0u, RCC->CFGR );
 
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ClkBusDivider( RCC_CLK_BUS_CNT,  &divider ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ClkBusDivider( RCC_CLK_BUS_APB1, NULL     ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ClkBusDivider( RCC_CLK_BUS_CNT,  &divider     ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ClkBusDivider( RCC_CLK_BUS_APB1, RCC_NULL_PTR ) );
 }
 
 
@@ -1296,7 +1296,7 @@ void Ut_Rcc_Set_ClkBusDivider_DmaRunning_SlowDownRefused( void )
  *
  * \par Expected results
  * - AHB1 84 MHz, APB1 42 MHz, APB2 84 MHz.
- * - Invalid bus or NULL pointer returns RCC_REQUEST_ERROR.
+ * - Invalid bus or RCC_NULL_PTR pointer returns RCC_REQUEST_ERROR.
  */
 void Ut_Rcc_Get_ClkBusClk_PllSysClk_ReturnsBusFreq( void )
 {
@@ -1313,8 +1313,8 @@ void Ut_Rcc_Get_ClkBusClk_PllSysClk_ReturnsBusFreq( void )
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_ClkBusClk( RCC_CLK_BUS_APB2, &freq ) );
     TEST_ASSERT_EQUAL_UINT32( TEST_RCC_DEFAULT_SYSCLK_HZ, freq );
 
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ClkBusClk( RCC_CLK_BUS_CNT,  &freq ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ClkBusClk( RCC_CLK_BUS_APB1, NULL  ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ClkBusClk( RCC_CLK_BUS_CNT,  &freq        ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ClkBusClk( RCC_CLK_BUS_APB1, RCC_NULL_PTR ) );
 }
 
 /* ========================= POWER RANGE AND FLASH ========================== */
@@ -1373,7 +1373,7 @@ void Ut_Rcc_Set_PwrRange_PllActive_ChangeRejected( void )
     config.VoltageScaling = RCC_PWR_VOLTAGE_SCALE_2;
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Set_PwrRange( &config ) );
 
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_PwrRange( NULL ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_PwrRange( RCC_NULL_PTR ) );
 }
 
 
@@ -1412,7 +1412,7 @@ void Ut_Rcc_Set_FlashLatency_Scale1Thresholds_SetsWaitStates( void )
 
     for( uint32_t idx = 0u; TEST_RCC_ARRAY_CNT( latencyLut ) > idx; idx++ )
     {
-        config.HSE_Frequency_Hz = latencyLut[ idx ].SysClk;
+        config.HseFrequencyHz   = latencyLut[ idx ].SysClk;
 
         TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Set_FlashLatency( &config ) );
         TEST_ASSERT_EQUAL_HEX32( latencyLut[ idx ].Latency, FLASH->ACR & FLASH_ACR_LATENCY );
@@ -1440,11 +1440,11 @@ void Ut_Rcc_Set_FlashLatency_Scale2_LimitChecked( void )
     config.SystemClockSource = RCC_SYSTEM_CLOCK_SOURCE_HSE;
     config.VoltageScaling    = RCC_PWR_VOLTAGE_SCALE_2;
 
-    config.HSE_Frequency_Hz = RCC_MAX_FREQUENCY_SCALE2;
+    config.HseFrequencyHz   = RCC_MAX_FREQUENCY_SCALE2;
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Set_FlashLatency( &config ) );
     TEST_ASSERT_EQUAL_HEX32( TEST_RCC_SCALE2_MAX_LATENCY, FLASH->ACR & FLASH_ACR_LATENCY );
 
-    config.HSE_Frequency_Hz = RCC_MAX_FREQUENCY_SCALE2 + 1u;
+    config.HseFrequencyHz   = RCC_MAX_FREQUENCY_SCALE2 + 1u;
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_FlashLatency( &config ) );
     TEST_ASSERT_EQUAL_HEX32( TEST_RCC_SCALE2_MAX_LATENCY, FLASH->ACR & FLASH_ACR_LATENCY );
 }
@@ -1467,8 +1467,8 @@ void Ut_Rcc_Set_FlashLatency_AhbDividerAndUserMinimum_Applied( void )
 
     Ut_Rcc_Get_HsiOnlyConfig( &config );
     config.SystemClockSource = RCC_SYSTEM_CLOCK_SOURCE_HSE;
-    config.HSE_Frequency_Hz  = TEST_RCC_HSE_PLL_SYSCLK_HZ;
-    config.AHB_Divider       = RCC_AHB_DIVIDER_2;
+    config.HseFrequencyHz    = TEST_RCC_HSE_PLL_SYSCLK_HZ;
+    config.AhbDivider        = RCC_AHB_DIVIDER_2;
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Set_FlashLatency( &config ) );
     TEST_ASSERT_EQUAL_HEX32( FLASH_ACR_LATENCY_2WS, FLASH->ACR & FLASH_ACR_LATENCY );
@@ -1487,7 +1487,7 @@ void Ut_Rcc_Set_FlashLatency_AhbDividerAndUserMinimum_Applied( void )
 /**
  * \brief   Rcc_Set_FlashLatency() rejects configuration without valid clock.
  *
- * \details System clock from PLL which is not used (source NONE), NULL pointer.
+ * \details System clock from PLL which is not used (source NONE), RCC_NULL_PTR pointer.
  *
  * \par Expected results
  * - RCC_REQUEST_ERROR, FLASH_ACR not written.
@@ -1500,7 +1500,7 @@ void Ut_Rcc_Set_FlashLatency_PllNotConfigured_ReturnsError( void )
     config.SystemClockSource = RCC_SYSTEM_CLOCK_SOURCE_PLL;
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_FlashLatency( &config ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_FlashLatency( NULL ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_FlashLatency( RCC_NULL_PTR ) );
 
     TEST_ASSERT_EQUAL_HEX32( 0u, FLASH->ACR );
 }
@@ -1576,7 +1576,7 @@ void Ut_Rcc_Set_SysTickInterval_RangeBoundaries_Checked( void )
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_SysTickInterval( &interval ) );
     TEST_ASSERT_EQUAL_UINT32( TEST_RCC_SYSTICK_MAX_MS_HSI, interval );
 
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_SysTickInterval( NULL ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_SysTickInterval( RCC_NULL_PTR ) );
 }
 
 
@@ -1613,8 +1613,8 @@ void Ut_Rcc_Set_PllConfig_MainHsi_ConfiguresAndLocks( void )
 {
     rcc_PllConfigStruct_t pllConfig =
     {
-        .Pll_Source = RCC_PLL_SRC_HSI, .M_Divider = 16u, .N_Multiplier = 336u,
-        .P_Divider  = 4u,              .Q_Divider = 7u,  .R_Divider    = 0u
+        .PllSource  = RCC_PLL_SRC_HSI, .MDivider  = 16u, .NMultiplier  = 336u,
+        .PDivider   = 4u,              .QDivider  = 7u,  .RDivider     = 0u
     };
     rcc_FunctionState_t   state = RCC_FUNCTION_INACTIVE;
     rcc_FreqHz_t          freq  = 0u;
@@ -1649,8 +1649,8 @@ void Ut_Rcc_Set_PllConfig_SourceNone_DeactivatesOnly( void )
 {
     rcc_PllConfigStruct_t pllConfig =
     {
-        .Pll_Source = RCC_PLL_SRC_NONE, .M_Divider = 16u, .N_Multiplier = 336u,
-        .P_Divider  = 4u,               .Q_Divider = 7u,  .R_Divider    = 0u
+        .PllSource  = RCC_PLL_SRC_NONE, .MDivider  = 16u, .NMultiplier  = 336u,
+        .PDivider   = 4u,               .QDivider  = 7u,  .RDivider     = 0u
     };
 
     RCC->CR = RCC_CR_PLLON;
@@ -1685,16 +1685,16 @@ void Ut_Rcc_Set_PllConfig_MnOutOfRange_ReturnsError( void )
     };
     rcc_PllConfigStruct_t pllConfig =
     {
-        .Pll_Source = RCC_PLL_SRC_HSI, .M_Divider = 16u, .N_Multiplier = 336u,
-        .P_Divider  = 4u,              .Q_Divider = 7u,  .R_Divider    = 0u
+        .PllSource  = RCC_PLL_SRC_HSI, .MDivider  = 16u, .NMultiplier  = 336u,
+        .PDivider   = 4u,              .QDivider  = 7u,  .RDivider     = 0u
     };
 
     RCC->CR = RCC_CR_HSIRDY;
 
     for( uint32_t idx = 0u; TEST_RCC_ARRAY_CNT( invalidLut ) > idx; idx++ )
     {
-        pllConfig.M_Divider    = invalidLut[ idx ].M;
-        pllConfig.N_Multiplier = invalidLut[ idx ].N;
+        pllConfig.MDivider     = invalidLut[ idx ].M;
+        pllConfig.NMultiplier  = invalidLut[ idx ].N;
 
         TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_PllConfig( RCC_PLL_MAIN, &pllConfig ) );
     }
@@ -1702,7 +1702,7 @@ void Ut_Rcc_Set_PllConfig_MnOutOfRange_ReturnsError( void )
     TEST_ASSERT_EQUAL_HEX32( 0u, RCC->PLLCFGR );
     TEST_ASSERT_EQUAL_HEX32( 0u, RCC->CR & RCC_CR_PLLON );
 
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_PllConfig( RCC_PLL_MAIN, NULL ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_PllConfig( RCC_PLL_MAIN, RCC_NULL_PTR ) );
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_PllConfig( RCC_PLL_CNT,  &pllConfig ) );
 }
 
@@ -1720,16 +1720,16 @@ void Ut_Rcc_Set_PllConfig_FrequencyOutOfRange_ReturnsError( void )
 {
     rcc_PllConfigStruct_t pllConfig =
     {
-        .Pll_Source = RCC_PLL_SRC_HSI, .M_Divider = 4u, .N_Multiplier = 100u,
-        .P_Divider  = 4u,              .Q_Divider = 7u, .R_Divider    = 0u
+        .PllSource  = RCC_PLL_SRC_HSI, .MDivider  = 4u, .NMultiplier  = 100u,
+        .PDivider   = 4u,              .QDivider  = 7u, .RDivider     = 0u
     };
 
     RCC->CR = RCC_CR_HSIRDY;
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_PllConfig( RCC_PLL_MAIN, &pllConfig ) );
 
-    pllConfig.M_Divider    = 16u;
-    pllConfig.N_Multiplier = 50u;
+    pllConfig.MDivider     = 16u;
+    pllConfig.NMultiplier  = 50u;
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_PllConfig( RCC_PLL_MAIN, &pllConfig ) );
 
@@ -1750,8 +1750,8 @@ void Ut_Rcc_Set_PllConfig_InvalidP_ReturnsErrorWithoutActivation( void )
 {
     rcc_PllConfigStruct_t pllConfig =
     {
-        .Pll_Source = RCC_PLL_SRC_HSI, .M_Divider = 16u, .N_Multiplier = 336u,
-        .P_Divider  = 3u,              .Q_Divider = 7u,  .R_Divider    = 0u
+        .PllSource  = RCC_PLL_SRC_HSI, .MDivider  = 16u, .NMultiplier  = 336u,
+        .PDivider   = 3u,              .QDivider  = 7u,  .RDivider     = 0u
     };
 
     RCC->CR = RCC_CR_HSIRDY;
@@ -1775,8 +1775,8 @@ void Ut_Rcc_Set_PllConfig_I2sSharedMInUse_ReturnsError( void )
 #if defined(RCC_CR_PLLI2SON) && !defined(RCC_PLLI2SCFGR_PLLI2SM)
     rcc_PllConfigStruct_t pllConfig =
     {
-        .Pll_Source = RCC_PLL_SRC_HSI, .M_Divider = 8u, .N_Multiplier = 192u,
-        .P_Divider  = 0u,              .Q_Divider = 0u, .R_Divider    = 2u
+        .PllSource  = RCC_PLL_SRC_HSI, .MDivider  = 8u, .NMultiplier  = 192u,
+        .PDivider   = 0u,              .QDivider  = 0u, .RDivider     = 2u
     };
 
     RCC->CR      = RCC_CR_HSION | RCC_CR_HSIRDY | RCC_CR_PLLON | RCC_CR_PLLRDY;
@@ -1807,8 +1807,8 @@ void Ut_Rcc_Set_PllConfig_I2sSameSharedM_Configured( void )
 #if defined(RCC_CR_PLLI2SON) && !defined(RCC_PLLI2SCFGR_PLLI2SM)
     rcc_PllConfigStruct_t pllConfig =
     {
-        .Pll_Source = RCC_PLL_SRC_HSI, .M_Divider = 16u, .N_Multiplier = 192u,
-        .P_Divider  = 0u,              .Q_Divider = 0u,  .R_Divider    = 2u
+        .PllSource  = RCC_PLL_SRC_HSI, .MDivider  = 16u, .NMultiplier  = 192u,
+        .PDivider   = 0u,              .QDivider  = 0u,  .RDivider     = 2u
     };
     rcc_FreqHz_t          freq = 0u;
 
@@ -1843,8 +1843,8 @@ void Ut_Rcc_Set_PllConfig_I2sOutputQNotAvailable_ReturnsError( void )
 #if defined(RCC_CR_PLLI2SON) && !defined(RCC_PLLI2SCFGR_PLLI2SQ)
     rcc_PllConfigStruct_t pllConfig =
     {
-        .Pll_Source = RCC_PLL_SRC_HSI, .M_Divider = 16u, .N_Multiplier = 192u,
-        .P_Divider  = 0u,              .Q_Divider = 4u,  .R_Divider    = 0u
+        .PllSource  = RCC_PLL_SRC_HSI, .MDivider  = 16u, .NMultiplier  = 192u,
+        .PDivider   = 0u,              .QDivider  = 4u,  .RDivider     = 0u
     };
 
     RCC->CR = RCC_CR_HSIRDY;
@@ -1917,7 +1917,7 @@ void Ut_Rcc_Get_PllClk_PllStopped_ReturnsZero( void )
  *
  * \par Expected results
  * - Output Q: RCC_REQUEST_ERROR, frequency 0.
- * - Invalid PLL ID and NULL pointer: RCC_REQUEST_ERROR.
+ * - Invalid PLL ID and RCC_NULL_PTR pointer: RCC_REQUEST_ERROR.
  */
 void Ut_Rcc_Get_PllClk_ZeroDividerOrInvalidArgs_ReturnsError( void )
 {
@@ -1929,12 +1929,12 @@ void Ut_Rcc_Get_PllClk_ZeroDividerOrInvalidArgs_ReturnsError( void )
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PllClk_OutQ( RCC_PLL_MAIN, &freq ) );
     TEST_ASSERT_EQUAL_UINT32( 0u, freq );
 
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PllClk_OutP   ( RCC_PLL_CNT,  &freq ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PllClk_OutQ   ( RCC_PLL_CNT,  &freq ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PllClk_OutR   ( RCC_PLL_CNT,  &freq ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PllInternalClk( RCC_PLL_CNT,  &freq ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PllClk_OutP   ( RCC_PLL_MAIN, NULL  ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PllInternalClk( RCC_PLL_MAIN, NULL  ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PllClk_OutP   ( RCC_PLL_CNT,  &freq        ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PllClk_OutQ   ( RCC_PLL_CNT,  &freq        ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PllClk_OutR   ( RCC_PLL_CNT,  &freq        ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PllInternalClk( RCC_PLL_CNT,  &freq        ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PllClk_OutP   ( RCC_PLL_MAIN, RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PllInternalClk( RCC_PLL_MAIN, RCC_NULL_PTR ) );
 }
 
 
@@ -1971,7 +1971,7 @@ void Ut_Rcc_Set_PllActive_ReadyFlag_StateFollows( void )
 /**
  * \brief   PLL activation fails if PLL does not lock.
  *
- * \details Ready flag stays 0. Invalid PLL ID and NULL pointer are used.
+ * \details Ready flag stays 0. Invalid PLL ID and RCC_NULL_PTR pointer are used.
  *
  * \par Expected results
  * - RCC_REQUEST_ERROR in all cases.
@@ -1983,8 +1983,8 @@ void Ut_Rcc_Set_PllActive_NotLocked_ReturnsError( void )
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_PllActive  ( RCC_PLL_MAIN ) );
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_PllActive  ( RCC_PLL_CNT  ) );
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_PllInactive( RCC_PLL_CNT  ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PllState   ( RCC_PLL_CNT,  &state ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PllState   ( RCC_PLL_MAIN, NULL   ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PllState   ( RCC_PLL_CNT,  &state       ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PllState   ( RCC_PLL_MAIN, RCC_NULL_PTR ) );
 }
 
 
@@ -2008,7 +2008,7 @@ void Ut_Rcc_Set_PllsSource_NoPllActive_WritesPllsrc( void )
     TEST_ASSERT_EQUAL( RCC_PLL_SRC_HSE, source );
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_PllsSource( RCC_PLL_MAIN, RCC_PLL_SRC_NONE ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PllsSource( RCC_PLL_MAIN, NULL ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_PllsSource( RCC_PLL_MAIN, RCC_NULL_PTR ) );
 }
 
 
@@ -2143,7 +2143,7 @@ void Ut_Rcc_Get_OscState_RequiresOnAndReady( void )
  * \brief   Oscillator functions reject invalid arguments.
  *
  * \par Expected results
- * - Invalid oscillator ID and NULL pointers return RCC_REQUEST_ERROR.
+ * - Invalid oscillator ID and RCC_NULL_PTR pointers return RCC_REQUEST_ERROR.
  */
 void Ut_Rcc_OscFunctions_InvalidArgs_ReturnError( void )
 {
@@ -2152,10 +2152,10 @@ void Ut_Rcc_OscFunctions_InvalidArgs_ReturnError( void )
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_OscActive  ( RCC_OSC_CNT ) );
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Set_OscInactive( RCC_OSC_CNT ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_OscState   ( RCC_OSC_CNT, &state ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_OscState   ( RCC_OSC_HSI, NULL   ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_OscDiv     ( RCC_OSC_CNT, &oscDiv ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_OscDiv     ( RCC_OSC_HSI, NULL    ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_OscState   ( RCC_OSC_CNT, &state       ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_OscState   ( RCC_OSC_HSI, RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_OscDiv     ( RCC_OSC_CNT, &oscDiv      ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_OscDiv     ( RCC_OSC_HSI, RCC_NULL_PTR ) );
 }
 
 
@@ -2253,14 +2253,14 @@ void Ut_Rcc_Set_RtcClkSource_HseDiv_ConfiguresPrescaler( void )
  * \brief   Rcc_Get_RtcClkSource() fails if RTC has no clock.
  *
  * \par Expected results
- * - RTCSEL 0 or NULL pointer: RCC_REQUEST_ERROR.
+ * - RTCSEL 0 or RCC_NULL_PTR pointer: RCC_REQUEST_ERROR.
  */
 void Ut_Rcc_Get_RtcClkSource_NoClock_ReturnsError( void )
 {
     rcc_Rtc_ClkSource_t source = RCC_RTC_CLK_SOURCE_CNT;
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_RtcClkSource( &source ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_RtcClkSource( NULL ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_RtcClkSource( RCC_NULL_PTR ) );
 }
 
 /* ============================ CLOCK OUTPUTS =============================== */
@@ -2360,7 +2360,7 @@ void Ut_Rcc_Set_ClkOutSource_NoneOrInvalid_NoChange( void )
  * \details CFGR preset: MCO1 field 0 (HSI), MCO2 field HSE.
  *
  * \par Expected results
- * - MCO1 HSI, MCO2 HSE. Invalid output and NULL pointer: RCC_REQUEST_ERROR.
+ * - MCO1 HSI, MCO2 HSE. Invalid output and RCC_NULL_PTR pointer: RCC_REQUEST_ERROR.
  */
 void Ut_Rcc_Get_ClkOutSource_ReadsCfgr( void )
 {
@@ -2373,8 +2373,8 @@ void Ut_Rcc_Get_ClkOutSource_ReadsCfgr( void )
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_ClkOutSource( RCC_CLK_OUT_MCO2, &source ) );
     TEST_ASSERT_EQUAL( RCC_CLK_SOURCE_MCO2_HSE, source );
 
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ClkOutSource( RCC_CLK_OUT_CNT,  &source ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ClkOutSource( RCC_CLK_OUT_MCO1, NULL    ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ClkOutSource( RCC_CLK_OUT_CNT,  &source      ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ClkOutSource( RCC_CLK_OUT_MCO1, RCC_NULL_PTR ) );
 }
 
 
@@ -2419,7 +2419,7 @@ void Ut_Rcc_Set_ClkOutDivider_AllDividers_ReadBack( void )
  * \details Dividers 0 and 6, invalid output ID.
  *
  * \par Expected results
- * - RCC_REQUEST_ERROR, CFGR not written. NULL pointer rejected by getter.
+ * - RCC_REQUEST_ERROR, CFGR not written. RCC_NULL_PTR pointer rejected by getter.
  */
 void Ut_Rcc_Set_ClkOutDivider_OutOfRange_ReturnsErrorWithoutWrite( void )
 {
@@ -2429,7 +2429,7 @@ void Ut_Rcc_Set_ClkOutDivider_OutOfRange_ReturnsErrorWithoutWrite( void )
 
     TEST_ASSERT_EQUAL_HEX32( 0u, RCC->CFGR );
 
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ClkOutDivider( RCC_CLK_OUT_MCO1, NULL ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ClkOutDivider( RCC_CLK_OUT_MCO1, RCC_NULL_PTR ) );
 }
 
 /* ========================== RESET SOURCE FLAGS ============================ */
@@ -2469,7 +2469,7 @@ void Ut_Rcc_Get_ResetSource_EveryFlag_DecodedSeparately( void )
     }
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ResetSource( RCC_RESET_SRC_CNT, &flagState ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ResetSource( RCC_RESET_SRC_PIN, NULL ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Get_ResetSource( RCC_RESET_SRC_PIN, RCC_NULL_PTR ) );
 }
 
 
@@ -2552,7 +2552,7 @@ void Ut_Rcc_Set_OscInactive_LsiLse_ClearsEnableBits( void )
  *
  * \par Expected results
  * - HSEON only / HSERDY only: INACTIVE, both: ACTIVE.
- * - HSE frequency 0 and NULL pointers: RCC_REQUEST_ERROR, LSE frequency LSE_VALUE.
+ * - HSE frequency 0 and RCC_NULL_PTR pointers: RCC_REQUEST_ERROR, LSE frequency LSE_VALUE.
  */
 void Ut_Rcc_ClkSrc_HseState_RequiresOnAndReady( void )
 {
@@ -2571,16 +2571,16 @@ void Ut_Rcc_ClkSrc_HseState_RequiresOnAndReady( void )
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_ClkSrc_Get_HseState( &state ) );
     TEST_ASSERT_EQUAL( RCC_FUNCTION_ACTIVE, state );
 
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkSrc_Get_HseState( NULL ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkSrc_Get_HseState( RCC_NULL_PTR ) );
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkSrc_Set_HseClk( 0u ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkSrc_Get_HseClk( NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkSrc_Get_HseRtcDiv( NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkSrc_Get_HseRtcClk( NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkSrc_Get_HsiClk( NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkSrc_Get_LseClk( NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkSrc_Get_LsiClk( NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkSrc_Get_LseState( NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkSrc_Get_LsiState( NULL ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkSrc_Get_HseClk( RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkSrc_Get_HseRtcDiv( RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkSrc_Get_HseRtcClk( RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkSrc_Get_HsiClk( RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkSrc_Get_LseClk( RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkSrc_Get_LsiClk( RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkSrc_Get_LseState( RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkSrc_Get_LsiState( RCC_NULL_PTR ) );
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_ClkSrc_Get_LseClk( &clkFreq ) );
     TEST_ASSERT_EQUAL_UINT32( LSE_VALUE, clkFreq );
@@ -2725,14 +2725,14 @@ void Ut_Rcc_ClkMux_RtcSelectAndRelease( void )
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkMux_Set_ClkActive( RCC_CLK_MUX_LIST_CNT ) );
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkMux_Set_ClkInactive( RCC_CLK_MUX_LIST_CNT ) );
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkMux_Get_ClkSrc( RCC_CLK_MUX_LIST_CNT, &clkMuxId ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkMux_Get_ClkSrc( RCC_CLK_MUX_RTC_NONE, NULL ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkMux_Get_ClkSrc( RCC_CLK_MUX_RTC_NONE, RCC_NULL_PTR ) );
 }
 
 
 /**
  * \brief   Bus clock component rejects invalid arguments.
  *
- * \details NULL pointers of getters, invalid system clock source.
+ * \details RCC_NULL_PTR pointers of getters, invalid system clock source.
  *
  * \par Expected results
  * - RCC_REQUEST_ERROR in all cases, CFGR unchanged.
@@ -2740,16 +2740,16 @@ void Ut_Rcc_ClkMux_RtcSelectAndRelease( void )
 void Ut_Rcc_ClkBus_InvalidArgs_ReturnError( void )
 {
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Set_SysClkSource( RCC_SYSTEM_CLOCK_SOURCE_CNT ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_SysClkSource( NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_SysClk( NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_AHBDivider( NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_AHBClk( NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_APB1Divider( NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_APB1Clk( NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_APB2Divider( NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_APB2Clk( NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_APB1TimClk( NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_APB2TimClk( NULL ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_SysClkSource( RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_SysClk( RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_AHBDivider( RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_AHBClk( RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_APB1Divider( RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_APB1Clk( RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_APB2Divider( RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_APB2Clk( RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_APB1TimClk( RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_ClkBus_Get_APB2TimClk( RCC_NULL_PTR ) );
 
     TEST_ASSERT_EQUAL_HEX32( 0u, RCC->CFGR );
 }
@@ -2785,7 +2785,7 @@ void Ut_Rcc_ClkBus_Get_SysClk_HseAndHsi( void )
 /**
  * \brief   PLL component rejects invalid arguments.
  *
- * \details Invalid PLL ID, NULL pointers, invalid PLL source and RTC clock source.
+ * \details Invalid PLL ID, RCC_NULL_PTR pointers, invalid PLL source and RTC clock source.
  *
  * \par Expected results
  * - RCC_REQUEST_ERROR in all cases, PLLCFGR unchanged.
@@ -2797,21 +2797,21 @@ void Ut_Rcc_Pll_InvalidArgs_ReturnError( void )
     rcc_FunctionState_t state  = RCC_FUNCTION_INACTIVE;
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Get_InternalClk( RCC_PLL_CNT, &pllClk ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Get_InternalClk( RCC_PLL_MAIN, NULL ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Get_InternalClk( RCC_PLL_MAIN, RCC_NULL_PTR ) );
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Set_Active( RCC_PLL_CNT ) );
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Set_Inactive( RCC_PLL_CNT ) );
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Get_State( RCC_PLL_CNT, &state ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Get_State( RCC_PLL_MAIN, NULL ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Get_State( RCC_PLL_MAIN, RCC_NULL_PTR ) );
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Set_Source( RCC_PLL_CNT, RCC_PLL_SRC_HSI ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Get_Source( RCC_PLL_MAIN, NULL ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Get_Source( RCC_PLL_MAIN, RCC_NULL_PTR ) );
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Get_Source( RCC_PLL_CNT, &source ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Get_Clk_OutP( RCC_PLL_MAIN, NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Get_Clk_OutQ( RCC_PLL_MAIN, NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Get_Clk_OutR( RCC_PLL_MAIN, NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Set_Config( RCC_PLL_CNT, NULL ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Set_Config( RCC_PLL_MAIN, NULL ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Get_Clk_OutP( RCC_PLL_MAIN, RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Get_Clk_OutQ( RCC_PLL_MAIN, RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Get_Clk_OutR( RCC_PLL_MAIN, RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Set_Config( RCC_PLL_CNT, RCC_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Set_Config( RCC_PLL_MAIN, RCC_NULL_PTR ) );
     TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Set_RtcClkSource( RCC_RTC_CLK_SOURCE_CNT ) );
-    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Get_RtcClkSource( NULL ) );
+    TEST_ASSERT_EQUAL( RCC_REQUEST_ERROR, Rcc_Pll_Get_RtcClkSource( RCC_NULL_PTR ) );
 
     TEST_ASSERT_EQUAL_HEX32( 0u, RCC->PLLCFGR );
 }
@@ -3007,8 +3007,8 @@ static void Ut_Rcc_Get_HsiOnlyConfig( rcc_ConfigStruct_t * const config )
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_DefaultConfig( config ) );
 
     config->SystemClockSource                  = RCC_SYSTEM_CLOCK_SOURCE_HSI;
-    config->APB1_Divider                       = RCC_APB1_DIVIDER_1;
-    config->Pll_Config[ RCC_PLL_MAIN ].Pll_Source = RCC_PLL_SRC_NONE;
+    config->Apb1Divider                        = RCC_APB1_DIVIDER_1;
+    config->PllConfig[ RCC_PLL_MAIN ].PllSource  = RCC_PLL_SRC_NONE;
 }
 
 
@@ -3023,16 +3023,16 @@ static void Ut_Rcc_Get_HsePllConfig( rcc_ConfigStruct_t * const config )
 {
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_DefaultConfig( config ) );
 
-    config->HSE_ClockType    = RCC_HSE_TYPE_CRYSTAL;
-    config->HSE_Frequency_Hz = TEST_RCC_HSE_FREQ_HZ;
-    config->APB1_Divider     = RCC_APB1_DIVIDER_4;
-    config->APB2_Divider     = RCC_APB2_DIVIDER_2;
+    config->HseClockType     = RCC_HSE_TYPE_CRYSTAL;
+    config->HseFrequencyHz   = TEST_RCC_HSE_FREQ_HZ;
+    config->Apb1Divider      = RCC_APB1_DIVIDER_4;
+    config->Apb2Divider      = RCC_APB2_DIVIDER_2;
 
-    config->Pll_Config[ RCC_PLL_MAIN ].Pll_Source   = RCC_PLL_SRC_HSE;
-    config->Pll_Config[ RCC_PLL_MAIN ].M_Divider    = 8u;
-    config->Pll_Config[ RCC_PLL_MAIN ].N_Multiplier = 336u;
-    config->Pll_Config[ RCC_PLL_MAIN ].P_Divider    = 2u;
-    config->Pll_Config[ RCC_PLL_MAIN ].Q_Divider    = 7u;
+    config->PllConfig[ RCC_PLL_MAIN ].PllSource    = RCC_PLL_SRC_HSE;
+    config->PllConfig[ RCC_PLL_MAIN ].MDivider     = 8u;
+    config->PllConfig[ RCC_PLL_MAIN ].NMultiplier  = 336u;
+    config->PllConfig[ RCC_PLL_MAIN ].PDivider     = 2u;
+    config->PllConfig[ RCC_PLL_MAIN ].QDivider     = 7u;
 }
 
 
@@ -3063,7 +3063,7 @@ static void Ut_Rcc_Clear_PeriphRegs( void )
  *
  * \param regList [in]: List of registers
  * \param regCnt  [in]: Count of registers in the list
- * \param usedReg [in]: Register written by the test (not checked), NULL - all checked
+ * \param usedReg [in]: Register written by the test (not checked), RCC_NULL_PTR - all checked
  */
 static void Ut_Rcc_Check_OtherRegsClear( volatile uint32_t * const * regList, uint32_t regCnt, volatile uint32_t * const usedReg )
 {

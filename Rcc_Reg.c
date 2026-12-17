@@ -46,7 +46,7 @@ static void Rcc_Reg_Set_BkUpAccess( rcc_RegId_t regId );
  * This structure is used to store addresses of RCC registers.
  * It is used to reduce code size while referring to RCC registers.
  */
-const rcc_RegList_t                     rcc_RegList[] =
+static const rcc_RegList_t              rcc_RegList[] =
 {
     { .RegId = RCC_REG_CR         , .RegAddr = &(RCC->CR        ) }, /**< RCC clock control register                           */
     { .RegId = RCC_REG_PLLCFGR    , .RegAddr = &(RCC->PLLCFGR   ) }, /**< RCC PLL configuration register                       */
@@ -156,6 +156,10 @@ void Rcc_Set_RegBit( rcc_RegId_t regId, uint32_t bitMask )
 
         *rcc_RegList[regId].RegAddr |= bitMask;
     }
+    else
+    {
+        /* No action required */
+    }
 }
 
 
@@ -172,6 +176,10 @@ void Rcc_Reset_RegBit( rcc_RegId_t regId, uint32_t bitMask )
         Rcc_Reg_Set_BkUpAccess( regId );
 
         *rcc_RegList[regId].RegAddr &= ~bitMask;
+    }
+    else
+    {
+        /* No action required */
     }
 }
 
@@ -212,6 +220,10 @@ void Rcc_Set_RegVal( rcc_RegId_t regId, uint32_t regMask, uint32_t regValue )
         /* Set the register value with mask */
         *rcc_RegList[regId].RegAddr = ( ( *rcc_RegList[regId].RegAddr & ~regMask ) |
                                         ( regValue & regMask ) );
+    }
+    else
+    {
+        /* No action required */
     }
 }
 

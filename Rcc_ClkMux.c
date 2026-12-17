@@ -221,7 +221,9 @@ rcc_RequestState_t Rcc_ClkMux_Set_ClkActive( rcc_ClkMuxId_t clkMuxId  )
 
             for( uint32_t iterationCnt = 0u; RCC_CLKMUX_TIMEOUT_RAW > iterationCnt; iterationCnt ++ )
             {
-                if( ctrlRegVal == Rcc_Get_RegVal( ctrlRegId, ctrlRegMask ) )
+                const uint32_t actualVal = Rcc_Get_RegVal( ctrlRegId, ctrlRegMask );
+
+                if( ctrlRegVal == actualVal )
                 {
                     retState = RCC_REQUEST_OK;
                     break;
@@ -272,7 +274,9 @@ rcc_RequestState_t Rcc_ClkMux_Set_ClkInactive( rcc_ClkMuxId_t clkMuxId  )
 
         for( uint32_t iterationCnt = 0u; RCC_CLKMUX_TIMEOUT_RAW > iterationCnt; iterationCnt ++ )
         {
-            if( defaultCtrlRegVal == Rcc_Get_RegVal( ctrlRegId, ctrlRegMask ) )
+            const uint32_t actualVal = Rcc_Get_RegVal( ctrlRegId, ctrlRegMask );
+
+            if( defaultCtrlRegVal == actualVal )
             {
                 retState = RCC_REQUEST_OK;
                 break;

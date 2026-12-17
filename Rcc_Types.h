@@ -717,25 +717,25 @@ typedef enum
 typedef struct rcc_PllConfigStruct_t
 {
     /** Specifies clock source of the PLL's (common for all PLLs) */
-    rcc_PllClkSrc_t         Pll_Source;
+    rcc_PllClkSrc_t         PllSource;
 
     /** M prescaler - input divider. PLL input frequency must be in range 0.95 - 2.1 MHz */
-    rcc_PllMDivider_t       M_Divider;
+    rcc_PllMDivider_t       MDivider;
 
     /** N multiplier. VCO frequency must be in range given by the MCU (100/192 - 432 MHz) */
-    rcc_PllNMult_t          N_Multiplier;
+    rcc_PllNMult_t          NMultiplier;
 
     /** Output P prescaler - divider (2, 4, 6, 8). Main PLL output P is the
      *  system clock source. Value 0 keeps the divider unchanged. */
-    rcc_PllPDivider_t       P_Divider;
+    rcc_PllPDivider_t       PDivider;
 
     /** Output Q prescaler - divider (2 - 15). Main PLL output Q is the 48 MHz
      *  clock (USB OTG FS, SDIO, RNG). Value 0 keeps the divider unchanged. */
-    rcc_PllQDivider_t       Q_Divider;
+    rcc_PllQDivider_t       QDivider;
 
     /** Output R prescaler - divider (2 - 7), available on selected MCUs only.
      *  Value 0 keeps the divider unchanged. */
-    rcc_PllRDivider_t       R_Divider;
+    rcc_PllRDivider_t       RDivider;
 
 }   rcc_PllConfigStruct_t;
 
@@ -753,16 +753,16 @@ typedef struct
 typedef struct rcc_ConfigStruct_t
 {
     /** Specifies HSE clock type. Ignored if HSE is not used */
-    rcc_HseType_t           HSE_ClockType;
+    rcc_HseType_t           HseClockType;
 
     /** Specified frequency of the HSE oscillator (4 - 26 MHz). Ignored if HSE is not used */
-    rcc_FreqHz_t            HSE_Frequency_Hz;
+    rcc_FreqHz_t            HseFrequencyHz;
 
     /** Specifies clock source of the whole system */
     rcc_SystemClkSrc_t      SystemClockSource;
 
     /** Configuration of PLLs (main PLL, PLLI2S and PLLSAI if available) */
-    rcc_PllConfigStruct_t   Pll_Config[ RCC_PLL_CNT ];
+    rcc_PllConfigStruct_t   PllConfig[ RCC_PLL_CNT ];
 
     /**
     * \brief Enables or disables Clock Security System (CSS).
@@ -772,18 +772,18 @@ typedef struct rcc_ConfigStruct_t
     *
     * \warning When using the CSS, NMI handler has to handle the HSE failure
     *          (clear CSSF flag). Otherwise the NMI is generated repeatedly.
-    * \note CSS is activated only if HSE is used (HSE_ClockType is not NONE).
+    * \note CSS is activated only if HSE is used (HseClockType is not NONE).
     * \note CSS also sends an event to break inputs of advanced-control timers
     *       in case of HSE failure.
     */
-    rcc_FunctionState_t     CSS_Enable;
+    rcc_FunctionState_t     CssEnable;
 
     /** AHB prescaler - divider */
-    rcc_AHB_Div_t           AHB_Divider;
+    rcc_AHB_Div_t           AhbDivider;
     /** APB1 prescaler - divider */
-    rcc_APB1_Div_t          APB1_Divider;
+    rcc_APB1_Div_t          Apb1Divider;
     /** APB2 prescaler - divider */
-    rcc_APB2_Div_t          APB2_Divider;
+    rcc_APB2_Div_t          Apb2Divider;
 
     /** Value of time in ms [0.001s] between SysTicks */
     rcc_Time_ms_t           SysTickInterval;
