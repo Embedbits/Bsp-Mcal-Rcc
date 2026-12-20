@@ -107,6 +107,7 @@ typedef enum rcc_PeriphId_t
     RCC_PERIPH_RTC_HSE_DIV        , /**< Real Time Clock active with High Speed External oscillator (HSE) divided by RTCPRE used as clock source */
     RCC_PERIPH_RTC_LSE            , /**< Real Time Clock active with Low Speed External (LSE) used as clock source */
     RCC_PERIPH_RTC_LSI            , /**< Real Time Clock active with Low Speed Internal (LSI) used as clock source */
+    RCC_PERIPH_RTC_APB            , /**< RTC / TAMP register interface clock only (RCC_APB4ENR.RTCAPBEN), no RTC kernel clock */
 
     RCC_PERIPH_LPCLK_HSI          , /**< Peripheral clock (per_ck, CKPER) from High Speed Internal (HSI) oscillator */
     RCC_PERIPH_LPCLK_CSI          , /**< Peripheral clock (per_ck, CKPER) from 4MHz Low Power Internal oscillator (CSI) */
@@ -1263,31 +1264,31 @@ typedef enum
 typedef struct rcc_PllConfigStruct_t
 {
     /** Specifies clock source of the PLL's (common for all PLLs on STM32H7) */
-    rcc_PllClkSrc_t         Pll_Source;
+    rcc_PllClkSrc_t         PllSource;
 
     /** M prescaler - input divider of the PLL (1 - 63). The reference
      *  frequency (input / M) must be within 1 - 16 MHz. */
-    rcc_PllMDivider_t       M_Divider;
+    rcc_PllMDivider_t       MDivider;
 
     /** N multiplier - VCO = reference frequency x N */
-    rcc_PllNMult_t          N_Multiplier;
+    rcc_PllNMult_t          NMultiplier;
 
     /** Output P prescaler - divider. 0 - output not used (disabled). */
-    rcc_PllPDivider_t       P_Divider;
+    rcc_PllPDivider_t       PDivider;
 
     /** Output Q prescaler - divider. 0 - output not used (disabled). */
-    rcc_PllQDivider_t       Q_Divider;
+    rcc_PllQDivider_t       QDivider;
 
     /** Output R prescaler - divider. 0 - output not used (disabled). */
-    rcc_PllRDivider_t       R_Divider;
+    rcc_PllRDivider_t       RDivider;
 
 #if defined(STM32H7RS)
     /** Output S prescaler - divider (STM32H7R / H7S). 0 - output not used (disabled). */
-    rcc_PllSDivider_t       S_Divider;
+    rcc_PllSDivider_t       SDivider;
 
     /** Output T prescaler - divider (STM32H7R / H7S, PLL2 only - must be 0 on
      *  PLL1 / PLL3). 0 - output not used (disabled). */
-    rcc_PllTDivider_t       T_Divider;
+    rcc_PllTDivider_t       TDivider;
 #endif
 
 }   rcc_PllConfigStruct_t;
@@ -1309,23 +1310,23 @@ typedef struct rcc_ConfigStruct_t
     rcc_PwrSupply_t         PowerSupply;
 
     /** Specifies HSE clock type. Ignored if HSE is not used */
-    rcc_HseType_t           HSE_ClockType;
+    rcc_HseType_t           HseClockType;
 
     /** Specified frequency of the HSE oscillator. Ignored if HSE is not used */
-    rcc_FreqHz_t            HSE_Frequency_Hz;
+    rcc_FreqHz_t            HseFrequencyHz;
 
     /** Specifies LSE clock type. LSE is enabled by Rcc_Init() (start-up not awaited),
      *  RCC_LSE_TYPE_NONE leaves LSE untouched */
-    rcc_LseType_t           LSE_ClockType;
+    rcc_LseType_t           LseClockType;
 
     /** Specifies driving capability of LSE crystal oscillator. Ignored in bypass mode */
-    rcc_LseDrive_t          LSE_Drive;
+    rcc_LseDrive_t          LseDrive;
 
     /** Specifies clock source of the whole system */
     rcc_SystemClkSrc_t      SystemClockSource;
 
     /** Specifies configuration of the PLLs */
-    rcc_PllConfigStruct_t   Pll_Config[ RCC_PLL_CNT ];
+    rcc_PllConfigStruct_t   PllConfig[ RCC_PLL_CNT ];
 
     /**
     * \brief Enables or disables Clock Security System (CSS) of HSE.
@@ -1336,26 +1337,26 @@ typedef struct rcc_ConfigStruct_t
     * \warning Once enabled, the CSS can't be turned off by software (just by
     *          reset).
     */
-    rcc_FunctionState_t     CSS_Enable;
+    rcc_FunctionState_t     CssEnable;
 
     /** System clock prescaler - divider of the CPU clock (STM32H7 specific) */
-    rcc_SYS_Div_t           SYS_Divider;
+    rcc_SYS_Div_t           SysDivider;
     /** AHB prescaler - divider */
-    rcc_AHB_Div_t           AHB_Divider;
+    rcc_AHB_Div_t           AhbDivider;
     /** APB1 prescaler - divider */
-    rcc_APB1_Div_t          APB1_Divider;
+    rcc_APB1_Div_t          Apb1Divider;
     /** APB2 prescaler - divider */
-    rcc_APB2_Div_t          APB2_Divider;
+    rcc_APB2_Div_t          Apb2Divider;
 #if defined(STM32H7RS)
     /** APB4 prescaler - divider (STM32H7 specific) */
-    rcc_APB4_Div_t          APB4_Divider;
+    rcc_APB4_Div_t          Apb4Divider;
     /** APB5 prescaler - divider (STM32H7R / H7S specific) */
-    rcc_APB5_Div_t          APB5_Divider;
+    rcc_APB5_Div_t          Apb5Divider;
 #else
     /** APB3 prescaler - divider */
-    rcc_APB3_Div_t          APB3_Divider;
+    rcc_APB3_Div_t          Apb3Divider;
     /** APB4 prescaler - divider (STM32H7 specific) */
-    rcc_APB4_Div_t          APB4_Divider;
+    rcc_APB4_Div_t          Apb4Divider;
 #endif
 
     /** Value of time in ms [0.001s] between SysTicks */

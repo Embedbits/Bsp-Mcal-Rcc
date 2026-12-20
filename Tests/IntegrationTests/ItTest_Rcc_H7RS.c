@@ -414,7 +414,7 @@ void It_Rcc_Set_OscActive_LseCrystal_EnabledByInit( void )
     uint32_t            startTick = 0u;
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Get_DefaultConfig( &config ) );
-    config.LSE_ClockType = RCC_LSE_TYPE_CRYSTAL;
+    config.LseClockType  = RCC_LSE_TYPE_CRYSTAL;
 
     TEST_ASSERT_EQUAL( RCC_REQUEST_OK, Rcc_Init( &config ) );
 

@@ -73,7 +73,7 @@ peripheral (eg. SPI1 / SPI2 / SPI3) or it is the RTC / CKPER selection.
 
 ### Oscillators
 Oscillators except HSE (`rcc_OscId_t`: HSI64, HSI48, CSI, LSI, LSE). HSE is configured by
-`rcc_ConfigStruct_t` (`HSE_ClockType`, `HSE_Frequency_Hz`) and started by `Rcc_Init()`.
+`rcc_ConfigStruct_t` (`HseClockType`, `HseFrequencyHz`) and started by `Rcc_Init()`.
 - `rcc_RequestState_t Rcc_Set_OscActive(rcc_OscId_t oscId)`
 - `rcc_RequestState_t Rcc_Set_OscInactive(rcc_OscId_t oscId)`
 - `rcc_RequestState_t Rcc_Get_OscState(rcc_OscId_t oscId, rcc_FunctionState_t * const retState)`
@@ -91,11 +91,11 @@ board defines (defines of the board in `ItBoards.json` / the inventory of the IT
 **LSE** is enabled by `Rcc_Init()` (and by `Rcc_Set_OscActive(RCC_OSC_LSE)`) with the input type
 and driving capability of the `Rcc_Init()` configuration. The start-up of the crystal is not
 awaited - the ready state is reported by `Rcc_Get_OscState(RCC_OSC_LSE, ...)`:
-- `LSE_ClockType` (`rcc_LseType_t`): `RCC_LSE_TYPE_CRYSTAL`, `RCC_LSE_TYPE_SIG_ANALOG_IN`
+- `LseClockType` (`rcc_LseType_t`): `RCC_LSE_TYPE_CRYSTAL`, `RCC_LSE_TYPE_SIG_ANALOG_IN`
   (bypass, `LSEBYP = 1`, `LSEEXT = 0` where `LSEEXT` exists), `RCC_LSE_TYPE_SIG_DIGITAL_IN` (bypass,
   `LSEEXT = 1`, only STM32H7A3 / H7B0 / H7B3 and STM32H7R / H7S - lines with `RCC_BDCR_LSEEXT`) or
   `RCC_LSE_TYPE_NONE` (`Rcc_Init()` leaves LSE untouched, activation returns error).
-- `LSE_Drive` (`rcc_LseDrive_t`): `RCC_LSE_DRIVE_LOW` (default, reset value), `RCC_LSE_DRIVE_MEDIUM_LOW`,
+- `LseDrive` (`rcc_LseDrive_t`): `RCC_LSE_DRIVE_LOW` (default, reset value), `RCC_LSE_DRIVE_MEDIUM_LOW`,
   `RCC_LSE_DRIVE_MEDIUM_HIGH`, `RCC_LSE_DRIVE_HIGH` - selected according to the crystal (AN2867),
   ignored in bypass mode.
 
@@ -113,7 +113,9 @@ interface clock (`RCC_APB4ENR.RTCAPBEN`) and the RTC kernel clock (`RCC_BDCR.RTC
 `Rcc_Set_PeriphActive()` selects the RTC clock (`RTCSEL`, backup domain write access released by
 `PWR_CR1.DBP`) and enables both clocks, `Rcc_Set_PeriphInactive()` disables the kernel clock first and
 keeps `RTCSEL` (write-once until backup domain reset), `Rcc_Get_PeriphState()` reports the RTC active only
-with both clocks enabled.
+with both clocks enabled. `RCC_PERIPH_RTC_APB` controls the RTC / TAMP register interface clock
+(`RCC_APB4ENR.RTCAPBEN`, enabled after reset) only, without the kernel clock and without `RTCSEL`; the
+Tamp module uses it for the tamper and the backup registers.
 
 ### Clock Bus Configuration
 - `rcc_RequestState_t Rcc_Set_ClkBusDivider(rcc_ClkBusId_t clkBusId, rcc_ClkBusDiv_t clkBusDivider)`
@@ -188,11 +190,11 @@ device header of the Ral family STM32H7RS). Differences to the other STM32H7 lin
 
 - **Buses**: CPU prescaler CPRE, bus matrix prescaler BMPRE (HCLK of AHB1 - AHB5), APB prescalers PPRE1 /
   PPRE2 / PPRE4 / PPRE5. `RCC_CLK_BUS_AHB5` and `RCC_CLK_BUS_APB5` are added, there is no APB3 bus
-  (`RCC_CLK_BUS_APB3`, `rcc_APB3_Div_t` and `APB3_Divider` are replaced by `RCC_CLK_BUS_APB5`, `rcc_APB5_Div_t`
-  and `APB5_Divider`).
+  (`RCC_CLK_BUS_APB3`, `rcc_APB3_Div_t` and `Apb3Divider` are replaced by `RCC_CLK_BUS_APB5`, `rcc_APB5_Div_t`
+  and `Apb5Divider`).
 - **PLLs**: multiplier 8 - 420, P / Q / R dividers 1 - 128 (PLL1 P also odd), wide VCO range 400 - 1600 MHz
   (LL / HAL limit), medium 150 - 420 MHz. Outputs S (all PLLs) and T (PLL2 only) with dividers 1 - 8 are
-  configured by `S_Divider` / `T_Divider` of `rcc_PllConfigStruct_t` (0 - output not used, `T_Divider` must be 0
+  configured by `SDivider` / `TDivider` of `rcc_PllConfigStruct_t` (0 - output not used, `TDivider` must be 0
   for PLL1 / PLL3); their frequencies are available through the kernel clocks of the peripherals (eg.
   `RCC_PERIPH_XSPI1_PLL2S`, `RCC_PERIPH_SDMMC1_PLL2T`).
 - **Kernel clock multiplexers** in CCIPR1 - CCIPR4: the multiplexer identifications follow the ST LL names

@@ -58,6 +58,12 @@
 /** Mask of shift value in prescaler table */
 #define RCC_CLKBUS_PRESC_SHIFT_MASK         ( 0x1Fu )
 
+/** Multiplier of timer clock when APB prescaler is higher than 1 */
+#define RCC_CLKBUS_TIM_CLK_MULT             ( 2u )
+
+/** Maximal multiplier of timer clock when TIMPRE is active */
+#define RCC_CLKBUS_TIM_CLK_MULT_TIMPRE      ( 4u )
+
 /* ============================== TYPEDEFS ================================== */
 
 /** Prescaler setter of LL */
@@ -1053,16 +1059,16 @@ static rcc_FreqHz_t Rcc_ClkBus_Get_TimClk( rcc_FreqHz_t hClk, rcc_FreqHz_t pClk 
     }
     else if( LL_RCC_TIM_PRESCALER_TWICE == timPresc )
     {
-        timClk = 2u * pClk;
+        timClk = RCC_CLKBUS_TIM_CLK_MULT * pClk;
     }
-    else if( hClk <= ( 4u * pClk ) )
+    else if( hClk <= ( RCC_CLKBUS_TIM_CLK_MULT_TIMPRE * pClk ) )
     {
         /* TIMPRE = 1 and APB prescaler 2 or 4 */
         timClk = hClk;
     }
     else
     {
-        timClk = 4u * pClk;
+        timClk = RCC_CLKBUS_TIM_CLK_MULT_TIMPRE * pClk;
     }
 
     return ( timClk );
